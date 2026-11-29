@@ -1,6 +1,36 @@
 # swe-interview-prep — PROJECT_STATUS
 
-Last updated: 2026-09-11
+Last updated: 2026-11-29
+
+## Adaptive learning record (live)
+
+ChatGPT can now act as teacher, assessor and course designer through the
+native MCP server at `POST /api/mcp` (32 tools: 19 read, 13 write), proxied by
+SaaS Maker's gateway at `learn-mcp.significanthobbies.com`. It records the
+learner profile, per-subject knowledge (unassessed is never beginner; only
+assessments move a level), personal courses, learning sessions, external
+resources and unstructured reading, curriculum gaps with a ready PR entry, and
+an adaptive daily priority with overrides. `/record` is a read-only view.
+Design: [ADR 0011](docs/architecture/decisions/0011-agent-writable-learning-record.md);
+surface: [MCP section](docs/product/surfaces.md).
+
+Released 2026-11-28/29: product 04aee77 with additive migration
+`0004_adaptive_learning.sql` (rollback point 4e31d15), gateway Worker version
+`51d0cf16` with writes enabled (rollback `38c4b371`, or remove
+`swe-interview-prep` from `MCP_ENABLED_WRITE_PRODUCTS`), and
+`swe-interview-prep.write` added to the Auth0 API and ChatGPT's grant.
+A live OAuth write smoke through the production gateway passed (profile,
+resource, session, assessment, idempotent replay, completion, knowledge,
+priority, deletions); every synthetic record was removed and the learning
+record tables were verified empty afterwards.
+
+Eight rounds of independent Codex review produced regression suites
+`shared/learning-record/review-regressions*.integration.test.mjs`.
+Not yet verified: prompt-level ChatGPT use of the tools, and a fresh visual
+check of `/record` after its last edits (unit-tested only). Known gap:
+resource topic filtering matches labels case-insensitively rather than by
+normalized topic key. Existing ChatGPT connections must reconnect once to
+grant the write permission.
 
 ## Scale release candidate
 
@@ -57,7 +87,7 @@ Out of scope: ATS/job-application features, Vercel/serverless migration, and new
 |-------|--------|
 | Frontend | React 19, Vite, React Router, Tailwind CSS |
 | Editor / viz | Monaco Editor, Excalidraw; TypeScript runs in-browser (sucrase); Go via client-side WASM interpreter (R2-hosted) with `/api/go-run`→go.dev fallback |
-| Backend | Cloudflare Pages Functions (`functions/api/[[path]].js`) — serves `auth/*`, `progress`, `learning`, `learning/reader`, `mcp/daily`, `mcp/progress`, `mcp/verification`, `ai` |
+| Backend | Cloudflare Pages Functions (`functions/api/[[path]].js`) — serves `auth/*`, `progress`, `learning`, `learning/reader`, `mcp` (native MCP server), `learning-record`, `mcp/daily`, `mcp/progress`, `mcp/verification`, `ai` |
 | Database | Cloudflare D1 — user progress, notes, FSRS concept mastery, imported problems |
 | Auth | Google One Tap → JWT httpOnly cookie |
 | AI | Vercel AI SDK via `@ai-sdk/openai-compatible` against a BYO endpoint; in-process Vite dev AI bridge (claude/codex/gemini CLIs, no keys) |
