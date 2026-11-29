@@ -111,3 +111,11 @@ describe('curriculum guide', () => {
     expect(guide.problems.join(' ')).toMatch(/drill-nonexistent-review/u);
   });
 });
+
+describe('tool schema', () => {
+  it('tells callers that outcome is required for evidence-based assessments', async () => {
+    const { body } = await h.rpc('tools/list', {});
+    const tool = body.result.tools.find((item) => item.name === 'submit_assessment');
+    expect(tool.inputSchema.properties.outcome.description).toMatch(/except self-assessment/u);
+  });
+});

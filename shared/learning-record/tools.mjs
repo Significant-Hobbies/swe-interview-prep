@@ -696,7 +696,7 @@ const TOOLS = {
   submit_assessment: {
     title: 'Submit assessment',
     description:
-      'Persist assessment evidence for a concept, domain or free topic: method (self-assessment, socratic, explain-back, exercise, implementation, debugging, tradeoff-analysis, recall-check), question, learner response, your evaluation, gaps, demonstrated level, outcome (previously-known, newly-learned, needs-depth, needs-revision) and provenance. Updates the assessed level and schedules review. Self-assessment only updates the self-reported level.',
+      'Persist assessment evidence for a concept, domain or free topic: method (self-assessment, socratic, explain-back, exercise, implementation, debugging, tradeoff-analysis, recall-check), question, learner response, your evaluation, gaps, demonstrated level, outcome (previously-known, newly-learned, needs-depth, needs-revision; required unless method is self-assessment) and provenance. Updates the assessed level and schedules review. Self-assessment only updates the self-reported level.',
     inputSchema: s.object(
       {
         subject,
@@ -706,7 +706,7 @@ const TOOLS = {
         evaluation: s.text(8_000),
         gaps: strings(30),
         demonstratedLevel: s.enumOf(ASSESSED_LEVELS),
-        outcome: s.enumOf(OUTCOMES),
+        outcome: s.enumOf(OUTCOMES, 'Required for every method except self-assessment.'),
         score: {
           type: 'number',
           minimum: 0,
