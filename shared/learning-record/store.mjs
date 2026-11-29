@@ -943,22 +943,113 @@ export async function createCourse(db, userId, args, ctx) {
   return getCourse(db, userId, { courseId: id }, ctx);
 }
 
+function noteReadings(notes) {
+  const sections = { first: [], other: [], further: [] };
+  let section = 'other';
+  for (const line of (notes ?? '').split('\n')) {
+    if (/^\s*read first:\s*$/iu.test(line)) section = 'first';
+    if (/^\s*further reading:\s*$/iu.test(line)) section = 'further';
+    for (const match of line.matchAll(/https?:\/\/[^\s<>\x22\])]+/giu)) {
+      const url = URL.parse(match[0].replace(/[.,;]+$/u, ''));
+      if (!url || url.username || url.password) continue;
+      const label = line
+        .slice(0, match.index)
+        .trim()
+        .replace(/^[-*]\s*|[—–:]$/gu, '')
+        .trim();
+      const markdown = /\[([^\]]+)\]\($/u.exec(label)?.[1];
+      const title = markdown || (/^source$/iu.test(label) ? '' : label);
+      sections[section].push({ url: url.href, title: title || url.hostname });
+    }
+  }
+  const seen = new Set();
+  return Object.values(sections)
+    .flat()
+    .filter(({ url }) => {
+      const key = canonicalUrl(url);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+}
+
+export async function loadLessonReadings(db, userId, lessons) {
+  const annotated = lessons.map((lesson) => [lesson.id, noteReadings(lesson.notes)]);
+  const keys = [
+    ...new Set(annotated.flatMap(([, readings]) => readings.map(({ url }) => canonicalUrl(url)))),
+  ].slice(0, 1000);
+  if (!keys.length) return new Map();
+  const result = await db.execute({
+    sql: `SELECT id, title, canonical_url FROM learning_resources
+          WHERE user_id = ? AND canonical_url IN ${JSON_LIST}`,
+    args: [userId, JSON.stringify(keys)],
+  });
+  const saved = new Map(result.rows.map((row) => [row.canonical_url, row]));
+  return new Map(
+    annotated.map(([id, readings]) => [
+      id,
+      readings.map((reading) => {
+        const resource = saved.get(canonicalUrl(reading.url));
+        return resource ? { ...reading, title: resource.title, resourceId: resource.id } : reading;
+      }),
+    ])
+  );
+}
+
+const ACTIVE_COURSE_SESSION = `user_id = ? AND course_id = ? AND lesson_id = ?
+  AND kind = 'course-lesson' AND status = 'active'`;
+
+export async function getOpenCourseSession(db, userId, courseId, lessonId) {
+  const result = await db.execute({
+    sql: `SELECT * FROM learning_sessions WHERE ${ACTIVE_COURSE_SESSION}
+          ORDER BY started_at DESC, rowid DESC LIMIT 1`,
+    args: [userId, courseId, lessonId],
+  });
+  const row = result.rows[0];
+  if (!row) return null;
+  const { id, title, status, nextSteps, url, resourceIds } = sessionFromRow(row);
+  const firstResource = resourceIds[0];
+  const reading = firstResource
+    ? ((
+        await db.execute({
+          sql: 'SELECT id AS resourceId, title, url FROM learning_resources WHERE user_id = ? AND id = ?',
+          args: [userId, firstResource],
+        })
+      ).rows[0] ?? null)
+    : null;
+  return { id, title, status, nextSteps, url, reading };
+}
+
+export function prioritizeSessionReading(readings, session) {
+  const saved = session?.reading;
+  if (!saved || readings[0]?.resourceId === saved.resourceId) return readings;
+  return [saved, ...readings.filter((reading) => reading.resourceId !== saved.resourceId)];
+}
+
 export async function getCourse(db, userId, args, ctx) {
   const row = await requireOwned(db, 'learning_courses', userId, args.courseId, 'Course');
   const course = courseFromRow(row);
-  const states = await loadStates(db, userId, courseSubjectKeys(course));
-  const sessions = await db.execute({
-    sql: `SELECT id, kind, title, status, lesson_id, started_at, ended_at, summary FROM learning_sessions
-          WHERE user_id = ? AND course_id = ? ORDER BY started_at DESC LIMIT 10`,
-    args: [userId, course.id],
-  });
   const now = ctx?.now ?? new Date();
   const upcoming = nextLesson(course.lessons);
+  const [states, readings, activeSession, sessions] = await Promise.all([
+    loadStates(db, userId, courseSubjectKeys(course)),
+    loadLessonReadings(db, userId, course.lessons),
+    upcoming ? getOpenCourseSession(db, userId, course.id, upcoming.id) : null,
+    db.execute({
+      sql: `SELECT id, kind, title, status, lesson_id, started_at, ended_at, summary FROM learning_sessions
+            WHERE user_id = ? AND course_id = ? ORDER BY started_at DESC LIMIT 10`,
+      args: [userId, course.id],
+    }),
+  ]);
   return {
     course: {
       ...course,
       lessons: course.lessons.map((lesson) => ({
         ...lesson,
+        readings: prioritizeSessionReading(
+          readings.get(lesson.id) ?? [],
+          lesson.id === upcoming?.id ? activeSession : null
+        ),
         concepts: lesson.conceptIds.map((conceptId) => ({
           ...conceptSummary(CONCEPT_BY_ID.get(conceptId)),
           knowledge: presentState(
@@ -968,6 +1059,7 @@ export async function getCourse(db, userId, args, ctx) {
         })),
       })),
       nextLessonId: upcoming?.id ?? null,
+      activeSession,
       progress: courseProgress(course, states, now),
       recentSessions: sessions.rows.map((session) => ({
         id: session.id,
@@ -1383,6 +1475,54 @@ async function resourceIdsForTopic(db, userId, topic) {
     .map((row) => row.id);
 }
 
+export async function getLearningRecordProgress(db, userId, now) {
+  const since = new Date(now.getTime() - 7 * 86_400_000).toISOString();
+  const until = now.toISOString();
+  const [states, sessionTotals, assessmentTotal] = await Promise.all([
+    loadAllStates(db, userId),
+    db.execute({
+      sql: `SELECT COUNT(CASE WHEN status = 'completed' THEN 1 END) AS completed,
+              COUNT(CASE WHEN status = 'active' THEN 1 END) AS active,
+              COUNT(CASE WHEN status = 'completed' AND ended_at BETWEEN ? AND ? THEN 1 END) AS weekly
+            FROM learning_sessions WHERE user_id = ?`,
+      args: [since, until, userId],
+    }),
+    db.execute({
+      sql: `SELECT COUNT(*) AS weekly FROM learning_assessments
+            WHERE user_id = ? AND method <> 'self-assessment' AND assessed_at BETWEEN ? AND ?`,
+      args: [userId, since, until],
+    }),
+  ]);
+  const subjects = [...states.values()];
+  const sessions = sessionTotals.rows[0];
+  return {
+    completedSessions: Number(sessions.completed),
+    activeSessions: Number(sessions.active),
+    assessedSubjects: subjects.filter((state) => state.assessed_level).length,
+    dueReviews: subjects.filter((state) =>
+      ['due-for-review', 'needs-revision'].includes(categoryOf(state, now))
+    ).length,
+    weekly: {
+      completedSessions: Number(sessions.weekly),
+      assessments: Number(assessmentTotal.rows[0].weekly),
+    },
+  };
+}
+
+export async function listResourceTopics(db, userId) {
+  const result = await db.execute({
+    sql: `SELECT DISTINCT topic.value AS label FROM learning_resources, json_each(topics_json) topic
+          WHERE user_id = ? AND topic.type = 'text' ORDER BY label COLLATE NOCASE, label`,
+    args: [userId],
+  });
+  const topics = new Map();
+  for (const { label } of result.rows) {
+    const key = topicKey(label);
+    if (!topics.has(key)) topics.set(key, label);
+  }
+  return { topics: [...topics.values()] };
+}
+
 export async function listResources(db, userId, args) {
   const where = ['user_id = ?'];
   const params = [userId];
@@ -1406,8 +1546,11 @@ export async function listResources(db, userId, args) {
     params.push(JSON.stringify(await resourceIdsForTopic(db, userId, args.topic)));
   }
   if (args.q) {
-    where.push('(title LIKE ? OR summary LIKE ? OR canonical_url LIKE ?)');
-    params.push(`%${args.q}%`, `%${args.q}%`, `%${args.q}%`);
+    where.push(
+      "(title LIKE ? ESCAPE '\\' OR summary LIKE ? ESCAPE '\\' OR canonical_url LIKE ? ESCAPE '\\')"
+    );
+    const text = `%${args.q.replace(/[\\%_]/gu, '\\$&')}%`;
+    params.push(text, text, text);
   }
   const paging = keysetPage(args, ['created_at', 'id']);
   const result = await db.execute({
@@ -1642,6 +1785,76 @@ function startLessonStatement(userId, link, args, ctx, guard) {
   );
 }
 
+function availableLessonGuard(userId, courseId, lessonId) {
+  return {
+    sql: `EXISTS (SELECT 1 FROM learning_courses c, json_each(c.lessons_json) lesson
+          WHERE c.user_id = ? AND c.id = ? AND c.status = 'active'
+            AND json_extract(lesson.value, '$.id') = ?
+            AND json_extract(lesson.value, '$.status') IN ('active', 'planned')
+            AND NOT EXISTS (SELECT 1 FROM json_each(lesson.value, '$.dependsOn') prerequisite
+              WHERE NOT EXISTS (SELECT 1 FROM json_each(c.lessons_json) done
+                WHERE json_extract(done.value, '$.id') = prerequisite.value
+                  AND json_extract(done.value, '$.status') IN ('completed', 'skipped'))))`,
+    args: [userId, courseId, lessonId],
+  };
+}
+
+function unavailableLesson() {
+  return new LearningRecordError(
+    'version_conflict',
+    'This lesson is not available. Reopen the course and choose an available lesson.'
+  );
+}
+
+export function startBrowserLesson(db, userId, { idempotencyKey, ...args }, ctx) {
+  const idempotencySeed = idempotencyKey
+    ? `browser-lesson:${JSON.stringify([args.courseId, args.lessonId, args.startFresh === true, idempotencyKey])}`
+    : undefined;
+  return startSession(db, userId, args, { ...ctx, idempotencySeed, browserLesson: true });
+}
+
+async function startingResourceIds(db, userId, lesson, endedAt, resourceIds) {
+  if (!lesson || endedAt) return resourceIds;
+  const readings = await loadLessonReadings(db, userId, [lesson]);
+  const firstReading = readings.get(lesson.id)?.[0]?.resourceId;
+  return firstReading ? uniqueStrings([firstReading, ...(resourceIds ?? [])]) : resourceIds;
+}
+
+async function prepareSessionStart(db, userId, args, ctx) {
+  const times = sessionTimes(args, ctx);
+  const link = await validateCourseLink(db, userId, args.courseId, args.lessonId);
+  const lesson = link?.course.lessons.find((item) => item.id === args.lessonId);
+  const kind = args.kind ?? (args.courseId ? 'course-lesson' : 'exploration');
+  const resume = kind === 'course-lesson' && lesson && !times.endedAt && !args.startFresh;
+  const sessionKey = [userId, args.courseId, args.lessonId];
+  const eligibility = ctx.browserLesson
+    ? availableLessonGuard(...sessionKey)
+    : { sql: '1', args: [] };
+  const resourceIds = await startingResourceIds(
+    db,
+    userId,
+    lesson,
+    times.endedAt,
+    args.resourceIds
+  );
+  const recordInput = ctx.browserLesson
+    ? { ...args, conceptIds: lesson.conceptIds, topics: lesson.topics, resourceIds }
+    : { ...args, resourceIds };
+  const { record, planned } = await mergeRecord(db, userId, {}, recordInput, ctx);
+  return {
+    ...times,
+    link,
+    kind,
+    title: ctx.browserLesson ? lesson.title : args.title,
+    resume,
+    sessionKey,
+    eligibility,
+    resourceIds,
+    record,
+    planned,
+  };
+}
+
 /**
  * Create a session. The session row, its inline resources, lesson status and
  * (for retrospective logs) engagement all commit in one batch, so a retry
@@ -1654,30 +1867,45 @@ export async function startSession(db, userId, args, ctx) {
     args: [userId, id],
   });
   if (existing.rows[0]) return getSession(db, userId, { sessionId: id });
-  const { startedAt, endedAt, duration } = sessionTimes(args, ctx);
-  const link = await validateCourseLink(db, userId, args.courseId, args.lessonId);
-  const { record, planned } = await mergeRecord(db, userId, {}, args, ctx);
+  const {
+    startedAt,
+    endedAt,
+    duration,
+    link,
+    kind,
+    title,
+    resume,
+    sessionKey,
+    eligibility,
+    resourceIds,
+    record,
+    planned,
+  } = await prepareSessionStart(db, userId, args, ctx);
   const token = crypto.randomUUID();
   const guard = tokenGuard('learning_sessions', 'id', id, userId, token);
   const linkGuard = sessionWriteGuard(
     userId,
     args.courseId,
     args.lessonId,
-    args.resourceIds,
+    resourceIds,
     planned.map((plan) => plan.id)
   );
+  const reuseGuard = resume
+    ? `AND NOT EXISTS (SELECT 1 FROM learning_sessions WHERE ${ACTIVE_COURSE_SESSION})`
+    : '';
   const statements = [
     {
       sql: `INSERT INTO learning_sessions (id, user_id, kind, status, title, course_id, lesson_id,
               record_json, summary, started_at, ended_at, duration_minutes, write_token, created_at, updated_at)
-            SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE ${linkGuard.sql}
+            SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+            WHERE ${linkGuard.sql} AND ${eligibility.sql} ${reuseGuard}
             ON CONFLICT(id) DO NOTHING`,
       args: [
         id,
         userId,
-        args.kind ?? (args.courseId ? 'course-lesson' : 'exploration'),
+        kind,
         endedAt ? 'completed' : 'active',
-        args.title,
+        title,
         args.courseId ?? null,
         args.lessonId ?? null,
         serializeRecord(record),
@@ -1689,6 +1917,8 @@ export async function startSession(db, userId, args, ctx) {
         nowIso(ctx),
         nowIso(ctx),
         ...linkGuard.args,
+        ...eligibility.args,
+        ...(resume ? sessionKey : []),
       ],
     },
     ...plannedResourceStatements(userId, planned, ctx, guard),
@@ -1696,16 +1926,24 @@ export async function startSession(db, userId, args, ctx) {
   const lessonStatement = startLessonStatement(userId, link, args, ctx, guard);
   if (lessonStatement) statements.push(lessonStatement);
   if (endedAt) statements.push(...engagementStatements(userId, record, endedAt, ctx, guard, id));
-  await db.batch(statements);
-  const created = await db.execute({
-    sql: 'SELECT id FROM learning_sessions WHERE user_id = ? AND id = ?',
-    args: [userId, id],
+  // D1 serializes these batches. Read the winning row in the same transaction
+  // so concurrent starts agree even if the session closes before the response.
+  const existingSession = resume ? `OR (${eligibility.sql} AND ${ACTIVE_COURSE_SESSION})` : '';
+  statements.push({
+    sql: `SELECT id FROM learning_sessions WHERE (user_id = ? AND id = ?) ${existingSession}
+          ORDER BY (id = ?) DESC, started_at DESC, rowid DESC LIMIT 1`,
+    args: [userId, id, ...(resume ? [...eligibility.args, ...sessionKey] : []), id],
   });
-  if (!created.rows[0])
+  const written = (await db.batch(statements)).at(-1).rows[0];
+  if (!written && ctx.browserLesson) throw unavailableLesson();
+  if (!written)
     throw notFound(
       'A linked course, lesson or resource was removed while the session was being started.'
     );
-  return getSession(db, userId, { sessionId: id });
+  return {
+    ...(await getSession(db, userId, { sessionId: written.id })),
+    resumed: written.id !== id,
+  };
 }
 
 /**
@@ -2064,6 +2302,9 @@ export async function getSession(db, userId, args) {
         ? { id: courseRow.id, title: courseRow.title, url: links.course(courseRow.id) }
         : null,
       lesson: lesson ? { id: lesson.id, title: lesson.title, status: lesson.status } : null,
+      readings: lesson
+        ? ((await loadLessonReadings(db, userId, [lesson])).get(lesson.id) ?? [])
+        : [],
       concepts: uniqueStrings(
         [...session.conceptIds, ...assessments.rows.map((item) => item.subject_key)],
         500

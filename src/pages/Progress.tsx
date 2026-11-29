@@ -2,6 +2,8 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 
 import { ConceptMasteryReadState } from '../components/ConceptMasteryReadState';
+import { LearningRecordEvidence } from '../components/LearningRecordEvidence';
+import { type LearningRecordProgress, useLearningRecordView } from '../hooks/useLearningRecordView';
 import { RetentionDashboard } from '../components/RetentionDashboard';
 import { WeeklyReport } from '../components/WeeklyReport';
 import { Sparkline } from '../components/viz';
@@ -15,6 +17,7 @@ export default function Progress() {
   const { mastery, loading, error, refresh } = useConceptMastery();
   const { artifacts } = useArtifactStore();
   const { drills } = useDrillStore();
+  const record = useLearningRecordView<LearningRecordProgress>('progress');
 
   const overall = rollupMastery(
     ALL_CONCEPTS.map((c) => c.id),
@@ -35,6 +38,7 @@ export default function Progress() {
       <div className="mx-auto w-full max-w-5xl px-6 py-16 lg:py-24">
         <h1 className="mb-6 text-2xl font-semibold">Progress</h1>
         <ConceptMasteryReadState error={error} refresh={refresh} />
+        {record.signedIn && <LearningRecordEvidence data={record.data} error={record.error} />}
       </div>
     );
   }
@@ -45,7 +49,7 @@ export default function Progress() {
         <div className="dot-grid pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
 
         <div className="mb-6 font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
-          Mastery
+          Web practice mastery
         </div>
 
         <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
@@ -104,6 +108,7 @@ export default function Progress() {
         <RetentionDashboard />
       </section>
 
+      {record.signedIn && <LearningRecordEvidence data={record.data} error={record.error} />}
       <section className="section-rule mt-16 pt-10">
         <WeeklyReport />
       </section>

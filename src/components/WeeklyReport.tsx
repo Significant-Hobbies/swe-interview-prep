@@ -60,7 +60,9 @@ export function WeeklyReport() {
           <Calendar className="h-4 w-4 text-sky-400" />
           <div>
             <div className="text-sm font-semibold text-white">Weekly reality check</div>
-            <div className="text-[11px] text-white/40">Heuristic by default · AI optional</div>
+            <div className="text-[11px] text-white/40">
+              Web practice · heuristic by default · AI optional
+            </div>
           </div>
         </div>
         <div className="flex gap-2">

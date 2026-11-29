@@ -30,7 +30,8 @@ disagrees with code, code wins.
 | `/wars/tradeoff`, `/wars/tradeoff/:matchId` | Local preview, unranked solo-AI session, or authenticated live Tradeoff workbench using the shared Monaco + Excalidraw artifact tools |
 | `/wars/challenge/:token` | Sanitized public challenge preview |
 | `/wars/results/:slug` | Sanitized public match result |
-| `/progress`, `/progress/all` | Mastery rollups + notes |
+| `/progress`, `/progress/all` | Web practice mastery and notes, alongside signed-in learning-record activity and assessment counts |
+| `/record`, `/record/:kind/:id` | Personalized courses, session checkpoints, filterable saved reading, and assessed knowledge |
 | `/build`, `/drills/:id` | BuildLab (hands-on build/drill workspace) |
 | `/labs`, `/labs/:labId` | Lab catalog + configuration workshop + deterministic Systems Lab scenario runner |
 | `/labs/decision/:labId` | Six local decision labs: inference capacity, capacity planning, evaluation confidence, model routing, RAG readiness, and inference benchmarking |
@@ -251,7 +252,12 @@ The older `GET /api/mcp/*` projections remain for compatibility.
 
 The learner can see the same record at `/record` (courses, sessions and
 resources have their own `/record/<kind>/<id>` pages, which are the deep links
-the tools return). The page is read-only and never required.
+the tools return). The signed-in Dashboard uses the same adaptive next step as
+MCP when a personal learning record supplies it. Open its reading and start or
+resume the course session from either client. The browser can start a session,
+and ChatGPT can record checkpoint notes and assess the learner through MCP.
+The two assessment systems remain independent. See
+[ADR 0013](../architecture/decisions/0013-shared-learning-continuation.md).
 
 ## Learning catalog access
 

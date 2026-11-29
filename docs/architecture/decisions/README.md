@@ -18,6 +18,7 @@ new ADR that supersedes the old one and link back.
 | 0010 | Cloudflare D1 for relational persistence | Accepted | 2026-08 |
 | 0011 | Agent-writable learning record over a native MCP server | Accepted | 2026-11 |
 | 0012 | [Retire the Reader adapter](0012-retire-reader-adapter.md) | Accepted | 2026-11 |
+| 0013 | [Share course continuation between the browser and MCP](0013-shared-learning-continuation.md) | Accepted | 2026-11 |
 
 ## Format
 

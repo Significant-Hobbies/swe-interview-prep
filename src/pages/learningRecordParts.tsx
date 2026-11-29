@@ -276,67 +276,53 @@ export function KnowledgeSection({ data, more }: SectionProps) {
 }
 
 export function CoursesSection({ data, more }: SectionProps) {
+  const courses: Json[] = data.courses;
+  const primary = courses.find((course) => course.isPrimary);
+  const optional = courses.filter((course) => course !== primary);
   return (
-    <Section id="courses" title="Courses" count={data.coursesCount} footer={more}>
-      {data.courses.length ? (
-        <ul className="divide-y divide-white/5">
-          {data.courses.map((course: Json) => (
-            <li key={course.id} className="py-3">
-              <Link
-                to={recordHref('courses', course.id)}
-                className="group flex flex-wrap items-baseline justify-between gap-3"
-              >
-                <span className="text-white group-hover:underline">{course.title}</span>
-                <span className="flex items-center gap-2">
-                  {course.isPrimary && <Pill tone="sky">primary</Pill>}
-                  <Pill>{course.status}</Pill>
-                  <span className="font-mono text-xs text-white/40">
-                    {course.completedLessons}/{course.lessonCount} lessons
-                  </span>
-                </span>
-              </Link>
-              {course.nextLesson && (
-                <p className="mt-1 text-xs text-white/45">Next: {course.nextLesson.title}</p>
-              )}
-            </li>
-          ))}
-        </ul>
+    <Section id="courses" title="Courses">
+      {primary && <CourseLinks courses={[primary]} />}
+      {primary && (optional.length > 0 || more) ? (
+        <details className="mt-3 border-t border-white/10 pt-3 text-sm text-white/65">
+          <summary className="min-h-8 cursor-pointer">Browse other courses</summary>
+          <CourseLinks courses={optional} />
+          {more}
+        </details>
       ) : (
-        <Empty>No courses yet.</Empty>
+        <>
+          {optional.length > 0 && <CourseLinks courses={optional} />}
+          {courses.length === 0 && <Empty>No courses yet.</Empty>}
+          {more}
+        </>
       )}
     </Section>
   );
 }
 
-function ResourceRow({ resource }: { resource: Json }) {
-  const statusTone = resource.status === 'completed' ? 'emerald' : 'muted';
+function CourseLinks({ courses }: { courses: Json[] }) {
   return (
-    <li className="flex flex-wrap items-baseline justify-between gap-3 py-3">
-      <Link to={recordHref('resources', resource.id)} className="text-white hover:underline">
-        {resource.title}
-      </Link>
-      <span className="flex items-center gap-2">
-        <Pill>{resource.kind}</Pill>
-        <Pill tone={statusTone}>{resource.status}</Pill>
-      </span>
-    </li>
-  );
-}
-
-export function ResourcesSection({ data, more }: SectionProps) {
-  const resources: Json[] = data.resources;
-  return (
-    <Section id="resources" title="Reading" count={data.resourcesCount} footer={more}>
-      {resources.length ? (
-        <ul className="divide-y divide-white/5">
-          {resources.map((resource) => (
-            <ResourceRow key={resource.id} resource={resource} />
-          ))}
-        </ul>
-      ) : (
-        <Empty>Share an article or paper with your assistant and it will appear here.</Empty>
-      )}
-    </Section>
+    <ul className="divide-y divide-white/5">
+      {courses.map((course) => (
+        <li key={course.id} className="py-3">
+          <Link
+            to={recordHref('courses', course.id)}
+            className="group flex flex-wrap items-baseline justify-between gap-3"
+          >
+            <span className="text-white group-hover:underline">{course.title}</span>
+            <span className="flex flex-wrap items-center gap-2">
+              {course.isPrimary && <Pill tone="sky">primary</Pill>}
+              <Pill>{course.status}</Pill>
+              <span className="font-mono text-xs text-white/40">
+                {course.completedLessons}/{course.lessonCount} lessons
+              </span>
+            </span>
+          </Link>
+          {course.nextLesson && (
+            <p className="mt-1 text-xs text-white/50">Next: {course.nextLesson.title}</p>
+          )}
+        </li>
+      ))}
+    </ul>
   );
 }
 
