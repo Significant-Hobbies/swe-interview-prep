@@ -87,7 +87,7 @@ Out of scope: ATS/job-application features, Vercel/serverless migration, and new
 |-------|--------|
 | Frontend | React 19, Vite, React Router, Tailwind CSS |
 | Editor / viz | Monaco Editor, Excalidraw; TypeScript runs in-browser (sucrase); Go via client-side WASM interpreter (R2-hosted) with `/api/go-run`→go.dev fallback |
-| Backend | Cloudflare Pages Functions (`functions/api/[[path]].js`) — serves `auth/*`, `progress`, `learning`, `learning/reader`, `mcp` (native MCP server), `learning-record`, `mcp/daily`, `mcp/progress`, `mcp/verification`, `ai` |
+| Backend | Cloudflare Pages Functions (`functions/api/[[path]].js`) — serves `auth/*`, `progress`, `learning`, `mcp` (native MCP server), `learning-record`, `mcp/daily`, `mcp/progress`, `mcp/verification`, `ai` |
 | Database | Cloudflare D1 — user progress, notes, FSRS concept mastery, imported problems |
 | Auth | Google One Tap → JWT httpOnly cookie |
 | AI | Vercel AI SDK via `@ai-sdk/openai-compatible` against a BYO endpoint; in-process Vite dev AI bridge (claude/codex/gemini CLIs, no keys) |
@@ -168,7 +168,7 @@ External: LeetCode API (import), multi-provider LLM APIs
 
 **Primary routes:** `/dashboard` (`/` redirects here) · `/learn` · `/practice` · `/wars` · `/mock` · `/playground` · `/progress` · `/build` (BuildLab) · `/library` · `/sources` · `/session/:date/:sessionId` · concept/roadmap/project detail pages. `/today` redirects to `/dashboard`.
 
-**Primary API (prod Pages Function):** `/api/auth/google` · `/api/auth/logout` · `/api/auth/verify` · `/api/progress` · `/api/learning?action=…` · `/api/learning/reader` · `/api/mcp/daily` · `/api/mcp/progress` · `/api/mcp/verification` · `/api/ai` · `/api/ai/chat` · `/api/wars/*`. The chat stream is owner-authenticated and accepts BYOK or deployment AI configuration. `/api/chat`, `/api/chats`, `/api/notes`, `/api/problems`, `/api/go-run` are dev/legacy handlers, not served in prod.
+**Primary API (prod Pages Function):** `/api/auth/google` · `/api/auth/logout` · `/api/auth/verify` · `/api/progress` · `/api/learning?action=…` · `/api/mcp/daily` · `/api/mcp/progress` · `/api/mcp/verification` · `/api/ai` · `/api/ai/chat` · `/api/wars/*`. The chat stream is owner-authenticated and accepts BYOK or deployment AI configuration. `/api/chat`, `/api/chats`, `/api/notes`, `/api/problems`, `/api/go-run` are dev/legacy handlers, not served in prod.
 
 | Surface | Role |
 |---------|------|
@@ -201,9 +201,8 @@ External: LeetCode API (import), multi-provider LLM APIs
 - **AI-native foundations path:** `/learn` presents one compact macro-sequence from machine foundations through parallel DSA and AI-engineering study into system-design synthesis while linking to the existing detailed roadmaps as the canonical learning plans.
 - **Unified learning sources:** `/sources` indexes all 19 active Fleet project study queues and research-paper paths without copying canonical source bodies. The source catalog, source detail, and session routes require the configured owner Google account.
 - **Adaptive daily sessions:** `/session/:date/:sessionId` creates a fresh 30-minute session. The owner can choose any populated source or use the balanced High Signal + due-learning plan, run unlimited sessions per day, answer questions at the end, and have recall quality scheduled through the existing FSRS implementation.
-- **Private Reader adapter:** saved Reader articles load at request time through the authenticated server proxy. Article bodies and Reader credentials are never emitted into the static catalog or client bundle.
 - **High Signal adapter:** the checked-in registry consumes the versioned compact daily feed, rejects unsupported payloads, and fails stale instead of inventing fresh content.
-- **External learning handoff:** project, research, briefing, and Reader items can be studied in sessions, marked for FSRS review, saved into the notes store, and opened as a prefilled Playground exercise without changing native concepts.
+- **External learning handoff:** project, research, and briefing items can be studied in sessions, marked for FSRS review, saved into the notes store, and opened as a prefilled Playground exercise without changing native concepts.
 - **Repository Library:** `/library` restores 14 embedded GitHub learning repositories with searchable source cards, original section hierarchy, and repository exercises in read/practice modes behind owner authentication.
 - **DSA practice:** Monaco editor, pattern-based problem grouping (sliding window, two pointers, etc.), LeetCode import via API.
 - **LLD / HLD:** Excalidraw integration for architecture diagrams on problem views.

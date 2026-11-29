@@ -141,7 +141,6 @@ route set (anything else returns `404 API route not found`):
 | `GET /api/auth/verify` | Verify JWT | JWT |
 | `GET /api/progress` | Progress rollups | JWT |
 | `GET/POST /api/learning?action=…` | Consolidated learning API (see actions below) | JWT for auth actions |
-| `GET /api/learning/reader` | Private Reader adapter proxy | Owner |
 | `POST /api/mcp` | Native MCP server: learning profile, knowledge state, courses, sessions, resources, assessments, curriculum gaps, adaptive daily priority, curriculum search | Auth0 OAuth, `swe-interview-prep.read`; mutations also `swe-interview-prep.write` |
 | `GET /api/learning-record?view=…` | Read-only learning record for the `/record` pages | JWT |
 | `GET /api/mcp/attempts` | Recent drill attempts: submitted code plus the statements the grader runs | Auth0 OAuth, `swe-interview-prep.read` |
@@ -254,13 +253,8 @@ The learner can see the same record at `/record` (courses, sessions and
 resources have their own `/record/<kind>/<id>` pages, which are the deep links
 the tools return). The page is read-only and never required.
 
-## Owner-only surfaces
+## Learning catalog access
 
-Only one remains: the Reader adapter (`GET /api/learning/reader`), which
-proxies a private token and requires the configured owner Google account.
-
-`/sources`, `/session/:date/:sessionId`, and `/library` used to sit behind the
-same gate and no longer do. Nothing they render is personal — the sources feed
-and library content are generated and vendored files committed to the repo, and
-session progress is local until you sign in. Gating them only hid public
-material behind a login.
+`/sources`, `/session/:date/:sessionId`, and `/library` are available to guests.
+The sources feed and library content come from files committed to the repo.
+Session progress stays local until you sign in.

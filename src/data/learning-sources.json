@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-07-16T15:36:50.729Z",
+  "generatedAt": "2026-11-29T06:08:39.728Z",
   "sources": [
     {
       "id": "swe-native",
@@ -403,15 +403,6 @@
       "canonicalUrl": "https://papers.highsignal.app/paths",
       "itemCount": 5,
       "syncStatus": "fresh"
-    },
-    {
-      "id": "reader",
-      "kind": "reader",
-      "label": "Reader: Saved Articles",
-      "description": "Private saved blogs and articles loaded after Google authentication.",
-      "canonicalUrl": "https://read.significanthobbies.com",
-      "itemCount": 0,
-      "syncStatus": "pending"
     }
   ],
   "items": [

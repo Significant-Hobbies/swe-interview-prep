@@ -2,7 +2,7 @@ import snapshotData from './learning-sources.json';
 import { isDue } from '../lib/conceptState';
 import { reviewConcept, type MasteryRating, type MasteryRow } from '../lib/fsrs';
 
-type LearningSourceKind = 'native' | 'briefing' | 'project' | 'research' | 'reader';
+type LearningSourceKind = 'native' | 'briefing' | 'project' | 'research';
 
 interface LearningAssessment {
   id: string;
@@ -23,7 +23,7 @@ interface LearningReviewQuestion {
   type: string;
 }
 
-export interface LearningSource {
+interface LearningSource {
   id: string;
   kind: LearningSourceKind;
   label: string;
@@ -66,7 +66,7 @@ export interface LearningItem {
   assessments?: LearningAssessment[];
 }
 
-export interface LearningSourceSnapshot {
+interface LearningSourceSnapshot {
   schemaVersion: number;
   generatedAt: string;
   sources: LearningSource[];
@@ -124,11 +124,10 @@ export function rateLearningItem(itemId: string, rating: MasteryRating): Learnin
 
 export function buildDailyLearningSession(
   date: string,
-  dynamicItems: LearningItem[] = [],
   sourceId?: string
 ): { items: LearningItem[]; studyMinutes: number; reviewMinutes: number; totalMinutes: number } {
   const progress = loadLearningProgress();
-  const allItems = [...LEARNING_SOURCES.items, ...dynamicItems];
+  const allItems = LEARNING_SOURCES.items;
   const briefing = allItems.find((item) => item.sourceKind === 'briefing');
   const durable = allItems.filter(
     (item) => item.sourceKind !== 'briefing' && (!sourceId || item.sourceId === sourceId)

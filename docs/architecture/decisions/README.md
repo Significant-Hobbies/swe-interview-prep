@@ -12,11 +12,12 @@ new ADR that supersedes the old one and link back.
 | 0004 | FSRS spaced repetition for concept mastery | Accepted | 2026-04 |
 | 0005 | Socratic AI never gives direct solutions | Accepted | 2026-04 |
 | 0006 | In-process Vite dev AI bridge (replace local-ai submodule) | Accepted | 2026-06 |
-| 0007 | Unified learning-sources registry (reference-only) | Accepted | 2026-07 |
+| 0007 | Unified learning-sources registry (reference-only) | Reader adapter superseded by 0012 | 2026-07 |
 | 0008 | Embedded GitHub learning library | Accepted | 2026-02 |
 | 0009 | Remove the Go runtime instead of keeping it behind a flag | Accepted | 2026-07 |
 | 0010 | Cloudflare D1 for relational persistence | Accepted | 2026-08 |
 | 0011 | Agent-writable learning record over a native MCP server | Accepted | 2026-11 |
+| 0012 | [Retire the Reader adapter](0012-retire-reader-adapter.md) | Accepted | 2026-11 |
 
 ## Format
 

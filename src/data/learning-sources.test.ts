@@ -99,15 +99,9 @@ describe('unified learning sources', () => {
     }
   });
 
-  it('keeps Reader visible even when the local API token is not configured', () => {
-    const reader = LEARNING_SOURCES.sources.find((source) => source.id === 'reader');
-    expect(reader).toMatchObject({ kind: 'reader', syncStatus: 'pending', itemCount: 0 });
-    expect(LEARNING_SOURCES.items.some((item) => item.sourceKind === 'reader')).toBe(false);
-  });
-
   it('builds repeatable 30-minute sessions for a chosen source', () => {
     memory.clear();
-    const first = buildDailyLearningSession('2026-07-12:1', [], 'project:posttrainllm');
+    const first = buildDailyLearningSession('2026-07-12:1', 'project:posttrainllm');
     const now = new Date().toISOString();
     saveLearningProgress(
       Object.fromEntries(
@@ -123,7 +117,7 @@ describe('unified learning sources', () => {
         ])
       )
     );
-    const next = buildDailyLearningSession('2026-07-12:2', [], 'project:posttrainllm');
+    const next = buildDailyLearningSession('2026-07-12:2', 'project:posttrainllm');
 
     expect(first.totalMinutes).toBe(30);
     expect(first.items.length).toBeGreaterThan(0);

@@ -455,9 +455,7 @@ function addDerivedAssessments(items) {
           question:
             item.sourceKind === 'research'
               ? `What is the recommended focus when studying “${item.title}”?`
-              : item.sourceKind === 'reader'
-                ? `Which takeaway belongs to the saved article “${item.title}”?`
-                : `Which statement best describes “${item.title}” in ${item.project}?`,
+              : `Which statement best describes “${item.title}” in ${item.project}?`,
           options: rotated,
           correctIndex: rotated.indexOf(assessmentSeed.answer),
           explanation: assessmentSeed.explanation || assessmentSeed.answer,
@@ -481,21 +479,7 @@ if (brief.warning) console.warn(`High Signal learning feed is stale: ${brief.war
 const snapshot = {
   schemaVersion: 1,
   generatedAt: new Date().toISOString(),
-  sources: [
-    nativeSource(),
-    brief.source,
-    ...projects.sources,
-    ...research.sources,
-    {
-      id: 'reader',
-      kind: 'reader',
-      label: 'Reader: Saved Articles',
-      description: 'Private saved blogs and articles loaded after Google authentication.',
-      canonicalUrl: 'https://read.significanthobbies.com',
-      itemCount: 0,
-      syncStatus: 'pending',
-    },
-  ],
+  sources: [nativeSource(), brief.source, ...projects.sources, ...research.sources],
   items: addDerivedAssessments([...brief.items, ...projects.items, ...research.items]).map(
     (item) => ({
       ...item,
@@ -518,9 +502,13 @@ if (existsSync(OUTPUT)) {
   if (previousContent === nextContent) snapshot.generatedAt = previous.generatedAt;
 }
 writeFileSync(OUTPUT, `${JSON.stringify(snapshot, null, 2)}\n`);
-execFileSync('pnpm', ['exec', 'biome', 'format', '--write', OUTPUT], {
-  cwd: APP_ROOT,
-  stdio: 'ignore',
-});
+execFileSync(
+  'pnpm',
+  ['exec', 'biome', 'format', '--write', '--json-formatter-enabled=true', OUTPUT],
+  {
+    cwd: APP_ROOT,
+    stdio: 'inherit',
+  }
+);
 console.log(`Wrote ${OUTPUT}`);
 console.log(`Sources: ${snapshot.sources.length}; items: ${snapshot.items.length}`);

@@ -8,7 +8,6 @@ import {
   type LearningItem,
 } from '../data/learning-sources';
 import { useProfile } from '../hooks/useProfile';
-import { useReaderLearning } from '../hooks/useReaderLearning';
 import { trackFilter } from '../lib/profile';
 import { tagsMatchTracks } from '../lib/trackMatch';
 
@@ -16,7 +15,6 @@ const SOURCE_PREFIX = {
   briefing: 'News',
   project: 'Project',
   research: 'Research',
-  reader: 'Reader',
   native: 'Native',
 };
 
@@ -27,24 +25,15 @@ function itemHref(item: LearningItem, sprint = false) {
 export default function LearningSources() {
   const [query, setQuery] = useState('');
   const [sourceId, setSourceId] = useState('all');
-  const reader = useReaderLearning();
   const { profile } = useProfile();
   const tracks = trackFilter(profile);
   const progress = loadLearningProgress();
-  const allItems = useMemo(() => [...LEARNING_SOURCES.items, ...reader.items], [reader.items]);
-  const allSources = useMemo(
-    () =>
-      LEARNING_SOURCES.sources.map((source) =>
-        source.id === 'reader' && reader.source ? reader.source : source
-      ),
-    [reader.source]
-  );
-  const sourceOptions = allSources.filter(
+  const sourceOptions = LEARNING_SOURCES.sources.filter(
     (source) => source.itemCount > 0 && source.kind !== 'native'
   );
   const items = useMemo(() => {
     const normalized = query.trim().toLowerCase();
-    const matching = allItems.filter((item) => {
+    const matching = LEARNING_SOURCES.items.filter((item) => {
       if (sourceId !== 'all' && item.sourceId !== sourceId) return false;
       if (!normalized) return true;
       return [item.title, item.summary, item.project, item.collection, ...item.tracks]
@@ -59,7 +48,7 @@ export default function LearningSources() {
     if (!inTracks.length) return matching;
     const inTrackIds = new Set(inTracks.map((item) => item.id));
     return [...inTracks, ...matching.filter((item) => !inTrackIds.has(item.id))];
-  }, [allItems, query, sourceId, tracks]);
+  }, [query, sourceId, tracks]);
   const completed = Object.values(progress).filter((entry) => entry.status === 'completed').length;
   const sprintItem = items.find((item) => progress[item.id]?.status !== 'completed') || items[0];
 
@@ -74,29 +63,16 @@ export default function LearningSources() {
             One place for everything worth learning.
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-6 text-white/55 sm:text-base">
-            Daily news, project lessons, research paths, interview tracks, and saved reading. Source
-            material stays where it belongs; progress and practice live here.
+            Daily news, project lessons, research paths, and interview tracks. Progress and practice
+            live here.
           </p>
         </div>
         <div className="grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-white/10 bg-white/10 text-center">
-          <Metric value={allItems.length} label="items" />
+          <Metric value={LEARNING_SOURCES.items.length} label="items" />
           <Metric value={sourceOptions.length + 1} label="sources" />
           <Metric value={completed} label="completed" />
         </div>
       </header>
-      {reader.failed && (
-        <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-white/70">
-          <p role="alert">Could not load Reader items.</p>
-          <button
-            type="button"
-            onClick={reader.retry}
-            className="min-h-11 rounded-md border border-white/15 px-4 text-white hover:bg-white/5"
-          >
-            Try again
-          </button>
-        </div>
-      )}
-
       <section className="sticky top-16 z-30 -mx-4 border-b border-white/10 bg-black/90 px-4 py-4 backdrop-blur-xl md:-mx-6 md:px-6">
         <div className="mx-auto grid max-w-[1400px] gap-3 lg:grid-cols-[minmax(260px,1fr)_auto_auto] lg:items-center">
           <label className="relative min-w-0">

@@ -155,7 +155,7 @@ graph TB
 
 - **Frontend**: React 19 SPA with TailwindCSS, Monaco Editor for code, Excalidraw for diagrams
 - **Dev AI bridge**: in-process Vite plugin (`vite-plugin-local-ai.js`) streams the claude/codex/gemini CLIs at `/api/chat` so local dev needs no API keys; ships nothing to prod
-- **Backend**: The production Cloudflare Pages Function (`functions/api/[[path]].js`) serves auth, `/api/progress`, the consolidated `/api/learning?action=…` surface, the Reader adapter, and the `/api/ai` catalog. AI generation uses an OpenAI-compatible endpoint; `/api/chat` and `/api/go-run` are dev/legacy handlers not deployed by the Pages Function
+- **Backend**: The production Cloudflare Pages Function (`functions/api/[[path]].js`) serves auth, `/api/progress`, the consolidated `/api/learning?action=…` surface, and the `/api/ai` catalog. AI generation uses an OpenAI-compatible endpoint; `/api/chat` and `/api/go-run` are dev/legacy handlers not deployed by the Pages Function
 - **Database**: Cloudflare D1 stores user progress, notes, FSRS concept mastery (`concept_mastery`), and imported problems through the Pages `DB` binding
 - **Auth**: Google One Tap posts credentials to `/api/auth/google`; the server issues an httpOnly JWT cookie
 - **External Integrations**: LeetCode API for problem import, multiple AI providers for hints

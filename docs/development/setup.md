@@ -33,7 +33,7 @@ route set. The `api/*.mjs` handlers are dev/legacy only and are not deployed.
 | `/api/chats`, `/api/notes` | In-memory Vite stubs | Not served |
 | `/api/progress`, `/api/auth/*` | In-memory Vite stubs | Pages Function → D1 |
 | `/api/learning?action=…` | Legacy `api/learning.mjs` → `dispatchLearningAction` → Fetch `handlers/` | Pages Function → `dispatchLearningAction` → Fetch `handlers/` |
-| `/api/learning/reader`, `/api/ai` | (dev stubs / static) | Pages Function |
+| `/api/ai` | (dev stubs / static) | Pages Function |
 
 `tag` is a `/api/learning?action=tag` action, not a top-level `/api/tag`
 route. The `api/*.mjs` handlers and the Pages Function both share `handlers/`
