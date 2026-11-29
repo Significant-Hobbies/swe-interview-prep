@@ -1367,6 +1367,22 @@ export async function getResource(db, userId, args) {
   };
 }
 
+/**
+ * Resources tagged with a topic, matched by normalized topic key (the same
+ * identity as knowledge and history), so case and script differences that
+ * SQLite's ASCII-only lower() misses still match.
+ */
+async function resourceIdsForTopic(db, userId, topic) {
+  const key = topicKey(topic);
+  const result = await db.execute({
+    sql: "SELECT id, topics_json FROM learning_resources WHERE user_id = ? AND topics_json <> '[]'",
+    args: [userId],
+  });
+  return result.rows
+    .filter((row) => parseJson(row.topics_json, []).some((label) => topicKey(label) === key))
+    .map((row) => row.id);
+}
+
 export async function listResources(db, userId, args) {
   const where = ['user_id = ?'];
   const params = [userId];
@@ -1386,10 +1402,8 @@ export async function listResources(db, userId, args) {
     params.push(args.conceptId);
   }
   if (args.topic) {
-    where.push(
-      'EXISTS (SELECT 1 FROM json_each(learning_resources.topics_json) WHERE lower(value) = lower(?))'
-    );
-    params.push(args.topic);
+    where.push(`id IN ${JSON_LIST}`);
+    params.push(JSON.stringify(await resourceIdsForTopic(db, userId, args.topic)));
   }
   if (args.q) {
     where.push('(title LIKE ? OR summary LIKE ? OR canonical_url LIKE ?)');

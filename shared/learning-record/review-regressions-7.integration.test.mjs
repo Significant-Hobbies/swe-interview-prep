@@ -119,3 +119,16 @@ describe('tool schema', () => {
     expect(tool.inputSchema.properties.outcome.description).toMatch(/except self-assessment/u);
   });
 });
+
+describe('resource topics', () => {
+  it('filters resources by normalized topic key, beyond ASCII case', async () => {
+    await h.ok('save_learning_resource', {
+      url: 'https://example.com/greek',
+      title: 'Greek',
+      topics: ['ΔΟΚΙΜΉ'],
+    });
+    await h.ok('save_learning_resource', { url: 'https://example.com/other', title: 'Other' });
+    const { items } = await h.ok('list_learning_resources', { topic: 'δοκιμή' });
+    expect(items.map((item) => item.title)).toEqual(['Greek']);
+  });
+});

@@ -26,11 +26,15 @@ record tables were verified empty afterwards.
 
 Eight rounds of independent Codex review produced regression suites
 `shared/learning-record/review-regressions*.integration.test.mjs`.
-Not yet verified: prompt-level ChatGPT use of the tools, and a fresh visual
-check of `/record` after its last edits (unit-tested only). Known gap:
-resource topic filtering matches labels case-insensitively rather than by
-normalized topic key. Existing ChatGPT connections must reconnect once to
-grant the write permission.
+Prompt-level ChatGPT use was verified on 2026-11-29 after reconnecting the
+connector: from natural-language requests ChatGPT saved an article, ran a
+reading session, quizzed, recorded one assessment only after the learner's
+answer, completed the session and deleted its records. Its first assessment
+call omitted `outcome`; the schema now says it is required except for
+self-assessment. Resource topic filters match by normalized topic key. The
+owner's 67 Reader links were imported as learning resources before Reader was
+retired. Not yet verified: a fresh visual check of `/record` after its last
+edits (unit-tested only).
 
 ## Scale release candidate
 
