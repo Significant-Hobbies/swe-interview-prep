@@ -3,7 +3,7 @@
 A React 19 SPA served as static files by Cloudflare Pages, with a Pages
 Functions backend (`functions/api/[[path]].js`) that talks to Cloudflare D1.
 In production the Pages Function serves a small route set (`auth/*`,
-`progress`, `learning`, `learning/reader`, `ai`); AI generation runs through
+`progress`, `learning`, `ai`); AI generation runs through
 the Vercel AI SDK against a BYO OpenAI-compatible endpoint. The legacy
 `api/*.mjs` handlers run only under the local Vite dev bridge.
 
@@ -34,7 +34,7 @@ to prod.
 | Editor / viz | Monaco, Excalidraw, hand-rolled SVG primitives in `src/components/viz.tsx` | No chart-lib dep |
 | Live media | Cloudflare RealtimeKit 2.0.1 | `@cloudflare/realtimekit` supplies the browser meeting core and `@cloudflare/realtimekit-react` provides React lifecycle hooks/providers. Tradeoff Wars lazy-loads both packages and renders its focused two-person controls locally to avoid shipping the general-purpose meeting UI. |
 | Code execution | JavaScript/TypeScript only, entirely in-browser: sucrase transpiles, then the code runs in a sandboxed `srcdoc` iframe with a 5s timeout (`src/hooks/useCodeExecution.ts`). | No server round-trip; the Go executor was removed 2026-07-25 (see [ADR 0009](https://github.com/Significant-Hobbies/swe-interview-prep/blob/main/docs/architecture/decisions/0009-remove-go-runtime.md)) |
-| Backend | Cloudflare Pages Functions, single catch-all `functions/api/[[path]].js` | Prod routes: `auth/*`, `progress`, `learning`, `learning/reader`, `ai`. `learning` dispatches to `handlers/` via `shared/` |
+| Backend | Cloudflare Pages Functions, single catch-all `functions/api/[[path]].js` | Prod routes: `auth/*`, `progress`, `learning`, `ai`. `learning` dispatches to `handlers/` via `shared/` |
 | DB | Cloudflare D1 via the Pages `DB` binding | Deterministic migrations under `migrations/d1/` |
 | Auth | Google One Tap → JWT httpOnly cookie | No OAuth redirect flow |
 | AI | Vercel AI SDK via `@ai-sdk/openai-compatible` against a BYO endpoint (`aiConfig` per request or `AI_*` env) | Dev uses in-process CLI bridge (claude/codex/gemini), no keys |

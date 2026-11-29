@@ -59,21 +59,24 @@ describe('Pages API App Health telemetry', () => {
     expect(ingest).not.toHaveBeenCalled();
   });
 
-  it('does not report unknown API routes', async () => {
-    const ingest = vi.fn();
-    vi.stubGlobal('fetch', ingest);
-    const waitUntil = vi.fn();
+  it.each(['unknown/private-id', 'learning/reader'])(
+    'returns 404 without reporting %s',
+    async (path) => {
+      const ingest = vi.fn();
+      vi.stubGlobal('fetch', ingest);
+      const waitUntil = vi.fn();
 
-    const response = await onRequest({
-      request: new Request('https://learn.significanthobbies.com/api/unknown/private-id'),
-      env: { APP_HEALTH_INGEST_KEY: 'test-ingest-key' },
-      params: { path: ['unknown', 'private-id'] },
-      next: vi.fn(),
-      waitUntil,
-    });
+      const response = await onRequest({
+        request: new Request(`https://learn.significanthobbies.com/api/${path}`),
+        env: { APP_HEALTH_INGEST_KEY: 'test-ingest-key' },
+        params: { path: path.split('/') },
+        next: vi.fn(),
+        waitUntil,
+      });
 
-    expect(response.status).toBe(404);
-    expect(waitUntil).not.toHaveBeenCalled();
-    expect(ingest).not.toHaveBeenCalled();
-  });
+      expect(response.status).toBe(404);
+      expect(waitUntil).not.toHaveBeenCalled();
+      expect(ingest).not.toHaveBeenCalled();
+    }
+  );
 });

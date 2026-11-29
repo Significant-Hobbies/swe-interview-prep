@@ -37,8 +37,8 @@ pnpm sync:learning-sources
 
 Runs `scripts/sync-learning-sources.mjs` (uses `--experimental-strip-types`).
 Indexes the active Fleet project study queues (all fleet projects except the
-`EXCLUDED_PROJECTS` set in the script), research paths, the High Signal feed,
-and the Reader adapter into `src/data/learning-sources.json`.
+`EXCLUDED_PROJECTS` set in the script), research paths, and the High Signal feed
+into `src/data/learning-sources.json`.
 Reference-only — does not copy source bodies. See
 [`0007-unified-learning-sources-registry.md`](https://github.com/Significant-Hobbies/swe-interview-prep/blob/main/docs/architecture/decisions/0007-unified-learning-sources-registry.md).
 

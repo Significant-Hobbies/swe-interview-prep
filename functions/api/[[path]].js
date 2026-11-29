@@ -6,7 +6,6 @@ import { handleLearningMcpRequest } from '../../shared/learning-record/mcp-serve
 import { dispatchWarsRequest } from '../../shared/api/worker-wars.mjs';
 import { createD1Client } from '../../shared/db/d1-client.mjs';
 import { AIConfigError, generateStream } from '../../shared/lib/ai.mjs';
-import { syncReaderLearningFeed } from '../../shared/lib/reader-learning.mjs';
 import { createAppHealthClient } from '@saas-maker/app-health';
 import { withPagesFunctionHealth } from '@saas-maker/app-health/pages';
 import { withTiming } from '../_lib/timing.js';
@@ -282,24 +281,6 @@ async function handleLearning(request, env) {
   return dispatchLearningAction({ request, client, user, env, json });
 }
 
-async function handleReaderLearning(request, env) {
-  if (request.method !== 'GET') return json({ error: 'Method not allowed' }, { status: 405 });
-  await initDatabase(env);
-  const user = await currentUser(request, env);
-  if (!user) return json({ error: 'Unauthorized' }, { status: 401 });
-  if (!user.isOwner) return json({ error: 'This learning workspace is private' }, { status: 403 });
-  if (!env.READER_API_TOKEN) {
-    return json({ error: 'Reader learning source is not configured' }, { status: 503 });
-  }
-  const snapshot = await syncReaderLearningFeed({
-    fetchImpl: fetch,
-    url: env.READER_EXPORT_URL || 'https://read.significanthobbies.com/api/data-export',
-    token: env.READER_API_TOKEN,
-  });
-  if (snapshot.warning) return json({ error: 'Reader export unavailable' }, { status: 502 });
-  return json(snapshot, { headers: { 'cache-control': 'private, no-store' } });
-}
-
 /**
  * Socratic companion chat. Streams SSE frames shaped `data: {"text": "..."}`
  * followed by `data: [DONE]`, which is what `useCompanion.pumpSSE` parses.
@@ -397,7 +378,6 @@ const handleApiRequest = withTiming(async ({ request, env, params, next }) => {
     if (path === 'auth/verify') return await handleVerify(request, env);
     if (path === 'progress') return await handleProgress(request, env);
     if (path === 'learning') return await handleLearning(request, env);
-    if (path === 'learning/reader') return await handleReaderLearning(request, env);
     const learningRecord = await handleLearningRecordRoutes(path, request, env);
     if (learningRecord) return learningRecord;
     if (path.split('/')[0] === 'wars') {
@@ -432,7 +412,6 @@ function healthRoute(path) {
       'auth/verify',
       'progress',
       'learning',
-      'learning/reader',
       'learning-record',
       'mcp',
     ].includes(path)

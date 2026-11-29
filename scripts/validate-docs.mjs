@@ -51,7 +51,6 @@ const required = [
   'docs/operations/jobs/docs-validate.md',
   'docs/operations/runbooks/rotate-jwt-secret.md',
   'docs/operations/runbooks/rotate-pages-secrets.md',
-  'docs/operations/runbooks/reader-adapter.md',
   'docs/knowledge/learnings.md',
   'docs/knowledge/failed-approaches.md',
   'scripts/validate-docs.mjs',
@@ -110,6 +109,13 @@ for (const file of allMd) {
     const href = m[1].trim();
     const r = resolveLink(file, href);
     if (!r) continue;
+    // ADR 0007 is append-only. ADR 0012 points to the runbook's archived location.
+    if (
+      rel === 'docs/architecture/decisions/0007-unified-learning-sources-registry.md' &&
+      href === '../../operations/runbooks/reader-adapter.md' &&
+      existsSync(join(DOCS, 'archive', 'reader-adapter.md'))
+    )
+      continue;
     if (!existsSync(r.resolved)) {
       fail(`broken link in ${rel}: \`${href}\` → ${relative(ROOT, r.resolved)} (not found)`);
     }

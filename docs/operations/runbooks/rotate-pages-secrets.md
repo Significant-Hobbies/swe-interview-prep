@@ -2,16 +2,13 @@
 
 `pnpm sync:pages-secrets` runs `scripts/sync-pages-secrets.mjs`, which pushes
 the runtime variables from `.env.local` to Cloudflare Pages. Use it on first
-setup or whenever a runtime secret rotates (`JWT_SECRET`,
-`READER_API_TOKEN`, etc.).
+setup or whenever a runtime secret such as `JWT_SECRET` rotates.
 
 ## When to run
 
 - First-time production setup.
 - After rotating any runtime secret (see
   [`rotate-jwt-secret.md`](rotate-jwt-secret.md)).
-- After enabling the Reader adapter (see
-  [`reader-adapter.md`](reader-adapter.md)).
 
 ## Steps
 
@@ -24,8 +21,7 @@ setup or whenever a runtime secret rotates (`JWT_SECRET`,
    ```bash
    pnpm deploy
    ```
-4. Smoke the affected surface (e.g. sign-in for `JWT_SECRET`, a Reader
-   session for `READER_API_TOKEN`).
+4. Smoke the affected surface. For `JWT_SECRET`, verify sign-in.
 
 ## Notes
 
