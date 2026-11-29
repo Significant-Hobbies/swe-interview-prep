@@ -24,7 +24,7 @@ export interface SharedLearningPriority {
   minutes: number;
   actionUrl: string;
   course: { id: string; title: string } | null;
-  lesson: { id: string; title: string; readings?: LessonReading[] } | null;
+  lesson: { id: string; title: string; readings?: LessonReading[]; canStart?: boolean } | null;
   session?: RecordSession | null;
   resource: LessonReading | null;
 }
@@ -84,7 +84,12 @@ export function useLearningRecordView<T>(view: View, id?: string) {
           if (!controller.signal.aborted) setResult({ scope, data, error: null });
         })
         .catch((error: Error) => {
-          if (!controller.signal.aborted) setResult({ scope, data: null, error: error.message });
+          if (controller.signal.aborted) return;
+          setResult((previous) =>
+            previous?.scope === scope && previous.data !== null
+              ? previous
+              : { scope, data: null, error: error.message }
+          );
         });
     }
     refresh();
@@ -106,9 +111,14 @@ export function useLearningRecordView<T>(view: View, id?: string) {
   };
 }
 
-export function learningRecordPath(url: string) {
-  const resolved = new URL(url, 'https://learn.significanthobbies.com');
-  return resolved.origin === 'https://learn.significanthobbies.com'
-    ? `${resolved.pathname}${resolved.search}${resolved.hash}`
-    : '/record';
+export function learningRecordPath(url?: string) {
+  if (!url) return '/record';
+  const origin = 'https://learn.significanthobbies.com';
+  try {
+    const resolved = new URL(url, origin);
+    if (resolved.origin === origin) return `${resolved.pathname}${resolved.search}${resolved.hash}`;
+  } catch {
+    return '/record';
+  }
+  return '/record';
 }

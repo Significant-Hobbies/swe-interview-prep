@@ -421,6 +421,13 @@ function SessionDetail({ id }: { id: string }) {
 }
 
 function SessionReadings({ session }: { session: Json }) {
+  const readings = session.readings ?? [];
+  const otherResources = session.resources.filter(
+    (resource: Json) =>
+      !readings.some(
+        (reading: Json) => reading.resourceId === resource.id || reading.url === resource.url
+      )
+  );
   return (
     <>
       {session.status === 'active' && (
@@ -428,14 +435,12 @@ function SessionReadings({ session }: { session: Json }) {
           Continue in ChatGPT to discuss the reading and save a checkpoint or assessment.
         </p>
       )}
-      {session.resources.length === 0 && session.readings?.length > 0 && (
-        <LessonReadingLinks readings={session.readings} />
-      )}
-      {session.resources.length > 0 && (
+      <LessonReadingLinks readings={readings} />
+      {otherResources.length > 0 && (
         <div className="mt-6">
           <Label>Resources</Label>
           <ul className="mt-2 space-y-1.5 text-sm">
-            {session.resources.map((resource: Json) => (
+            {otherResources.map((resource: Json) => (
               <li key={resource.id}>
                 <a
                   href={resource.url}

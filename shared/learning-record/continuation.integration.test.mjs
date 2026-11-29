@@ -34,7 +34,7 @@ async function setup() {
     url: 'https://example.org/required?utm_source=library',
     title: 'Owner saved title',
     topics: ['Engineering Study'],
-    status: 'completed',
+    status: 'saved',
     idempotencyKey: key(),
   });
   const { course } = await h.ok('create_course', {
@@ -77,7 +77,8 @@ describe('shared learning continuation', () => {
     const created = await start(target);
     expect(created.status).toBe(200);
     const { session } = await created.json();
-    expect(session.resourceIds).toEqual([resource.id]);
+    expect(session.resourceIds).toEqual([]);
+    expect(session.readings[0]).toEqual(mcp.priority.lesson.readings[0]);
     await h.ok('update_learning_session', {
       sessionId: session.id,
       append: { nextSteps: ['Try without notes'] },
@@ -96,7 +97,7 @@ describe('shared learning continuation', () => {
   });
 
   it('keeps the active session reading first when course material is revised', async () => {
-    const { resource, course, target } = await setup();
+    const { course, target } = await setup();
     await h.ok('create_course', {
       title: 'Optional material',
       objective: 'Explore it later',
@@ -120,7 +121,7 @@ describe('shared learning continuation', () => {
     const { priority, alternatives } = await h.ok('get_daily_learning_priority', {});
     expect(priority.session.id).toBe(session.id);
     expect(priority.lesson.readings.map((reading) => reading.url)).toEqual([
-      resource.url,
+      'https://example.org/required#intro',
       'https://example.org/new-reading',
     ]);
     expect(alternatives.some((choice) => choice.course?.title === 'Optional material')).toBe(false);
@@ -163,6 +164,46 @@ describe('shared learning continuation', () => {
     expect(newAttempt.session.id).not.toBe(session.id);
   });
 
+  it('links an override to a valid destination even without a startable lesson', async () => {
+    const { course } = await setup();
+    await h.ok('override_daily_learning_priority', {
+      chosen: { objective: 'Do a focused reading' },
+      reason: 'Learner chose a new objective.',
+      idempotencyKey: key(),
+    });
+    expect((await (await get('priority')).json()).priority.actionUrl).toMatch(/\/record$/u);
+    await h.ok('override_daily_learning_priority', {
+      chosen: { objective: 'Inspect follow-up', courseId: course.id, lessonId: 'later' },
+      reason: 'Browse a lesson before beginning.',
+      idempotencyKey: key(),
+    });
+    const { priority } = await (await get('priority')).json();
+    expect(priority.actionUrl).toBe(course.url);
+    expect(priority.lesson.canStart).toBe(false);
+    expect(priority.session).toBeNull();
+  });
+
+  it('tells MCP which requested changes were deferred when resuming', async () => {
+    const { course, target } = await setup();
+    const first = await (await start(target)).json();
+    const second = await h.ok('start_learning_session', {
+      ...target,
+      title: 'New label',
+      lessonStatus: 'completed',
+      resources: [{ url: 'https://example.org/new', title: 'New reading' }],
+      idempotencyKey: key(),
+    });
+    expect(second.session.id).toBe(first.session.id);
+    expect(second.resumed).toBe(true);
+    expect(second.ignoredOnResume).toEqual(
+      expect.arrayContaining(['lessonStatus', 'resources', 'title'])
+    );
+    expect((await h.ok('get_course', { courseId: course.id })).course.lessons[0].status).toBe(
+      'active'
+    );
+    expect(h.count('learning_resources')).toBe(1);
+  });
+
   it('protects browser mutations and filters or counts only the signed-in learner’s records', async () => {
     const { resource, target } = await setup();
     expect((await start(target, null)).status).toBe(401);
@@ -172,12 +213,15 @@ describe('shared learning continuation', () => {
     expect((await start({ ...target, lessonId: 'later' })).status).toBe(409);
     expect((await start({ ...target, startFresh: true })).status).toBe(400);
     expect(h.count('learning_sessions')).toBe(0);
-    const filters = 'list&section=resources&q=saved&topic=Engineering%20Study&status=completed';
+    const filters = 'list&section=resources&q=saved&topic=Engineering%20Study&status=saved';
     expect((await (await get(filters)).json()).items.map(({ id }) => id)).toEqual([resource.id]);
     expect((await (await get(filters, { id: 'bob' })).json()).items).toEqual([]);
     expect(await (await get('resource-topics')).json()).toEqual({ topics: ['Engineering Study'] });
     const { session } = await (await start(target)).json();
     await h.ok('complete_learning_session', { sessionId: session.id, idempotencyKey: key() });
+    expect((await h.ok('get_learning_resource', { resourceId: resource.id })).resource.status).toBe(
+      'saved'
+    );
     await h.ok('submit_assessment', {
       subject: { conceptId: 'hybrid-search' },
       method: 'explain-back',

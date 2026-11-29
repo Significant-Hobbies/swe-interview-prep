@@ -406,6 +406,8 @@ function buildAdaptivePriority({ inputs, legacy, now = new Date(), override = nu
       priority: {
         ...override.chosen,
         kind: 'override',
+        rationale:
+          override.chosen.rationale ?? 'You chose a different learning objective for today.',
         minutes: override.chosen.minutes ?? minutes,
       },
       override: { id: override.id, reason: override.reason, createdAt: override.createdAt },
@@ -413,6 +415,25 @@ function buildAdaptivePriority({ inputs, legacy, now = new Date(), override = nu
     };
   }
   return { ...base, source: 'computed', priority: computed };
+}
+
+function overrideActionUrl(value) {
+  if (value.resourceId) return links.resource(value.resourceId);
+  if (value.courseId) return links.course(value.courseId);
+  if (value.conceptIds?.[0]) return `${PRODUCT_ORIGIN}/study/concept/${value.conceptIds[0]}`;
+  return `${PRODUCT_ORIGIN}/record`;
+}
+
+function canStartLesson(course, lesson) {
+  return (
+    course.status === 'active' &&
+    ['active', 'planned'].includes(lesson.status) &&
+    lesson.dependsOn.every((id) =>
+      course.lessons.some(
+        (candidate) => candidate.id === id && ['completed', 'skipped'].includes(candidate.status)
+      )
+    )
+  );
 }
 
 async function attachContinuation(value, inputs, ctx) {
@@ -428,12 +449,18 @@ async function attachContinuation(value, inputs, ctx) {
   const lessonId = value.lesson?.id ?? value.lessonId;
   const course = inputs.courses.find((item) => item.id === courseId);
   const lesson = course?.lessons.find((item) => item.id === lessonId);
-  if (!lesson) return { ...value, session: null };
+  if (!lesson) {
+    return {
+      ...value,
+      session: null,
+      actionUrl: value.actionUrl ?? overrideActionUrl(value),
+    };
+  }
   const [readings, session] = await Promise.all([
     loadLessonReadings(ctx.db, ctx.userId, [lesson]),
     getOpenCourseSession(ctx.db, ctx.userId, courseId, lessonId),
   ]);
-  const sources = prioritizeSessionReading(readings.get(lessonId) ?? [], session);
+  const sources = prioritizeSessionReading(readings.get(lessonId) ?? [], session?.reading);
   const source = sources[0];
   const deepLinks = {
     ...value.deepLinks,
@@ -450,6 +477,7 @@ async function attachContinuation(value, inputs, ctx) {
       title: lesson.title,
       objective: lesson.objective ?? null,
       readings: sources,
+      canStart: canStartLesson(course, lesson),
     },
     session,
     deepLinks,

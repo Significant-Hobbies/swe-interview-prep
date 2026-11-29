@@ -1007,23 +1007,14 @@ export async function getOpenCourseSession(db, userId, courseId, lessonId) {
   });
   const row = result.rows[0];
   if (!row) return null;
-  const { id, title, status, nextSteps, url, resourceIds } = sessionFromRow(row);
-  const firstResource = resourceIds[0];
-  const reading = firstResource
-    ? ((
-        await db.execute({
-          sql: 'SELECT id AS resourceId, title, url FROM learning_resources WHERE user_id = ? AND id = ?',
-          args: [userId, firstResource],
-        })
-      ).rows[0] ?? null)
-    : null;
-  return { id, title, status, nextSteps, url, reading };
+  const { id, title, status, nextSteps, url, lessonReading } = sessionFromRow(row);
+  return { id, title, status, nextSteps, url, reading: lessonReading };
 }
 
-export function prioritizeSessionReading(readings, session) {
-  const saved = session?.reading;
-  if (!saved || readings[0]?.resourceId === saved.resourceId) return readings;
-  return [saved, ...readings.filter((reading) => reading.resourceId !== saved.resourceId)];
+export function prioritizeSessionReading(readings, saved) {
+  if (!saved || readings[0]?.url === saved.url) return readings;
+  const canonical = canonicalUrl(saved.url);
+  return [saved, ...readings.filter((reading) => canonicalUrl(reading.url) !== canonical)];
 }
 
 export async function getCourse(db, userId, args, ctx) {
@@ -1048,7 +1039,7 @@ export async function getCourse(db, userId, args, ctx) {
         ...lesson,
         readings: prioritizeSessionReading(
           readings.get(lesson.id) ?? [],
-          lesson.id === upcoming?.id ? activeSession : null
+          lesson.id === upcoming?.id ? activeSession?.reading : null
         ),
         concepts: lesson.conceptIds.map((conceptId) => ({
           ...conceptSummary(CONCEPT_BY_ID.get(conceptId)),
@@ -1593,6 +1584,7 @@ function sessionFromRow(row) {
     ...Object.fromEntries(SESSION_STRING_LISTS.map((key) => [key, record[key] ?? []])),
     ...Object.fromEntries(SESSION_OBJECT_LISTS.map((key) => [key, record[key] ?? []])),
     assessmentIds: record.assessmentIds ?? [],
+    lessonReading: record.lessonReading ?? null,
     version: row.version,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
@@ -1813,11 +1805,11 @@ export function startBrowserLesson(db, userId, { idempotencyKey, ...args }, ctx)
   return startSession(db, userId, args, { ...ctx, idempotencySeed, browserLesson: true });
 }
 
-async function startingResourceIds(db, userId, lesson, endedAt, resourceIds) {
-  if (!lesson || endedAt) return resourceIds;
+async function assignedLessonReading(db, userId, lesson, endedAt) {
+  if (!lesson || endedAt) return {};
   const readings = await loadLessonReadings(db, userId, [lesson]);
-  const firstReading = readings.get(lesson.id)?.[0]?.resourceId;
-  return firstReading ? uniqueStrings([firstReading, ...(resourceIds ?? [])]) : resourceIds;
+  const reading = readings.get(lesson.id)?.[0];
+  return reading ? { lessonReading: reading } : {};
 }
 
 async function prepareSessionStart(db, userId, args, ctx) {
@@ -1830,17 +1822,12 @@ async function prepareSessionStart(db, userId, args, ctx) {
   const eligibility = ctx.browserLesson
     ? availableLessonGuard(...sessionKey)
     : { sql: '1', args: [] };
-  const resourceIds = await startingResourceIds(
-    db,
-    userId,
-    lesson,
-    times.endedAt,
-    args.resourceIds
-  );
+  const { resourceIds } = args;
   const recordInput = ctx.browserLesson
-    ? { ...args, conceptIds: lesson.conceptIds, topics: lesson.topics, resourceIds }
-    : { ...args, resourceIds };
-  const { record, planned } = await mergeRecord(db, userId, {}, recordInput, ctx);
+    ? { ...args, conceptIds: lesson.conceptIds, topics: lesson.topics }
+    : args;
+  const context = await assignedLessonReading(db, userId, lesson, times.endedAt);
+  const { record, planned } = await mergeRecord(db, userId, context, recordInput, ctx);
   return {
     ...times,
     link,
@@ -1970,7 +1957,8 @@ export async function startSession(db, userId, args, ctx) {
   });
   if (existing.rows[0]) return getSession(db, userId, { sessionId: id });
   const previousId = replay ? (await db.execute(replay)).rows[0]?.id : undefined;
-  if (previousId) return getSession(db, userId, { sessionId: previousId });
+  if (previousId)
+    return resumedSession(await getSession(db, userId, { sessionId: previousId }), args);
   const plan = await prepareSessionStart(db, userId, args, ctx);
   const statements = newSessionStatements(userId, id, args, ctx, plan, replay);
   // D1 serializes these batches. Store the winning ID alongside any browser replay
@@ -1985,9 +1973,22 @@ export async function startSession(db, userId, args, ctx) {
     throw notFound(
       'A linked course, lesson or resource was removed while the session was being started.'
     );
+  const detail = await getSession(db, userId, { sessionId: written.id });
+  return written.id === id ? { ...detail, resumed: false } : resumedSession(detail, args);
+}
+
+function resumedSession(detail, args) {
+  const selectors = new Set(['courseId', 'lessonId', 'kind', 'startFresh']);
+  const ignored = Object.keys(args).filter((key) => !selectors.has(key));
   return {
-    ...(await getSession(db, userId, { sessionId: written.id })),
-    resumed: written.id !== id,
+    ...detail,
+    resumed: true,
+    ...(ignored.length
+      ? {
+          ignoredOnResume: ignored,
+          resumePolicy: 'Use update_learning_session to apply changes to the resumed session.',
+        }
+      : {}),
   };
 }
 
@@ -2182,6 +2183,7 @@ async function attemptSessionUpdate(db, userId, args, ctx, complete, plan) {
   const lessonId = patched(set, 'lessonId', row.lesson_id);
   await validateCourseLink(db, userId, courseId, lessonId);
   const cleaned = removeFromRecord(parseJson(row.record_json, {}), args.remove);
+  if (courseId !== row.course_id || lessonId !== row.lesson_id) delete cleaned.lessonReading;
   // Inline resources are planned once per request: a retry must never re-plan
   // a resource deleted meanwhile under a new generation and recreate it.
   const { record, planned } = await mergeRecord(
@@ -2347,9 +2349,10 @@ export async function getSession(db, userId, args) {
         ? { id: courseRow.id, title: courseRow.title, url: links.course(courseRow.id) }
         : null,
       lesson: lesson ? { id: lesson.id, title: lesson.title, status: lesson.status } : null,
-      readings: lesson
-        ? ((await loadLessonReadings(db, userId, [lesson])).get(lesson.id) ?? [])
-        : [],
+      readings: prioritizeSessionReading(
+        lesson ? ((await loadLessonReadings(db, userId, [lesson])).get(lesson.id) ?? []) : [],
+        session.lessonReading
+      ),
       concepts: uniqueStrings(
         [...session.conceptIds, ...assessments.rows.map((item) => item.subject_key)],
         500

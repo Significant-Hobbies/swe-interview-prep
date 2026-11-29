@@ -19,7 +19,9 @@ browser planner available to guests and offline. An active course session
 takes the place of the start action and carries its saved checkpoint and
 linked reading. The same default start command converges on the active
 session in D1 even when clients send different retry keys. A fresh start
-requires an explicit action and preserves earlier sessions.
+requires an explicit action and preserves earlier sessions. Starting a lesson
+keeps its assigned reading with the session. Reading activity is recorded
+when the learner or assistant explicitly logs it.
 
 The browser can start an eligible lesson through a same-origin authenticated
 request scoped to its learner. Course, resource, and assessment mutations

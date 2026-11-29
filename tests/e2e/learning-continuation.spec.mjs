@@ -49,12 +49,16 @@ test('Dashboard, reading and MCP use the same course session', async ({ context,
       localStorage.setItem('swe-os:onboarding-v1', '{"done":true}');
     }, user);
 
+    let priorityOffline = false;
     await context.route('**/*', async (route) => {
       const incoming = route.request();
       const url = new URL(incoming.url());
       if (!['localhost', '127.0.0.1'].includes(url.hostname)) return route.abort();
       if (url.pathname === '/api/auth/verify') return route.fulfill({ json: { user } });
       if (url.pathname === '/api/learning-record') {
+        if (priorityOffline && url.searchParams.get('view') === 'priority') {
+          return route.fulfill({ status: 503, json: { error: 'Temporary error' } });
+        }
         const response = await handleLearningRecordRequest({
           request: new Request(incoming.url(), {
             method: incoming.method(),
@@ -112,6 +116,13 @@ test('Dashboard, reading and MCP use the same course session', async ({ context,
       'href',
       `/record/sessions/${sessionId}`
     );
+    await expect(page.getByText('Trace the cancellation boundary.')).toBeVisible();
+    priorityOffline = true;
+    const failedRefresh = page.waitForResponse(
+      (response) => response.url().includes('view=priority') && response.status() === 503
+    );
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    await failedRefresh;
     await expect(page.getByText('Trace the cancellation boundary.')).toBeVisible();
 
     await page.goto('/record#resources');

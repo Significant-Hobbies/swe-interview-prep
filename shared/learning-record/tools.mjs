@@ -602,14 +602,17 @@ const TOOLS = {
   start_learning_session: {
     title: 'Start learning session',
     description:
-      'Start or resume a learning session. An active course lesson resumes its existing session by default. Use update_learning_session to append notes and startFresh only when the learner explicitly wants a separate session. Pass resources by URL to save and link them automatically on a new session. For retrospective logging, pass startedAt and endedAt. Starting a session does not count as demonstrated understanding.',
+      'Start or resume a learning session. An active course lesson resumes its existing session by default. Resuming returns the existing session without applying creation fields and lists them in ignoredOnResume. Use update_learning_session to apply lesson status, add resources, or save notes. Use startFresh only when the learner explicitly wants a separate session. Pass resources by URL to save and link them automatically on a new session. For retrospective logging, pass startedAt and endedAt. Starting a session does not count as demonstrated understanding.',
     inputSchema: s.object(
       {
         kind: s.enumOf(SESSION_KINDS),
         title: s.text(300),
         courseId: s.id(),
         lessonId: s.id(),
-        lessonStatus: s.enumOf(LESSON_STATUSES, 'Optionally set the linked lesson status.'),
+        lessonStatus: s.enumOf(
+          LESSON_STATUSES,
+          'Set the linked lesson status only when creating a session. Use update_learning_session when resuming.'
+        ),
         startFresh: {
           type: 'boolean',
           description: 'Start a separate session instead of resuming an active lesson.',

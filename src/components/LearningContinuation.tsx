@@ -28,7 +28,7 @@ export function priorityAction(priority: SharedLearningPriority): LearningAction
       label: priority.session.status === 'active' ? 'Resume session' : 'Open session',
     };
   }
-  if (priority.course && priority.lesson && ['course-lesson', 'override'].includes(priority.kind)) {
+  if (priority.course && priority.lesson?.canStart) {
     return { courseId: priority.course.id, lessonId: priority.lesson.id, label: 'Start lesson' };
   }
   return {
