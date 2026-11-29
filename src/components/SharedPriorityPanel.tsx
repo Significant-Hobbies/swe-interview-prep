@@ -13,7 +13,7 @@ export function SharedPriorityPanel({
   webPractice?: DailyLearningPriority;
 }) {
   const lesson = priority.kind === 'course-lesson' ? priority.lesson : null;
-  const nextStep = priority.session?.nextSteps?.[0];
+  const nextStep = priority.session?.nextSteps?.at(-1);
   return (
     <header aria-labelledby="daily-priority">
       <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-white/50">

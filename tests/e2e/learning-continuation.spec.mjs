@@ -104,7 +104,7 @@ test('Dashboard, reading and MCP use the same course session', async ({ context,
     await expect(page.getByRole('link', { name: 'Resume session' })).toBeVisible();
     await h.ok('update_learning_session', {
       sessionId,
-      append: { nextSteps: ['Trace the cancellation boundary.'] },
+      append: { nextSteps: ['Map the runtime first.', 'Trace the cancellation boundary.'] },
       idempotencyKey: 'browser-continuation-checkpoint',
     });
     await page.evaluate(() => window.dispatchEvent(new Event('focus')));

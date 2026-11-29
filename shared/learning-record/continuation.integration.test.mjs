@@ -145,6 +145,24 @@ describe('shared learning continuation', () => {
     expect(h.count('learning_sessions')).toBe(2);
   });
 
+  it('replays a browser start that reused a session even after that session closes', async () => {
+    const { target } = await setup();
+    const { session } = await h.ok('start_learning_session', {
+      ...target,
+      title: 'Start in ChatGPT',
+      idempotencyKey: key(),
+    });
+    const browserArgs = { ...target, idempotencyKey: key() };
+    const first = await (await start(browserArgs)).json();
+    expect(first.session.id).toBe(session.id);
+    await h.ok('complete_learning_session', { sessionId: session.id, idempotencyKey: key() });
+    const replay = await (await start(browserArgs)).json();
+    expect(replay.session).toMatchObject({ id: session.id, status: 'completed' });
+    expect(h.count('learning_sessions')).toBe(1);
+    const newAttempt = await (await start({ ...target, idempotencyKey: key() })).json();
+    expect(newAttempt.session.id).not.toBe(session.id);
+  });
+
   it('protects browser mutations and filters or counts only the signed-in learner’s records', async () => {
     const { resource, target } = await setup();
     expect((await start(target, null)).status).toBe(401);

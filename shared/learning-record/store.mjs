@@ -1855,18 +1855,40 @@ async function prepareSessionStart(db, userId, args, ctx) {
   };
 }
 
-/**
- * Create a session. The session row, its inline resources, lesson status and
- * (for retrospective logs) engagement all commit in one batch, so a retry
- * that finds the session also finds every effect.
- */
-export async function startSession(db, userId, args, ctx) {
-  const id = await newId('ses', ctx);
-  const existing = await db.execute({
-    sql: 'SELECT id FROM learning_sessions WHERE user_id = ? AND id = ?',
-    args: [userId, id],
-  });
-  if (existing.rows[0]) return getSession(db, userId, { sessionId: id });
+// Browser keys are hashed into session IDs and this prefix is outside the public key syntax.
+const browserStartKey = (id) => `#browser-start:${id}`;
+
+function browserStartReplay(userId, id) {
+  return {
+    sql: `SELECT json_extract(response_json, '$.id') AS id FROM mcp_mutation_receipts
+          WHERE user_id = ? AND idempotency_key = ?`,
+    args: [userId, browserStartKey(id)],
+  };
+}
+
+function rememberBrowserStart(userId, id, winner, ctx) {
+  return {
+    sql: `INSERT INTO mcp_mutation_receipts
+            (user_id, idempotency_key, tool, request_hash, state, response_json, created_at)
+          SELECT ?, ?, 'browser_start_lesson', ?, 'complete',
+                 json_object('kind', 'session', 'id', winner.id), ?
+          FROM (${winner.sql}) AS winner WHERE winner.id <> ?
+          ON CONFLICT(user_id, idempotency_key) DO NOTHING`,
+    args: [userId, browserStartKey(id), id, nowIso(ctx), ...winner.args, id],
+  };
+}
+
+function sessionStartWinner(userId, id, plan) {
+  const { resume, eligibility, sessionKey } = plan;
+  const active = resume ? `OR (${eligibility.sql} AND ${ACTIVE_COURSE_SESSION})` : '';
+  return {
+    sql: `SELECT id FROM learning_sessions WHERE (user_id = ? AND id = ?) ${active}
+          ORDER BY (id = ?) DESC, started_at DESC, rowid DESC LIMIT 1`,
+    args: [userId, id, ...(resume ? [...eligibility.args, ...sessionKey] : []), id],
+  };
+}
+
+function newSessionStatements(userId, id, args, ctx, plan, replay) {
   const {
     startedAt,
     endedAt,
@@ -1880,7 +1902,7 @@ export async function startSession(db, userId, args, ctx) {
     resourceIds,
     record,
     planned,
-  } = await prepareSessionStart(db, userId, args, ctx);
+  } = plan;
   const token = crypto.randomUUID();
   const guard = tokenGuard('learning_sessions', 'id', id, userId, token);
   const linkGuard = sessionWriteGuard(
@@ -1893,12 +1915,13 @@ export async function startSession(db, userId, args, ctx) {
   const reuseGuard = resume
     ? `AND NOT EXISTS (SELECT 1 FROM learning_sessions WHERE ${ACTIVE_COURSE_SESSION})`
     : '';
+  const replayGuard = replay ? `AND NOT EXISTS (${replay.sql})` : '';
   const statements = [
     {
       sql: `INSERT INTO learning_sessions (id, user_id, kind, status, title, course_id, lesson_id,
               record_json, summary, started_at, ended_at, duration_minutes, write_token, created_at, updated_at)
             SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
-            WHERE ${linkGuard.sql} AND ${eligibility.sql} ${reuseGuard}
+            WHERE ${linkGuard.sql} AND ${eligibility.sql} ${reuseGuard} ${replayGuard}
             ON CONFLICT(id) DO NOTHING`,
       args: [
         id,
@@ -1919,6 +1942,7 @@ export async function startSession(db, userId, args, ctx) {
         ...linkGuard.args,
         ...eligibility.args,
         ...(resume ? sessionKey : []),
+        ...(replay?.args ?? []),
       ],
     },
     ...plannedResourceStatements(userId, planned, ctx, guard),
@@ -1926,15 +1950,36 @@ export async function startSession(db, userId, args, ctx) {
   const lessonStatement = startLessonStatement(userId, link, args, ctx, guard);
   if (lessonStatement) statements.push(lessonStatement);
   if (endedAt) statements.push(...engagementStatements(userId, record, endedAt, ctx, guard, id));
-  // D1 serializes these batches. Read the winning row in the same transaction
-  // so concurrent starts agree even if the session closes before the response.
-  const existingSession = resume ? `OR (${eligibility.sql} AND ${ACTIVE_COURSE_SESSION})` : '';
-  statements.push({
-    sql: `SELECT id FROM learning_sessions WHERE (user_id = ? AND id = ?) ${existingSession}
-          ORDER BY (id = ?) DESC, started_at DESC, rowid DESC LIMIT 1`,
-    args: [userId, id, ...(resume ? [...eligibility.args, ...sessionKey] : []), id],
+  return statements;
+}
+
+/**
+ * Create a session. The session row, its inline resources, lesson status and
+ * (for retrospective logs) engagement all commit in one batch, so a retry
+ * that finds the session also finds every effect.
+ */
+export async function startSession(db, userId, args, ctx) {
+  const id = await newId('ses', ctx);
+  const replay =
+    ctx.browserLesson && ctx.idempotencySeed && !args.startFresh
+      ? browserStartReplay(userId, id)
+      : null;
+  const existing = await db.execute({
+    sql: 'SELECT id FROM learning_sessions WHERE user_id = ? AND id = ?',
+    args: [userId, id],
   });
-  const written = (await db.batch(statements)).at(-1).rows[0];
+  if (existing.rows[0]) return getSession(db, userId, { sessionId: id });
+  const previousId = replay ? (await db.execute(replay)).rows[0]?.id : undefined;
+  if (previousId) return getSession(db, userId, { sessionId: previousId });
+  const plan = await prepareSessionStart(db, userId, args, ctx);
+  const statements = newSessionStatements(userId, id, args, ctx, plan, replay);
+  // D1 serializes these batches. Store the winning ID alongside any browser replay
+  // reference so retransmission cannot start over if that session has since closed.
+  const winner = sessionStartWinner(userId, id, plan);
+  if (replay) statements.push(rememberBrowserStart(userId, id, winner, ctx), replay);
+  statements.push(winner);
+  const results = await db.batch(statements);
+  const written = (replay && results.at(-2).rows[0]) || results.at(-1).rows[0];
   if (!written && ctx.browserLesson) throw unavailableLesson();
   if (!written)
     throw notFound(
