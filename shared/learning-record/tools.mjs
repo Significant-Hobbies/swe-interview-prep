@@ -14,7 +14,7 @@ import {
   getCurriculumItem,
   searchCurriculum,
 } from './curriculum.mjs';
-import { buildAdaptivePriority } from './recommend.mjs';
+import { adaptivePriority } from './recommend.mjs';
 import {
   ASSESSED_LEVELS,
   ASSESSMENT_METHODS,
@@ -239,16 +239,8 @@ function today(ctx) {
   return (ctx.now ?? new Date()).toISOString().slice(0, 10);
 }
 
-async function adaptivePriority(ctx, { withOverride = true } = {}) {
-  const now = ctx.now ?? new Date();
-  const [inputs, legacy, override] = await Promise.all([
-    store.loadRecommendationInputs(ctx.db, ctx.userId, now),
-    loadDailyLearningProjection(ctx.db, ctx.userId, now),
-    withOverride ? store.loadOverride(ctx.db, ctx.userId, today(ctx)) : null,
-  ]);
-  return buildAdaptivePriority({ inputs, legacy: legacy.priority, now, override });
-}
-
+const MCP_ASSESSMENT_POLICY =
+  'ChatGPT can save assessment evidence in the learning record. Web spaced-repetition mastery changes only through web reviews and accepted explain-backs.';
 function topicCheck(projection, priority) {
   const topic = priority.topic ?? priority.objective;
   const prompt = (id, category, text) => ({
@@ -282,7 +274,7 @@ function topicCheck(projection, priority) {
     ],
     actionUrl: priority.actionUrl ?? `${PRODUCT_ORIGIN}/record`,
     conceptUrl: null,
-    completionPolicy: projection.tracking.masteryPolicy,
+    completionPolicy: MCP_ASSESSMENT_POLICY,
   };
 }
 
@@ -308,7 +300,18 @@ async function understandingCheck(args, ctx) {
     actionUrl: priority?.actionUrl ?? `${PRODUCT_ORIGIN}/study/concept/${concept.id}`,
     conceptUrl: conceptUrl(concept.id),
   };
-  return { ...buildCurrentLearningVerification(projection), recordWith };
+  const check = buildCurrentLearningVerification(projection);
+  return {
+    ...check,
+    instructions: [
+      ...(check.instructions ?? []).filter(
+        (instruction) => !instruction.startsWith('Use the product action')
+      ),
+      'Ask for the learner’s response, save the assessment with submit_assessment, and reread the priority before offering progression.',
+    ],
+    completionPolicy: MCP_ASSESSMENT_POLICY,
+    recordWith,
+  };
 }
 
 const read = {
@@ -346,7 +349,7 @@ const TOOLS = {
         schemaVersion: projection.schemaVersion,
         generatedAt: projection.generatedAt,
         progress: projection.progress,
-        tracking: projection.tracking,
+        tracking: { ...projection.tracking, masteryPolicy: MCP_ASSESSMENT_POLICY },
       };
     },
   },
@@ -364,7 +367,13 @@ const TOOLS = {
       'Recent drill attempts from the web app with submitted code and grader calls (never expected values or reference solutions).',
     inputSchema: s.object({}),
     annotations: read,
-    handler: (_args, ctx) => loadAttemptsProjection(ctx.db, ctx.userId, ctx.now),
+    handler: async (_args, ctx) => {
+      const attempts = await loadAttemptsProjection(ctx.db, ctx.userId, ctx.now);
+      return {
+        ...attempts,
+        tracking: { ...attempts.tracking, masteryPolicy: MCP_ASSESSMENT_POLICY },
+      };
+    },
   },
   search_curriculum: {
     title: 'Search curriculum',
@@ -593,14 +602,21 @@ const TOOLS = {
   start_learning_session: {
     title: 'Start learning session',
     description:
-      'Record a learning session, with or without a course: a course lesson, reading or discussing an article/paper/video, open exploration, practice, review or project work. Pass resources by URL to save and link them automatically; topics may be outside the curriculum. For retrospective logging pass startedAt/endedAt and it is stored as completed. Never marks anything mastered.',
+      'Start or resume a learning session. An active course lesson resumes its existing session by default. Resuming returns the existing session without applying creation fields and lists them in ignoredOnResume. Use update_learning_session to apply lesson status, add resources, or save notes. Use startFresh only when the learner explicitly wants a separate session. Pass resources by URL to save and link them automatically on a new session. For retrospective logging, pass startedAt and endedAt. Starting a session does not count as demonstrated understanding.',
     inputSchema: s.object(
       {
         kind: s.enumOf(SESSION_KINDS),
         title: s.text(300),
         courseId: s.id(),
         lessonId: s.id(),
-        lessonStatus: s.enumOf(LESSON_STATUSES, 'Optionally set the linked lesson status.'),
+        lessonStatus: s.enumOf(
+          LESSON_STATUSES,
+          'Set the linked lesson status only when creating a session. Use update_learning_session when resuming.'
+        ),
+        startFresh: {
+          type: 'boolean',
+          description: 'Start a separate session instead of resuming an active lesson.',
+        },
         startedAt: s.dateTime(),
         endedAt: s.dateTime(),
         durationMinutes: s.int(0, 1_440),
@@ -927,6 +943,15 @@ export function receiptRef(name, response, at = new Date()) {
   if (name === 'override_daily_learning_priority') {
     return { kind: 'override', id: response?.override?.id, ...stamp };
   }
+  if (name === 'start_learning_session' && response?.resumed) {
+    const { resumed, ignoredOnResume, resumePolicy } = response;
+    return {
+      kind: 'session',
+      id: response.session.id,
+      resumeContext: { resumed, ignoredOnResume, resumePolicy },
+      ...stamp,
+    };
+  }
   if (name === 'complete_learning_session') {
     return { kind: 'completed-session', id: response?.session?.id, ...stamp };
   }
@@ -937,7 +962,10 @@ export function receiptRef(name, response, at = new Date()) {
 const REPLAY_READERS = {
   profile: (_ref, ctx) => store.getProfile(ctx.db, ctx.userId),
   course: (ref, ctx) => store.getCourse(ctx.db, ctx.userId, { courseId: ref.id }, ctx),
-  session: (ref, ctx) => store.getSession(ctx.db, ctx.userId, { sessionId: ref.id }),
+  session: async (ref, ctx) => ({
+    ...(await store.getSession(ctx.db, ctx.userId, { sessionId: ref.id })),
+    ...ref.resumeContext,
+  }),
   'completed-session': (ref, ctx) =>
     store.getCompletedSession(ctx.db, ctx.userId, { sessionId: ref.id }, ctx),
   assessment: (ref, ctx) => store.getAssessment(ctx.db, ctx.userId, { assessmentId: ref.id }),

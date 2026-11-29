@@ -2,7 +2,9 @@ import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 
-import { useAuth } from '../contexts/AuthContext';
+import { ContinueLearning, LessonReadingLinks } from '../components/LearningContinuation';
+import { learningRecordRequest, useLearningRecordView } from '../hooks/useLearningRecordView';
+import { ReadingLibrary } from './ReadingLibrary';
 import {
   CATEGORY_TONE,
   CoursesSection,
@@ -13,7 +15,6 @@ import {
   List,
   Pill,
   ProfileSection,
-  ResourcesSection,
   Section,
   SessionList,
   Shell,
@@ -31,54 +32,11 @@ import {
   type PageMap,
   type PagedSection,
   type SectionProps,
-  INITIAL_RECORD_STATE,
   errorMessage,
   pagedOf,
 } from './learningRecordTypes';
 
-// The learning record is written by external agents over MCP. This page is a
-// read-only window onto it; learning never requires visiting it.
-
 const OVERVIEW_TITLE = 'What you know, and what\u2019s next.';
-type View = 'overview' | 'course' | 'session' | 'resource' | 'gap';
-
-function useRecord(view: View, id?: string) {
-  const { user } = useAuth();
-  const [state, setState] = useState(INITIAL_RECORD_STATE);
-  useEffect(() => {
-    if (!user) {
-      setState({ data: null, error: null, loading: false });
-      return;
-    }
-    const controller = new AbortController();
-    const params = new URLSearchParams(id ? { view, id } : { view });
-    setState((previous) => ({ ...previous, loading: true }));
-    const load = async () => {
-      try {
-        const response = await fetch(['/api/learning-record', params.toString()].join('?'), {
-          credentials: 'include',
-          signal: controller.signal,
-        });
-        let body: Json = {};
-        try {
-          body = await response.json();
-        } catch {
-          body = {};
-        }
-        if (!response.ok) throw new Error(body.error || 'Could not load the learning record.');
-        setState({ data: body, error: null, loading: false });
-      } catch (error) {
-        if ((error as Error).name !== 'AbortError') {
-          setState({ data: null, error: (error as Error).message, loading: false });
-        }
-      }
-    };
-    void load();
-    return () => controller.abort();
-  }, [user, view, id]);
-  return { ...state, signedIn: Boolean(user) };
-}
-
 const itemKey = (item: Json) => String(item.id ?? item.subject?.key ?? JSON.stringify(item));
 
 /** Recency-ordered lists can shift while paging; never show an entry twice. */
@@ -151,7 +109,7 @@ function MoreButton({ onClick, busy, error }: MoreButtonProps) {
   );
 }
 
-const RECORD_SECTIONS = new Set(['profile', 'knowledge', ...PAGED_SECTIONS]);
+const RECORD_SECTIONS = new Set(['profile', 'resources', ...PAGED_SECTIONS]);
 
 /** The section a fragment names, decoded; empty when it is malformed. */
 function sectionId(hash: string) {
@@ -173,26 +131,37 @@ function useSectionAnchor(ready: boolean) {
 }
 
 function Overview() {
-  const { data, loading, error, signedIn } = useRecord('overview');
+  const { data, loading, error, signedIn } = useLearningRecordView<Json>('overview');
+  return (
+    <Shell eyebrow="Learning record" title={OVERVIEW_TITLE}>
+      <p className="mt-4 max-w-2xl text-sm leading-6 text-white/55">
+        Continue a course here or in ChatGPT. Course sessions, saved readings and assessments use
+        the same record.
+      </p>
+      <Status loading={loading} error={error} signedIn={signedIn} />
+      {data && <RecordOverview data={data} />}
+    </Shell>
+  );
+}
+
+function RecordOverview({ data }: { data: Json }) {
   const { pages, loadMore, loadingMore, errors } = usePagedSections(data);
-  useSectionAnchor(Boolean(data));
+  useSectionAnchor(true);
   const pageOf = (key: PagedSection) => pagedOf(pages, data, key);
   const countOf = (key: PagedSection) => {
     const page = pageOf(key);
     return `${page?.items?.length ?? 0}${page?.nextCursor ? '+' : ''}`;
   };
-  const view: Json | null = data
-    ? {
-        ...data,
-        knowledge: { ...data.knowledge, items: pageOf('knowledge')?.items ?? [] },
-        ...Object.fromEntries(
-          PAGED_SECTIONS.filter((key) => key !== 'knowledge').flatMap((key) => [
-            [key, pageOf(key)?.items ?? []],
-            [`${key}Count`, countOf(key)],
-          ])
-        ),
-      }
-    : null;
+  const view: Json = {
+    ...data,
+    knowledge: { ...data.knowledge, items: pageOf('knowledge')?.items ?? [] },
+    ...Object.fromEntries(
+      PAGED_SECTIONS.filter((key) => key !== 'knowledge').flatMap((key) => [
+        [key, pageOf(key)?.items ?? []],
+        [`${key}Count`, countOf(key)],
+      ])
+    ),
+  };
   const more = (key: PagedSection) =>
     pageOf(key)?.nextCursor ? (
       <MoreButton
@@ -203,46 +172,32 @@ function Overview() {
     ) : undefined;
   const footers = Object.fromEntries(PAGED_SECTIONS.map((key) => [key, more(key)]));
   return (
-    <Shell eyebrow="Learning record" title={OVERVIEW_TITLE}>
-      <p className="mt-4 max-w-2xl text-sm leading-6 text-white/55">
-        Your assistant records courses, sessions, reading and assessment evidence here over MCP.
-        Levels change only with assessed evidence; untouched subjects are unassessed, not beginner.
-      </p>
-      <Status loading={loading} error={error} signedIn={signedIn} />
-      {view && (
-        <>
-          <nav className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-white/50">
-            {['profile', 'knowledge', 'courses', 'sessions', 'resources', 'gaps'].map((anchor) => (
-              <a key={anchor} href={'#' + anchor} className="hover:text-white">
-                {anchor}
-              </a>
-            ))}
-          </nav>
-          <ProfileSection data={view} />
-          <KnowledgeSection data={view} more={footers.knowledge} />
-          <CoursesSection data={view} more={footers.courses} />
-          <Section
-            id="sessions"
-            title="Sessions"
-            count={view.sessionsCount}
-            footer={footers.sessions}
-          >
-            {view.sessions.length ? (
-              <SessionList sessions={view.sessions} />
-            ) : (
-              <Empty>No sessions recorded yet.</Empty>
-            )}
-          </Section>
-          <ResourcesSection data={view} more={footers.resources} />
-          <GapsSection data={view} more={footers.gaps} />
-        </>
-      )}
-    </Shell>
+    <>
+      <nav className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-white/50">
+        {['profile', 'knowledge', 'courses', 'sessions', 'resources', 'gaps'].map((anchor) => (
+          <a key={anchor} href={'#' + anchor} className="hover:text-white">
+            {anchor}
+          </a>
+        ))}
+      </nav>
+      <CoursesSection data={view} more={footers.courses} />
+      <Section id="sessions" title="Sessions" count={view.sessionsCount} footer={footers.sessions}>
+        {view.sessions.length ? (
+          <SessionList sessions={view.sessions} />
+        ) : (
+          <Empty>No sessions recorded yet.</Empty>
+        )}
+      </Section>
+      <ReadingLibrary initial={data.resources} />
+      <KnowledgeSection data={view} more={footers.knowledge} />
+      <ProfileSection data={view} />
+      <GapsSection data={view} more={footers.gaps} />
+    </>
   );
 }
 
 function GapDetail({ id }: { id: string }) {
-  const { data, loading, error, signedIn } = useRecord('gap', id);
+  const { data, loading, error, signedIn } = useLearningRecordView<Json>('gap', id);
   const gap = data?.gap;
   return (
     <Shell back eyebrow="Curriculum gap" title={gap?.topic ?? 'Curriculum gap'}>
@@ -272,7 +227,7 @@ function GapDetail({ id }: { id: string }) {
 }
 
 function CourseDetail({ id }: { id: string }) {
-  const { data, loading, error, signedIn } = useRecord('course', id);
+  const { data, loading, error, signedIn } = useLearningRecordView<Json>('course', id);
   const course = data?.course;
   return (
     <Shell back eyebrow="Course" title={course?.title ?? 'Course'}>
@@ -290,42 +245,7 @@ function CourseDetail({ id }: { id: string }) {
           <Section id="lessons" title="Lessons" count={course.lessons.length}>
             <ol className="space-y-4">
               {course.lessons.map((lesson: Json, index: number) => (
-                <li key={lesson.id} className="border-l border-white/10 pl-4">
-                  <div className="flex flex-wrap items-baseline justify-between gap-3">
-                    <span className="text-white">
-                      <span className="mr-2 font-mono text-xs text-white/35">{index + 1}</span>
-                      {lesson.title}
-                      {course.nextLessonId === lesson.id && (
-                        <span className="ml-2">
-                          <Pill tone="sky">next</Pill>
-                        </span>
-                      )}
-                    </span>
-                    <Pill tone={lesson.status === 'completed' ? 'emerald' : 'muted'}>
-                      {lesson.status}
-                    </Pill>
-                  </div>
-                  {lesson.objective && (
-                    <p className="mt-1 text-xs leading-5 text-white/50">{lesson.objective}</p>
-                  )}
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {lesson.concepts.map((concept: Json) => (
-                      <a
-                        key={concept.id}
-                        href={concept.url}
-                        className="text-xs text-white/65 hover:text-white"
-                      >
-                        {concept.name}{' '}
-                        <span className="text-white/35">· {concept.knowledge.level}</span>
-                      </a>
-                    ))}
-                    {lesson.topics.map((topic: string) => (
-                      <span key={topic} className="text-xs text-white/45">
-                        {topic} <span className="text-white/30">· topic</span>
-                      </span>
-                    ))}
-                  </div>
-                </li>
+                <CourseLesson key={lesson.id} lesson={lesson} index={index} course={course} />
               ))}
             </ol>
           </Section>
@@ -343,8 +263,87 @@ function CourseDetail({ id }: { id: string }) {
   );
 }
 
+function CourseLesson({ course, lesson, index }: { course: Json; lesson: Json; index: number }) {
+  return (
+    <li className="border-l border-white/10 pl-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <span className="text-white">
+          <span className="mr-2 font-mono text-xs text-white/35">{index + 1}</span>
+          {lesson.title}
+          {course.nextLessonId === lesson.id && (
+            <span className="ml-2">
+              <Pill tone="sky">next</Pill>
+            </span>
+          )}
+        </span>
+        <Pill tone={lesson.status === 'completed' ? 'emerald' : 'muted'}>{lesson.status}</Pill>
+      </div>
+      {lesson.objective && (
+        <p className="mt-1 text-xs leading-5 text-white/50">{lesson.objective}</p>
+      )}
+      {lesson.readings?.length > 0 && (
+        <>
+          <LessonReadingLinks readings={lesson.readings} limit={1} />
+          {lesson.readings.length > 1 && (
+            <details className="mt-2 text-xs text-white/60">
+              <summary className="cursor-pointer">
+                More readings ({lesson.readings.length - 1})
+              </summary>
+              <LessonReadingLinks readings={lesson.readings.slice(1)} />
+            </details>
+          )}
+        </>
+      )}
+      <CourseLessonActions course={course} lesson={lesson} />
+      <div className="mt-3 flex flex-wrap gap-2">
+        {lesson.concepts.map((concept: Json) => (
+          <a key={concept.id} href={concept.url} className="text-xs text-white/65 hover:text-white">
+            {concept.name} <span className="text-white/35">· {concept.knowledge.level}</span>
+          </a>
+        ))}
+        {lesson.topics.map((topic: string) => (
+          <span key={topic} className="text-xs text-white/45">
+            {topic} <span className="text-white/30">· topic</span>
+          </span>
+        ))}
+      </div>
+    </li>
+  );
+}
+
+function CourseLessonActions({ course, lesson }: { course: Json; lesson: Json }) {
+  if (course.status !== 'active' || course.nextLessonId !== lesson.id) return null;
+  return (
+    <div className="mt-4 flex flex-wrap items-start gap-3">
+      <ContinueLearning
+        key={course.activeSession?.id ?? lesson.id}
+        action={
+          course.activeSession
+            ? {
+                href: recordHref('sessions', course.activeSession.id),
+                label: 'Resume session',
+              }
+            : { courseId: course.id, lessonId: lesson.id, label: 'Start lesson' }
+        }
+      />
+      {course.activeSession && (
+        <ContinueLearning
+          key={'fresh:' + course.activeSession.id}
+          secondary
+          action={{
+            courseId: course.id,
+            lessonId: lesson.id,
+            startFresh: true,
+            label: 'Start a new session',
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
 function SessionDetail({ id }: { id: string }) {
-  const { data, loading, error, signedIn } = useRecord('session', id);
+  const { data, loading, error, signedIn } = useLearningRecordView<Json>('session', id);
   const session = data?.session;
   return (
     <Shell back eyebrow="Session" title={session?.title ?? 'Session'}>
@@ -371,23 +370,7 @@ function SessionDetail({ id }: { id: string }) {
           {session.summary && (
             <p className="mt-5 max-w-2xl text-sm leading-6 text-white/70">{session.summary}</p>
           )}
-          {session.resources.length > 0 && (
-            <div className="mt-6">
-              <Label>Resources</Label>
-              <ul className="mt-2 space-y-1.5 text-sm">
-                {session.resources.map((resource: Json) => (
-                  <li key={resource.id}>
-                    <a
-                      href={resource.url}
-                      className="inline-flex items-center gap-1.5 text-white/80 hover:text-white"
-                    >
-                      {resource.title} <ExternalLink className="h-3 w-3" aria-hidden />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+          <SessionReadings session={session} />
           <List title="Objectives" items={session.objectives} />
           <List
             title="Topics"
@@ -437,8 +420,45 @@ function SessionDetail({ id }: { id: string }) {
   );
 }
 
+function SessionReadings({ session }: { session: Json }) {
+  const readings = session.readings ?? [];
+  const otherResources = session.resources.filter(
+    (resource: Json) =>
+      !readings.some(
+        (reading: Json) => reading.resourceId === resource.id || reading.url === resource.url
+      )
+  );
+  return (
+    <>
+      {session.status === 'active' && (
+        <p className="mt-5 text-sm leading-6 text-white/65">
+          Continue in ChatGPT to discuss the reading and save a checkpoint or assessment.
+        </p>
+      )}
+      <LessonReadingLinks readings={readings} />
+      {otherResources.length > 0 && (
+        <div className="mt-6">
+          <Label>Resources</Label>
+          <ul className="mt-2 space-y-1.5 text-sm">
+            {otherResources.map((resource: Json) => (
+              <li key={resource.id}>
+                <a
+                  href={resource.url}
+                  className="inline-flex items-center gap-1.5 text-white/80 hover:text-white"
+                >
+                  {resource.title} <ExternalLink className="h-3 w-3" aria-hidden />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </>
+  );
+}
+
 function ResourceDetail({ id }: { id: string }) {
-  const { data, loading, error, signedIn } = useRecord('resource', id);
+  const { data, loading, error, signedIn } = useLearningRecordView<Json>('resource', id);
   const resource = data?.resource;
   return (
     <Shell back eyebrow="Reading" title={resource?.title ?? 'Resource'}>

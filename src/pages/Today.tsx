@@ -1,4 +1,10 @@
 import { ConceptMasteryReadState } from '../components/ConceptMasteryReadState';
+import { SharedPriorityPanel } from '../components/SharedPriorityPanel';
+import {
+  learningRecordPath,
+  type SharedLearningPriority,
+  useLearningRecordView,
+} from '../hooks/useLearningRecordView';
 import { ArrowRight, BookOpen, Clock3, Code2, History, Route, Target } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -124,9 +130,43 @@ export default function Today() {
       online,
     ]
   );
-  const loadingPriority = authLoading || masteryLoading;
+  const record = useLearningRecordView<{
+    priority: SharedLearningPriority;
+    signals?: { activeCourses?: number };
+  }>('priority');
+  const candidate = online ? record.data?.priority : undefined;
+  const shared =
+    candidate &&
+    candidate.kind !== 'set-direction' &&
+    (!candidate.kind.startsWith('curriculum-') ||
+      Number(record.data?.signals?.activeCourses ?? 0) > 0)
+      ? candidate
+      : null;
+  const waitingForRecord = online && record.loading;
+  const loadingPriority = authLoading || masteryLoading || waitingForRecord;
 
-  if (masteryError)
+  if (shared) {
+    const duePractice =
+      !masteryLoading &&
+      !masteryError &&
+      learningRecordPath(shared.actionUrl) !== priority.action.href &&
+      (priority.reason === 'recovery' || priority.reason === 'retention')
+        ? priority
+        : undefined;
+    return (
+      <div className="mx-auto w-full max-w-5xl px-6 py-12 lg:py-16">
+        <SharedPriorityPanel priority={shared} webPractice={duePractice} />
+        <Link
+          to="/record"
+          className="mt-6 inline-flex min-h-11 items-center text-sm text-white/65 hover:text-white"
+        >
+          Open learning record
+        </Link>
+      </div>
+    );
+  }
+
+  if (masteryError && !waitingForRecord)
     return (
       <div className="mx-auto w-full max-w-5xl px-6 py-12 lg:py-16">
         <ConceptMasteryReadState error={masteryError} refresh={refresh} />
@@ -135,6 +175,11 @@ export default function Today() {
 
   return (
     <div className="mx-auto w-full max-w-5xl px-6 py-12 lg:py-16">
+      {online && record.error && (
+        <p role="status" className="mb-4 text-sm text-white/65">
+          Learning record unavailable. Showing web practice.
+        </p>
+      )}
       <header aria-labelledby="daily-priority">
         <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-white/50">
           <span>Dashboard · Learn this today</span>

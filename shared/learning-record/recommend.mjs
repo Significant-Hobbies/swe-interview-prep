@@ -10,9 +10,18 @@
  * Unassessed concepts are probed, never assumed to be beginner material, and
  * old failed drills never outrank the learner's own course objectives.
  */
+import { loadDailyLearningProjection } from '../lib/daily-learning-projection.mjs';
 import { CONCEPT_BY_ID, PRODUCT_ORIGIN, conceptSummary, conceptUrl } from './curriculum.mjs';
 import { belowTarget, categoryOf, presentState, resolveSubject } from './knowledge.mjs';
-import { nextCourseLesson, links } from './store.mjs';
+import {
+  getOpenCourseSession,
+  links,
+  loadLessonReadings,
+  prioritizeSessionReading,
+  loadOverride,
+  loadRecommendationInputs,
+  nextCourseLesson,
+} from './store.mjs';
 import { INTEREST_RANK, LEVEL_RANK, topicKey } from './schema.mjs';
 
 const DAY_MS = 86_400_000;
@@ -321,7 +330,7 @@ function present(candidate, inputs, now, minutes) {
   };
 }
 
-export function buildAdaptivePriority({ inputs, legacy, now = new Date(), override = null }) {
+function buildAdaptivePriority({ inputs, legacy, now = new Date(), override = null }) {
   const primary = inputs.courses.find((course) => course.isPrimary) ?? inputs.courses[0] ?? null;
   const primaryConcepts = primary ? courseConceptIds(primary) : new Set();
   const covered = new Set(inputs.courses.flatMap((course) => [...courseConceptIds(course)]));
@@ -362,8 +371,13 @@ export function buildAdaptivePriority({ inputs, legacy, now = new Date(), overri
         actionUrl: `${PRODUCT_ORIGIN}/record`,
         conceptUrl: null,
       };
+  const hasPrimaryLesson = primary && nextCourseLesson(primary.lessons);
   const alternatives = ranked
-    .slice(1, 4)
+    .slice(1)
+    .filter(
+      (candidate) => !hasPrimaryLesson || !candidate.lesson || candidate.course.id === primary.id
+    )
+    .slice(0, 3)
     .map((candidate) => present(candidate, inputs, now, minutes));
   const signals = {
     activeCourses: inputs.courses.length,
@@ -392,6 +406,8 @@ export function buildAdaptivePriority({ inputs, legacy, now = new Date(), overri
       priority: {
         ...override.chosen,
         kind: 'override',
+        rationale:
+          override.chosen.rationale ?? 'You chose a different learning objective for today.',
         minutes: override.chosen.minutes ?? minutes,
       },
       override: { id: override.id, reason: override.reason, createdAt: override.createdAt },
@@ -399,4 +415,84 @@ export function buildAdaptivePriority({ inputs, legacy, now = new Date(), overri
     };
   }
   return { ...base, source: 'computed', priority: computed };
+}
+
+function overrideActionUrl(value) {
+  if (value.resourceId) return links.resource(value.resourceId);
+  if (value.courseId) return links.course(value.courseId);
+  if (value.conceptIds?.[0]) return `${PRODUCT_ORIGIN}/study/concept/${value.conceptIds[0]}`;
+  return `${PRODUCT_ORIGIN}/record`;
+}
+
+function canStartLesson(course, lesson) {
+  return (
+    course.status === 'active' &&
+    ['active', 'planned'].includes(lesson.status) &&
+    lesson.dependsOn.every((id) =>
+      course.lessons.some(
+        (candidate) => candidate.id === id && ['completed', 'skipped'].includes(candidate.status)
+      )
+    )
+  );
+}
+
+async function attachContinuation(value, inputs, ctx) {
+  if (value.kind === 'prerequisite-gap') {
+    const concept = value.concepts[0];
+    return {
+      ...value,
+      session: null,
+      actionUrl: concept ? `${PRODUCT_ORIGIN}/study/concept/${concept.id}` : value.actionUrl,
+    };
+  }
+  const courseId = value.course?.id ?? value.courseId;
+  const lessonId = value.lesson?.id ?? value.lessonId;
+  const course = inputs.courses.find((item) => item.id === courseId);
+  const lesson = course?.lessons.find((item) => item.id === lessonId);
+  if (!lesson) {
+    return {
+      ...value,
+      session: null,
+      actionUrl: value.actionUrl ?? overrideActionUrl(value),
+    };
+  }
+  const [readings, session] = await Promise.all([
+    loadLessonReadings(ctx.db, ctx.userId, [lesson]),
+    getOpenCourseSession(ctx.db, ctx.userId, courseId, lessonId),
+  ]);
+  const sources = prioritizeSessionReading(readings.get(lessonId) ?? [], session?.reading);
+  const source = sources[0];
+  const deepLinks = {
+    ...value.deepLinks,
+    course: links.course(courseId),
+    ...(session ? { session: session.url } : {}),
+    ...(source ? { source: source.url } : {}),
+    ...(source?.resourceId ? { resource: links.resource(source.resourceId) } : {}),
+  };
+  return {
+    ...value,
+    course: { id: course.id, title: course.title, url: deepLinks.course },
+    lesson: {
+      id: lesson.id,
+      title: lesson.title,
+      objective: lesson.objective ?? null,
+      readings: sources,
+      canStart: canStartLesson(course, lesson),
+    },
+    session,
+    deepLinks,
+    actionUrl: session?.url ?? deepLinks.course,
+  };
+}
+
+export async function adaptivePriority(ctx, { withOverride = true } = {}) {
+  const now = ctx.now ?? new Date();
+  const [inputs, legacy, override] = await Promise.all([
+    loadRecommendationInputs(ctx.db, ctx.userId, now),
+    loadDailyLearningProjection(ctx.db, ctx.userId, now),
+    withOverride ? loadOverride(ctx.db, ctx.userId, now.toISOString().slice(0, 10)) : null,
+  ]);
+  const selected = buildAdaptivePriority({ inputs, legacy: legacy.priority, now, override });
+  const priority = await attachContinuation(selected.priority, inputs, ctx);
+  return { ...selected, priority };
 }
