@@ -186,13 +186,14 @@ describe('shared learning continuation', () => {
   it('tells MCP which requested changes were deferred when resuming', async () => {
     const { course, target } = await setup();
     const first = await (await start(target)).json();
-    const second = await h.ok('start_learning_session', {
+    const args = {
       ...target,
       title: 'New label',
       lessonStatus: 'completed',
       resources: [{ url: 'https://example.org/new', title: 'New reading' }],
       idempotencyKey: key(),
-    });
+    };
+    const second = await h.ok('start_learning_session', args);
     expect(second.session.id).toBe(first.session.id);
     expect(second.resumed).toBe(true);
     expect(second.ignoredOnResume).toEqual(
@@ -201,6 +202,14 @@ describe('shared learning continuation', () => {
     expect((await h.ok('get_course', { courseId: course.id })).course.lessons[0].status).toBe(
       'active'
     );
+    const replay = await h.ok('start_learning_session', args);
+    expect(replay).toMatchObject({
+      session: { id: first.session.id },
+      idempotentReplay: true,
+      resumed: true,
+      ignoredOnResume: second.ignoredOnResume,
+      resumePolicy: second.resumePolicy,
+    });
     expect(h.count('learning_resources')).toBe(1);
   });
 

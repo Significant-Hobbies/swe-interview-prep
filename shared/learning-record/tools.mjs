@@ -943,6 +943,15 @@ export function receiptRef(name, response, at = new Date()) {
   if (name === 'override_daily_learning_priority') {
     return { kind: 'override', id: response?.override?.id, ...stamp };
   }
+  if (name === 'start_learning_session' && response?.resumed) {
+    const { resumed, ignoredOnResume, resumePolicy } = response;
+    return {
+      kind: 'session',
+      id: response.session.id,
+      resumeContext: { resumed, ignoredOnResume, resumePolicy },
+      ...stamp,
+    };
+  }
   if (name === 'complete_learning_session') {
     return { kind: 'completed-session', id: response?.session?.id, ...stamp };
   }
@@ -953,7 +962,10 @@ export function receiptRef(name, response, at = new Date()) {
 const REPLAY_READERS = {
   profile: (_ref, ctx) => store.getProfile(ctx.db, ctx.userId),
   course: (ref, ctx) => store.getCourse(ctx.db, ctx.userId, { courseId: ref.id }, ctx),
-  session: (ref, ctx) => store.getSession(ctx.db, ctx.userId, { sessionId: ref.id }),
+  session: async (ref, ctx) => ({
+    ...(await store.getSession(ctx.db, ctx.userId, { sessionId: ref.id })),
+    ...ref.resumeContext,
+  }),
   'completed-session': (ref, ctx) =>
     store.getCompletedSession(ctx.db, ctx.userId, { sessionId: ref.id }, ctx),
   assessment: (ref, ctx) => store.getAssessment(ctx.db, ctx.userId, { assessmentId: ref.id }),
