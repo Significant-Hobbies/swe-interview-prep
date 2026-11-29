@@ -3,13 +3,7 @@ import { expect, test } from '@playwright/test';
 import { handleLearningRecordRequest } from '../../shared/learning-record/browser-api.mjs';
 import { createMcpHarness } from '../../shared/learning-record/mcp-test-harness.mjs';
 
-test('Dashboard, reading and MCP use the same course session', async ({
-  browserName,
-  context,
-  page,
-}, info) => {
-  test.skip(browserName !== 'chromium');
-
+test('Dashboard, reading and MCP use the same course session', async ({ context, page }, info) => {
   const h = createMcpHarness();
   try {
     const user = { id: 'alice', name: 'Learner', email: 'alice@example.invalid' };
