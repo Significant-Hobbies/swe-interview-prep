@@ -88,6 +88,8 @@ test('Dashboard, reading and MCP use the same course session', async ({ context,
     }
     await page.getByRole('button', { name: 'Start lesson' }).click();
     await expect(page).toHaveURL(/\/record\/sessions\//);
+    await expect(page.getByRole('heading', { name: 'Trace a spoken request' })).toBeVisible();
+    await expect(page.getByText('Continue in ChatGPT', { exact: false })).toBeVisible();
     const sessionId = new URL(page.url()).pathname.split('/').at(-1);
     const { session } = await h.ok('start_learning_session', {
       kind: 'course-lesson',
