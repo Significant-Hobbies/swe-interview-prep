@@ -243,15 +243,16 @@ function today(ctx) {
 
 const MCP_ASSESSMENT_POLICY =
   'ChatGPT can save assessment evidence in the learning record. Web spaced-repetition mastery changes only through web reviews and accepted explain-backs.';
-function topicCheck(projection, priority) {
-  const topic = priority.topic ?? priority.objective;
+async function topicCheck(ctx, projection, priority, selectedTopic) {
+  const chosen = selectedTopic ?? priority?.topic;
+  const topic = chosen ?? priority?.objective;
   const prompt = (id, category, text) => ({
     id,
     category,
     prompt: text,
     source: 'deterministic-fallback',
   });
-  return {
+  const check = {
     schemaVersion: 'swe-learning-verification.v1',
     generatedAt: projection.generatedAt,
     state: 'verification-required',
@@ -274,10 +275,17 @@ function topicCheck(projection, priority) {
         `Name a realistic failure mode of ${topic}. What evidence would reveal it?`
       ),
     ],
-    actionUrl: priority.actionUrl ?? `${PRODUCT_ORIGIN}/record`,
+    actionUrl: priority?.actionUrl ?? `${PRODUCT_ORIGIN}/record`,
     conceptUrl: null,
     completionPolicy: MCP_ASSESSMENT_POLICY,
   };
+  if (!chosen) {
+    return { ...check, recordWith: 'Once a subject is chosen, request its understanding check.' };
+  }
+  const subject =
+    priority?.topics?.find((entry) => entry.subject.label === chosen)?.subject ??
+    resolveSubject({ topic: chosen });
+  return { ...check, ...(await recommendedCheck(ctx, subject)) };
 }
 
 async function recommendedCheck(ctx, subject) {
@@ -298,14 +306,7 @@ async function understandingCheck(args, ctx) {
     generatedAt: ctx.now.toISOString(),
     tracking: { masteryPolicy: MCP_ASSESSMENT_POLICY },
   };
-  if (!conceptId) {
-    const topic = args.topic ?? priority?.topic;
-    const base = topicCheck(projection, { ...priority, topic });
-    const subject = priority?.topics?.find((entry) => entry.subject.label === topic)?.subject;
-    if (subject) return { ...base, ...(await recommendedCheck(ctx, subject)) };
-    if (topic) return { ...base, ...(await recommendedCheck(ctx, resolveSubject({ topic }))) };
-    return { ...base, recordWith: 'Once a subject is chosen, request its understanding check.' };
-  }
+  if (!conceptId) return topicCheck(ctx, projection, priority, args.topic);
   const concept = CONCEPT_BY_ID.get(conceptId);
   if (!concept) getCurriculumItem('concept', conceptId);
   projection.priority = {
@@ -323,12 +324,11 @@ async function understandingCheck(args, ctx) {
   return {
     ...check,
     instructions: [
-      ...(check.instructions ?? []).filter(
+      ...check.instructions.filter(
         (instruction) => !instruction.startsWith('Use the product action')
       ),
       'Ask for the learner’s response, save the assessment with submit_assessment, and reread the priority before offering progression.',
     ],
-    completionPolicy: MCP_ASSESSMENT_POLICY,
     ...(await recommendedCheck(ctx, resolveSubject({ conceptId }))),
   };
 }
