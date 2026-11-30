@@ -266,7 +266,7 @@ function dailyPriority({ mastery, drillRows, profile, now }) {
   };
 }
 
-function verificationQuestions(concept) {
+export function verificationQuestions(concept) {
   const authored = REVIEW_QUESTIONS.filter((question) => question.conceptId === concept.id);
   const questions = [];
   const used = new Set();

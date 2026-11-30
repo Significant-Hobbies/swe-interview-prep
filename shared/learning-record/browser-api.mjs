@@ -1,3 +1,4 @@
+import { answerBrowserCheck, browserSessionSubjects, loadBrowserCheck } from './browser-checks.mjs';
 import { adaptivePriority } from './recommend.mjs';
 import { LearningRecordError, RESOURCE_STATUSES, invalid, s, validate } from './schema.mjs';
 import * as store from './store.mjs';
@@ -6,7 +7,13 @@ const PAGE = 30;
 
 const DETAIL_VIEWS = {
   course: (client, userId, id, ctx) => store.getCourse(client, userId, { courseId: id }, ctx),
-  session: (client, userId, id) => store.getSession(client, userId, { sessionId: id }),
+  session: async (client, userId, id, ctx) => {
+    const detail = await store.getSession(client, userId, { sessionId: id });
+    return {
+      ...detail,
+      checkSubjects: ctx.canCheck ? browserSessionSubjects(detail.session) : [],
+    };
+  },
   resource: (client, userId, id) => store.getResource(client, userId, { resourceId: id }),
   gap: (client, userId, id) => store.getGap(client, userId, { gapId: id }),
 };
@@ -38,15 +45,32 @@ const lessonStart = s.object(
 );
 
 async function parseLessonStart(request) {
+  const args = validate(lessonStart, await readBody(request, 1_024));
+  if (args.startFresh && !args.idempotencyKey)
+    throw invalid('Starting fresh requires an idempotency key.');
+  return args;
+}
+
+async function readBody(request, limit) {
   try {
-    const body = await request.text();
-    if (body.length > 1_024) throw invalid('Lesson start payload is too large.');
-    const args = validate(lessonStart, JSON.parse(body));
-    if (args.startFresh && !args.idempotencyKey)
-      throw invalid('Starting fresh requires an idempotency key.');
-    return args;
+    const reader = request.body?.getReader();
+    if (!reader) throw invalid('The request must contain a JSON object.');
+    let size = 0;
+    let body = '';
+    const decoder = new TextDecoder();
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > limit) {
+        await reader.cancel();
+        throw invalid('The request payload is too large.');
+      }
+      body += decoder.decode(value, { stream: true });
+    }
+    return JSON.parse(body + decoder.decode());
   } catch (error) {
-    if (error instanceof SyntaxError) throw invalid('Lesson start must contain a JSON object.');
+    if (error instanceof SyntaxError) throw invalid('The request must contain a JSON object.');
     throw error;
   }
 }
@@ -59,10 +83,11 @@ async function overview(client, userId, ctx) {
   const sections = Object.fromEntries(
     Object.keys(LIST_SECTIONS).map((key, index) => [key, pages[index]])
   );
-  return { profile, ...sections };
+  return { profile, ...sections, canCheck: ctx.canCheck };
 }
 
 function errorStatus(error) {
+  if (error.code === 'grading_unavailable') return 503;
   if (error.code === 'not_found') return 404;
   if (error.code === 'version_conflict') return 409;
   return 400;
@@ -94,32 +119,72 @@ function readRecord(view, params, ctx) {
   return LIST_SECTIONS[section](db, userId, params.get('cursor') || undefined, ctx, filters);
 }
 
+function recordMethodAllowed(view, method) {
+  if (view === 'check') return method === 'GET' || method === 'POST';
+  return method === (view === 'start' ? 'POST' : 'GET');
+}
+
+async function writeRecord(view, request, url, ctx, json, headers) {
+  if (!ctx.canCheck || request.headers.get('origin') !== url.origin) {
+    return json({ error: 'Forbidden' }, { status: 403, headers });
+  }
+  if (!/^application\/json(?:\s*;|$)/iu.test(request.headers.get('content-type') ?? '')) {
+    return json({ error: 'Use application/json' }, { status: 415, headers });
+  }
+  if (view === 'start') {
+    const args = await parseLessonStart(request);
+    return json(await store.startBrowserLesson(ctx.db, ctx.userId, args, ctx), { headers });
+  }
+  const payload = await readBody(request, 25_000);
+  const { searchParams } = url;
+  const result = await answerBrowserCheck(
+    ctx,
+    searchParams.get('id'),
+    searchParams.get('session'),
+    payload,
+    ctx.gradeLearningCheck,
+    ctx.env
+  );
+  return json(result, { headers });
+}
+
 export async function handleLearningRecordRequest({
   request,
   client,
   user,
   json,
   now = new Date(),
+  env,
+  gradeLearningCheck,
 }) {
   const headers = { 'cache-control': 'private, no-store' };
   const url = new URL(request.url);
   const view = url.searchParams.get('view') || 'overview';
-  const start = view === 'start';
-  if (request.method !== (start ? 'POST' : 'GET')) {
+  if (!recordMethodAllowed(view, request.method)) {
     return json({ error: 'Method not allowed' }, { status: 405, headers });
   }
   if (!user) return json({ error: 'Unauthorized' }, { status: 401, headers });
-  const ctx = { now, userId: user.id, db: client };
+  const ctx = {
+    now,
+    userId: user.id,
+    db: client,
+    canCheck: user.isOwner !== false,
+    gradeLearningCheck,
+    env,
+  };
   try {
-    if (start) {
-      if (user.isOwner === false || request.headers.get('origin') !== url.origin) {
-        return json({ error: 'Forbidden' }, { status: 403, headers });
-      }
-      if (!/^application\/json(?:\s*;|$)/iu.test(request.headers.get('content-type') ?? '')) {
-        return json({ error: 'Use application/json' }, { status: 415, headers });
-      }
-      const args = await parseLessonStart(request);
-      return json(await store.startBrowserLesson(client, user.id, args, ctx), { headers });
+    if (request.method === 'POST') {
+      return await writeRecord(view, request, url, ctx, json, headers);
+    }
+    if (view === 'check') {
+      if (!ctx.canCheck) return json({ error: 'Forbidden' }, { status: 403, headers });
+      const { searchParams } = url;
+      const { check } = await loadBrowserCheck(
+        ctx,
+        searchParams.get('id'),
+        searchParams.get('session')
+      );
+      return json({ check }, { headers });
     }
     return json(await readRecord(view, url.searchParams, ctx), { headers });
   } catch (error) {

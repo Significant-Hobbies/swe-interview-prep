@@ -22,6 +22,7 @@ const SERVER_INSTRUCTIONS = [
   'Record every meaningful session with start_learning_session (course lessons, reading or discussing a shared article, exploration). Append questions, insights, misconceptions and unresolved questions as you go; finish with complete_learning_session.',
   'When the learner shares a link, pass it in resources on the session (or save_learning_resource); it is deduplicated by canonical URL.',
   'Only submit_assessment changes assessed knowledge. Untouched means unassessed, not beginner: probe before teaching. Reading, discussing or finishing a lesson never equals mastery.',
+  'Choose one check that fits: teach-back for a new mechanism, recall without notes for a due review, or a changed constraint in a fresh scenario to test transfer. Record the actual response and evaluation before moving on.',
   'Always send a fresh idempotencyKey with each new mutation and reuse it when retrying the same call.',
   'Socratic, answer-free checks are available with get_current_learning_check. Never reveal stored review answers.',
 ].join(' ');

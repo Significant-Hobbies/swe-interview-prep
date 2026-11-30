@@ -77,6 +77,7 @@ function revisionCandidates(inputs, now, primaryConcepts) {
     const relevant =
       primaryConcepts.has(state.subject_key) ||
       (INTEREST_RANK[state.interest] ?? 0) >= 1 ||
+      state.exposure_count > 0 ||
       Boolean(state.target_level);
     if (!relevant) continue;
     const overdueDays = state.review_due_at
@@ -93,7 +94,8 @@ function revisionCandidates(inputs, now, primaryConcepts) {
         category === 'needs-revision'
           ? `The last assessment of ${state.label} found gaps that need revision.`
           : `${state.label} was demonstrated at ${state.assessed_level} but its review came due ${state.review_due_at.slice(0, 10)}.`,
-      evidenceRequired: 'Run a recall-check without notes and submit it with submit_assessment.',
+      evidenceRequired: 'Answer from memory. The result will schedule your next review.',
+      actionUrl: links.check(state.subject_key),
       subjectKeys: [state.subject_key],
       topic: concept ? null : state.label,
     });

@@ -5,6 +5,7 @@ import { Link, useLocation, useParams } from 'react-router-dom';
 import { ContinueLearning, LessonReadingLinks } from '../components/LearningContinuation';
 import { learningRecordRequest, useLearningRecordView } from '../hooks/useLearningRecordView';
 import { ReadingLibrary } from './ReadingLibrary';
+import RecordUnderstandingCheck, { checkButton, RecordCheck } from './RecordUnderstandingCheck';
 import {
   CATEGORY_TONE,
   CoursesSection,
@@ -343,7 +344,7 @@ function CourseLessonActions({ course, lesson }: { course: Json; lesson: Json })
 }
 
 function SessionDetail({ id }: { id: string }) {
-  const { data, loading, error, signedIn } = useLearningRecordView<Json>('session', id);
+  const { data, loading, error, signedIn, refresh } = useLearningRecordView<Json>('session', id);
   const session = data?.session;
   return (
     <Shell back eyebrow="Session" title={session?.title ?? 'Session'}>
@@ -371,6 +372,19 @@ function SessionDetail({ id }: { id: string }) {
             <p className="mt-5 max-w-2xl text-sm leading-6 text-white/70">{session.summary}</p>
           )}
           <SessionReadings session={session} />
+          {data?.checkSubjects?.length > 0 && (
+            <SessionChecks
+              key={session.id}
+              session={session}
+              subjects={data.checkSubjects}
+              onSaved={refresh}
+            />
+          )}
+          {session.status === 'active' && (
+            <p className="mt-5 text-sm leading-6 text-white/65">
+              Continue in ChatGPT to discuss the reading or save a checkpoint.
+            </p>
+          )}
           <List title="Objectives" items={session.objectives} />
           <List
             title="Topics"
@@ -420,6 +434,51 @@ function SessionDetail({ id }: { id: string }) {
   );
 }
 
+function SessionChecks({
+  session,
+  subjects,
+  onSaved,
+}: {
+  session: Json;
+  subjects: { key: string; label: string }[];
+  onSaved: () => void;
+}) {
+  const [selected, setSelected] = useState<string | null>(null);
+  const demonstrated = new Set(
+    session.assessments
+      .filter((entry: Json) => ['newly-learned', 'previously-known'].includes(entry.outcome))
+      .map((entry: Json) => entry.subject.key)
+  );
+  return (
+    <Section id="checks" title="Check your understanding">
+      <div className="flex flex-wrap gap-2">
+        {subjects.map((subject) => (
+          <button
+            key={subject.key}
+            className={`${checkButton} aria-pressed:border-sky-300/60 aria-pressed:bg-sky-300/[0.08]`}
+            type="button"
+            onClick={() => setSelected(subject.key)}
+            aria-pressed={selected === subject.key}
+          >
+            {subject.label}
+            {demonstrated.has(subject.key) && (
+              <span className="ml-2 text-xs text-emerald-200">Checked</span>
+            )}
+          </button>
+        ))}
+      </div>
+      {selected && (
+        <RecordCheck
+          key={selected}
+          subjectKey={selected}
+          sessionId={session.id}
+          onSaved={onSaved}
+        />
+      )}
+    </Section>
+  );
+}
+
 function SessionReadings({ session }: { session: Json }) {
   const readings = session.readings ?? [];
   const otherResources = session.resources.filter(
@@ -430,11 +489,6 @@ function SessionReadings({ session }: { session: Json }) {
   );
   return (
     <>
-      {session.status === 'active' && (
-        <p className="mt-5 text-sm leading-6 text-white/65">
-          Continue in ChatGPT to discuss the reading and save a checkpoint or assessment.
-        </p>
-      )}
       <LessonReadingLinks readings={readings} />
       {otherResources.length > 0 && (
         <div className="mt-6">
@@ -496,6 +550,7 @@ export default function LearningRecord() {
   const { kind, id } = useParams();
   if (kind === 'courses' && id) return <CourseDetail id={id} />;
   if (kind === 'sessions' && id) return <SessionDetail id={id} />;
+  if (kind === 'checks' && id) return <RecordUnderstandingCheck key={id} subjectKey={id} />;
   if (kind === 'resources' && id) return <ResourceDetail id={id} />;
   if (kind === 'gaps' && id) return <GapDetail id={id} />;
   return <Overview />;

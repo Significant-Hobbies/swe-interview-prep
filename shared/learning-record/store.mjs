@@ -35,6 +35,7 @@ export const links = {
   session: (id) => `${RECORD_URL}/sessions/${encodeURIComponent(id)}`,
   resource: (id) => `${RECORD_URL}/resources/${encodeURIComponent(id)}`,
   gap: (id) => `${RECORD_URL}/gaps/${encodeURIComponent(id)}`,
+  check: (subjectKey) => `${RECORD_URL}/checks/${encodeURIComponent(subjectKey)}`,
 };
 
 const MAX_PAGE = 50;
@@ -161,7 +162,7 @@ function deriveStates(preferenceRows, assessmentRows, keys) {
 const EVIDENCE_COLUMNS =
   'id, subject_key, subject_label, method, demonstrated_level, outcome, score, assessed_at, rowid AS row_order';
 
-async function loadStates(db, userId, keys) {
+export async function loadStates(db, userId, keys) {
   if (!keys.length) return new Map();
   const list = JSON.stringify([...new Set(keys)]);
   const [preferences, assessments] = await Promise.all([
@@ -551,6 +552,15 @@ export async function getAssessment(db, userId, args) {
       await requireOwned(db, 'learning_assessments', userId, args.assessmentId, 'Assessment')
     ),
   };
+}
+
+export async function findBrowserCheckAssessment(db, userId, checkId, ctx) {
+  const id = await newId('asm', ctx, `browser-check:${checkId}`);
+  const result = await db.execute({
+    sql: 'SELECT * FROM learning_assessments WHERE user_id = ? AND id = ?',
+    args: [userId, id],
+  });
+  return result.rows[0] ? presentAssessment(result.rows[0]) : null;
 }
 
 export async function getAssessmentHistory(db, userId, args) {

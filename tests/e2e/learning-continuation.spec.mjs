@@ -69,6 +69,12 @@ test('Dashboard, reading and MCP use the same course session', async ({ context,
           user,
           json: Response.json,
           now: h.now,
+          gradeLearningCheck: async () =>
+            JSON.stringify({
+              result: 'solid',
+              feedback: 'You identified who owns the state.',
+              gaps: [],
+            }),
         });
         return route.fulfill({ status: response.status, json: await response.json() });
       }
@@ -95,6 +101,32 @@ test('Dashboard, reading and MCP use the same course session', async ({ context,
     await expect(page.getByRole('heading', { name: 'Trace a spoken request' })).toBeVisible();
     await expect(page.getByText('Continue in ChatGPT', { exact: false })).toBeVisible();
     const sessionId = new URL(page.url()).pathname.split('/').at(-1);
+    await page.getByRole('button', { name: 'State Machines' }).click();
+    await expect(page.getByRole('heading', { name: 'Feynman teach-back' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Grade answer' })).toBeDisabled();
+    for (const width of [390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.getByRole('button', { name: 'Grade answer' }).scrollIntoViewIfNeeded();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        width + 1
+      );
+      await page.screenshot({
+        path: info.outputPath(`teach-back-${width}.png`),
+        animations: 'disabled',
+      });
+    }
+    await page
+      .getByLabel('Your answer')
+      .fill('A request owns its cancellation state and subscribers observe each change.');
+    await page.getByRole('button', { name: 'Grade answer' }).click();
+    await expect(page.getByText('Assessment saved', { exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Assessments' })).toBeVisible();
+    const evidence = await h.ok('get_assessment_history', { sessionId });
+    expect(evidence.items).toEqual([
+      expect.objectContaining({ method: 'explain-back', sessionId }),
+    ]);
+    await page.getByRole('button', { name: 'Try an application question' }).click();
+    await expect(page.getByRole('heading', { name: 'Apply it to a new scenario' })).toBeVisible();
     const { session } = await h.ok('start_learning_session', {
       kind: 'course-lesson',
       title: 'Same lesson from ChatGPT',
@@ -144,6 +176,11 @@ test('Dashboard, reading and MCP use the same course session', async ({ context,
       page.getByText('Sessions in progress', { exact: true }).locator('..').getByText('1')
     ).toBeVisible();
     expect(h.count('concept_mastery')).toBe(0);
+    priorityOffline = false;
+    h.now = new Date(h.now.getTime() + 4 * 86_400_000);
+    await page.goto('/dashboard');
+    await page.getByRole('link', { name: 'Start recall check' }).click();
+    await expect(page.getByRole('heading', { name: 'Spaced recall' })).toBeVisible();
   } finally {
     h.close();
   }

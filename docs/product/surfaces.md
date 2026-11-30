@@ -144,6 +144,7 @@ route set (anything else returns `404 API route not found`):
 | `GET/POST /api/learning?action=…` | Consolidated learning API (see actions below) | JWT for auth actions |
 | `POST /api/mcp` | Native MCP server: learning profile, knowledge state, courses, sessions, resources, assessments, curriculum gaps, adaptive daily priority, curriculum search | Auth0 OAuth, `swe-interview-prep.read`; mutations also `swe-interview-prep.write` |
 | `GET /api/learning-record?view=…` | Read-only learning record for the `/record` pages | JWT |
+| `POST /api/learning-record?view=check` | Grade an answer to a product-selected question and save the assessment | Owner JWT, same origin |
 | `GET /api/mcp/attempts` | Recent drill attempts: submitted code plus the statements the grader runs | Auth0 OAuth, `swe-interview-prep.read` |
 | `GET /api/mcp/daily` | Product-computed daily learning priority for the ChatGPT connection | Auth0 OAuth, `swe-interview-prep.read` |
 | `GET /api/mcp/progress` | Read-only concept, drill, explain-back, and activity projection | Auth0 OAuth, `swe-interview-prep.read` |
@@ -170,6 +171,12 @@ is rejected unless every retained mapping names existing concept IDs and cites
 an exact phrase present in the submitted text. The server does not persist the
 posting or provider response. Activating a result stores only sanitized target
 metadata in the learner profile and never writes mastery.
+
+The learning record offers Feynman teach-backs, spaced recall, and application
+questions for linked subjects. The Dashboard links due adaptive reviews to the
+recall prompt. Signed-in answers use the deployment's AI grader and save
+assessment evidence and gaps to the same record exposed by MCP. Opening a
+prompt or reading a resource leaves assessed knowledge unchanged.
 
 ### Dev / legacy handlers (`api/*.mjs`)
 
