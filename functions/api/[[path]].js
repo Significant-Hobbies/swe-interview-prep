@@ -356,6 +356,7 @@ async function handleLearningRecordRoutes(path, request, env) {
     request,
     client: getDb(env),
     user: await currentUser(request, env),
+    env,
     json,
   });
 }

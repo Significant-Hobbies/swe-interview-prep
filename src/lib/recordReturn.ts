@@ -1,8 +1,8 @@
 // Return-to-record handling for sign-in: an MCP deep link opened while signed
 // out should land on the same record page after sign-in.
 
-const RECORD_KINDS = new Set(['courses', 'sessions', 'resources', 'gaps']);
-const SAFE_SEGMENT = /^[A-Za-z0-9_.%-]+$/u;
+const RECORD_KINDS = new Set(['courses', 'sessions', 'resources', 'gaps', 'checks']);
+const SAFE_SEGMENT = /^[A-Za-z0-9_.%~-]+$/u;
 const SAFE_FRAGMENT = /^[a-z][a-z-]{0,40}$/u;
 
 function recordPath(pathname: string): string | null {

@@ -33,8 +33,14 @@ export function priorityAction(priority: SharedLearningPriority): LearningAction
   }
   return {
     href: learningRecordPath(priority.actionUrl),
-    label: priority.kind === 'resource' ? 'Open reading' : 'Open next step',
+    label: priorityActionLabel(priority.kind),
   };
+}
+
+function priorityActionLabel(kind: string) {
+  if (kind === 'revision') return 'Start recall check';
+  if (kind === 'resource') return 'Open reading';
+  return 'Open next step';
 }
 
 export function ContinueLearning({

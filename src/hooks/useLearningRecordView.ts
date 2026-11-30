@@ -55,15 +55,17 @@ type View =
   | 'progress'
   | 'resource-topics'
   | 'overview'
+  | 'check'
   | 'course'
   | 'session'
   | 'resource'
   | 'gap';
 
-export function useLearningRecordView<T>(view: View, id?: string) {
+export function useLearningRecordView<T>(view: View, id?: string, sessionId?: string) {
   const { user, loading: authLoading } = useAuth();
   const accountId = authLoading ? undefined : user?.id;
-  const scope = accountId ? JSON.stringify([accountId, view, id]) : null;
+  const scope = accountId ? JSON.stringify([accountId, view, id, sessionId]) : null;
+  const [revision, setRevision] = useState(0);
   const [result, setResult] = useState<{
     scope: string;
     data: T | null;
@@ -73,6 +75,7 @@ export function useLearningRecordView<T>(view: View, id?: string) {
   useEffect(() => {
     if (!scope) return;
     const params = new URLSearchParams(id ? { view, id } : { view });
+    if (sessionId) params.set('session', sessionId);
     let pending: AbortController | undefined;
     function refresh() {
       if (!scope) return;
@@ -94,13 +97,13 @@ export function useLearningRecordView<T>(view: View, id?: string) {
     }
     refresh();
     // Detail pages can pick up MCP changes while open. Keep the paginated overview stable.
-    if (view !== 'overview' && view !== 'resource-topics')
+    if (view !== 'overview' && view !== 'resource-topics' && view !== 'check')
       window.addEventListener('focus', refresh);
     return () => {
       pending?.abort();
       window.removeEventListener('focus', refresh);
     };
-  }, [scope, view, id]);
+  }, [scope, view, id, sessionId, revision]);
 
   const current = scope && result?.scope === scope ? result : null;
   return {
@@ -108,6 +111,7 @@ export function useLearningRecordView<T>(view: View, id?: string) {
     error: current?.error ?? null,
     loading: authLoading || Boolean(scope && !current),
     signedIn: Boolean(user),
+    refresh: () => setRevision((value) => value + 1),
   };
 }
 

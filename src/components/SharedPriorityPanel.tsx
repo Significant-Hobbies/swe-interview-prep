@@ -68,7 +68,7 @@ function PriorityDetails({
   const firstReading = priority.lesson?.readings?.[0] ?? priority.resource;
   const evidence =
     priority.kind === 'course-lesson'
-      ? 'Explain the concept in your own words, complete an exercise, or analyze a trade-off. Record what you demonstrated in ChatGPT.'
+      ? 'After studying, answer a short check in your session to record what you can explain or apply.'
       : priority.evidenceRequired;
   return (
     <div className="border-t border-white/[0.08] pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">

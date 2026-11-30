@@ -9,6 +9,9 @@ describe('recordDestination', () => {
     expect(recordDestination('/Record')).toBe('/record');
     expect(recordDestination('/record/sessions/ses_test/')).toBe('/record/sessions/ses_test');
     expect(recordDestination('/record#knowledge')).toBe('/record#knowledge');
+    expect(recordDestination('/record/checks/topic%3Aidempotency~0123')).toBe(
+      '/record/checks/topic%3Aidempotency~0123'
+    );
   });
 
   it('rejects anything that is not a record page', () => {

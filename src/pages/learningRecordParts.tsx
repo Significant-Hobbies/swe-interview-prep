@@ -259,6 +259,18 @@ export function KnowledgeSection({ data, more }: SectionProps) {
                   <td className="py-2.5 pr-4 text-white/50">{item.targetLevel ?? '—'}</td>
                   <td className="py-2.5 pr-4">
                     <Pill tone={CATEGORY_TONE[item.category]}>{item.category}</Pill>
+                    {data.canCheck &&
+                      ['unassessed', 'needs-depth', 'needs-revision', 'due-for-review'].includes(
+                        item.category
+                      ) && (
+                        <Link
+                          to={recordHref('checks', item.subject.key)}
+                          className="ml-2 inline-flex min-h-11 items-center text-xs text-sky-300 hover:underline"
+                          aria-label={`Check ${item.subject.label}`}
+                        >
+                          Check
+                        </Link>
+                      )}
                   </td>
                   <td className="py-2.5 pr-4 font-mono text-xs text-white/45">
                     {formatDate(item.lastAssessedAt)}

@@ -7,6 +7,7 @@ import {
   loadAttemptsProjection,
   loadDailyLearningProjection,
 } from '../lib/daily-learning-projection.mjs';
+import { learningCheckFor } from './check-prompts.mjs';
 import {
   CONCEPT_BY_ID,
   PRODUCT_ORIGIN,
@@ -14,6 +15,7 @@ import {
   getCurriculumItem,
   searchCurriculum,
 } from './curriculum.mjs';
+import { resolveSubject } from './knowledge.mjs';
 import { adaptivePriority } from './recommend.mjs';
 import {
   ASSESSED_LEVELS,
@@ -241,15 +243,16 @@ function today(ctx) {
 
 const MCP_ASSESSMENT_POLICY =
   'ChatGPT can save assessment evidence in the learning record. Web spaced-repetition mastery changes only through web reviews and accepted explain-backs.';
-function topicCheck(projection, priority) {
-  const topic = priority.topic ?? priority.objective;
+async function topicCheck(ctx, projection, priority, selectedTopic) {
+  const chosen = selectedTopic ?? priority?.topic;
+  const topic = chosen ?? priority?.objective;
   const prompt = (id, category, text) => ({
     id,
     category,
     prompt: text,
     source: 'deterministic-fallback',
   });
-  return {
+  const check = {
     schemaVersion: 'swe-learning-verification.v1',
     generatedAt: projection.generatedAt,
     state: 'verification-required',
@@ -272,24 +275,41 @@ function topicCheck(projection, priority) {
         `Name a realistic failure mode of ${topic}. What evidence would reveal it?`
       ),
     ],
-    actionUrl: priority.actionUrl ?? `${PRODUCT_ORIGIN}/record`,
+    actionUrl: priority?.actionUrl ?? `${PRODUCT_ORIGIN}/record`,
     conceptUrl: null,
     completionPolicy: MCP_ASSESSMENT_POLICY,
   };
+  if (!chosen) {
+    return { ...check, recordWith: 'Once a subject is chosen, request its understanding check.' };
+  }
+  const subject =
+    priority?.topics?.find((entry) => entry.subject.label === chosen)?.subject ??
+    resolveSubject({ topic: chosen });
+  return { ...check, ...(await recommendedCheck(ctx, subject)) };
 }
 
-/** Questions for the explicit concept, or for whatever today's priority (including an override) chose. */
+async function recommendedCheck(ctx, subject) {
+  const states = await store.loadStates(ctx.db, ctx.userId, [subject.key]);
+  const { method, question } = learningCheckFor(subject, states.get(subject.key), ctx.now);
+  return {
+    recommendedCheck: { method, question },
+    recordWith: `Ask the recommended question, then call submit_assessment with method "${method}", the learner's response, and your evaluation.`,
+  };
+}
+
+/** Questions for an explicit subject or today's priority, including overrides. */
 async function understandingCheck(args, ctx) {
-  const projection = await loadDailyLearningProjection(ctx.db, ctx.userId, ctx.now);
-  const priority = args.conceptId ? null : (await adaptivePriority(ctx)).priority;
+  if (args.conceptId && args.topic) throw invalid('Specify a conceptId or a topic.');
+  const priority = args.conceptId || args.topic ? null : (await adaptivePriority(ctx)).priority;
   const conceptId = args.conceptId ?? priority?.concepts?.[0]?.id ?? priority?.conceptIds?.[0];
-  const recordWith =
-    'submit_assessment (method "socratic" or "explain-back") with the learner response and your evaluation.';
-  if (!conceptId && priority) return { ...topicCheck(projection, priority), recordWith };
+  const projection = {
+    generatedAt: ctx.now.toISOString(),
+    tracking: { masteryPolicy: MCP_ASSESSMENT_POLICY },
+  };
+  if (!conceptId) return topicCheck(ctx, projection, priority, args.topic);
   const concept = CONCEPT_BY_ID.get(conceptId);
   if (!concept) getCurriculumItem('concept', conceptId);
   projection.priority = {
-    ...projection.priority,
     concept: {
       id: concept.id,
       name: concept.name,
@@ -304,13 +324,12 @@ async function understandingCheck(args, ctx) {
   return {
     ...check,
     instructions: [
-      ...(check.instructions ?? []).filter(
+      ...check.instructions.filter(
         (instruction) => !instruction.startsWith('Use the product action')
       ),
       'Ask for the learner’s response, save the assessment with submit_assessment, and reread the priority before offering progression.',
     ],
-    completionPolicy: MCP_ASSESSMENT_POLICY,
-    recordWith,
+    ...(await recommendedCheck(ctx, resolveSubject({ conceptId }))),
   };
 }
 
@@ -356,8 +375,8 @@ const TOOLS = {
   get_current_learning_check: {
     title: 'Get understanding check',
     description:
-      "Answer-free Socratic questions for a concept (default: today's priority concept). Ask one at a time, then record the result with submit_assessment.",
-    inputSchema: s.object({ conceptId: s.id() }),
+      "Get the current teach-back, spaced recall, or application question for a concept or free-text topic (default: today's priority). Ask the recommended question, then record the actual response with submit_assessment.",
+    inputSchema: s.object({ conceptId: s.id(), topic: s.text(200) }),
     annotations: read,
     handler: (args, ctx) => understandingCheck(args, ctx),
   },
