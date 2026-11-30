@@ -177,6 +177,9 @@ questions for linked subjects. The Dashboard links due adaptive reviews to the
 recall prompt. Signed-in answers use the deployment's AI grader and save
 assessment evidence and gaps to the same record exposed by MCP. Opening a
 prompt or reading a resource leaves assessed knowledge unchanged.
+The MCP tool `get_current_learning_check` returns the same recommended
+question and assessment method for a concept, free-text topic, or daily
+priority. The agent can ask it and record the answer during the conversation.
 
 ### Dev / legacy handlers (`api/*.mjs`)
 

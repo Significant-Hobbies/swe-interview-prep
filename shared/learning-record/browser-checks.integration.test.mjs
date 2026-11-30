@@ -44,6 +44,13 @@ it('moves from teach-back to transfer and recall using evidence shared with MCP'
   const view = `view=check&id=pagination&session=${session.id}`;
   const { check } = await (await request(view)).json();
   expect(check.method).toBe('explain-back');
+  const initialMcpCheck = await harness.ok('get_current_learning_check', {
+    conceptId: 'pagination',
+  });
+  expect(initialMcpCheck.recommendedCheck).toEqual({
+    method: check.method,
+    question: check.question,
+  });
   expect(Object.keys(check).sort()).toEqual(['id', 'method', 'question', 'subject']);
   expect(harness.count('learning_assessments')).toBe(0);
   const body = {
@@ -69,6 +76,13 @@ it('moves from teach-back to transfer and recall using evidence shared with MCP'
   const transfer = (await (await request(view)).json()).check;
   expect(transfer.method).toBe('tradeoff-analysis');
   expect(transfer.question).not.toBe(check.question);
+  const transferMcpCheck = await harness.ok('get_current_learning_check', {
+    conceptId: 'pagination',
+  });
+  expect(transferMcpCheck.recommendedCheck).toEqual({
+    method: transfer.method,
+    question: transfer.question,
+  });
   await harness.ok('complete_learning_session', {
     sessionId: session.id,
     idempotencyKey: 'browser-check-study-completed',
@@ -82,6 +96,12 @@ it('moves from teach-back to transfer and recall using evidence shared with MCP'
   const recallView = 'view=check&id=pagination';
   const recall = (await (await request(recallView)).json()).check;
   expect(recall.method).toBe('recall-check');
+  const recallMcpCheck = await harness.ok('get_current_learning_check', {});
+  expect(recallMcpCheck.recommendedCheck).toEqual({
+    method: recall.method,
+    question: recall.question,
+  });
+  expect(recallMcpCheck.recordWith).toContain('method "recall-check"');
   await request(recallView, { body: { ...body, checkId: recall.id } });
   const evidence = await harness.ok('get_knowledge_state', {
     subjects: [{ conceptId: 'pagination' }],
@@ -97,6 +117,11 @@ it('keeps topic checks scoped and saves nothing without a valid answer and grade
   const topic = checkSubjects.find((subject) => subject.label === 'Outbox delivery windows');
   const view = `view=check&id=${encodeURIComponent(topic.key)}&session=${session.id}`;
   const { check } = await (await request(view)).json();
+  const topicMcpCheck = await harness.ok('get_current_learning_check', { topic: topic.label });
+  expect(topicMcpCheck.recommendedCheck).toEqual({
+    method: check.method,
+    question: check.question,
+  });
   const body = {
     checkId: check.id,
     response: 'The worker claims the row before attempting delivery.',
