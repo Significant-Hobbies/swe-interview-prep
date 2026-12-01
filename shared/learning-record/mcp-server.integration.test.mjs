@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { dispatchWarsRequest } from '../api/worker-wars.mjs';
+import { TRACK_IDS } from './curriculum.mjs';
 import { createMcpHarness } from './mcp-test-harness.mjs';
 import { canonicalUrl } from './schema.mjs';
 
@@ -47,6 +48,7 @@ describe('MCP protocol and authorization', () => {
       'search_curriculum',
       'get_curriculum_item',
       'get_current_learning_check',
+      'get_initial_assessment_plan',
       'get_learning_progress',
       'get_software_wars_status',
       'get_software_wars_leaderboard',
@@ -68,6 +70,34 @@ describe('MCP protocol and authorization', () => {
     expect(denied.isError).toBe(true);
     expect(denied.error.code).toBe('insufficient_scope');
     await ok('get_learning_profile', {}, 'alice.read.only');
+  });
+
+  it('plans one check per curriculum area and carries forward only the learner’s assessed evidence', async () => {
+    await ok('submit_assessment', {
+      subject: { conceptId: 'idempotency' },
+      method: 'tradeoff-analysis',
+      question: 'How should an order retry behave?',
+      response: 'Bind the result to the same client-generated key.',
+      evaluation: 'Explains a durable retry key and its scope.',
+      outcome: 'previously-known',
+      demonstratedLevel: 'intermediate',
+      idempotencyKey: 'initial-assessment-evidence',
+    });
+
+    const plan = await ok('get_initial_assessment_plan', {}, 'alice.read.only');
+    expect(plan.checks).toHaveLength(TRACK_IDS.size);
+    expect(new Set(plan.checks.map(({ areaId }) => areaId))).toEqual(TRACK_IDS);
+    expect(new Set(plan.checks.map(({ subject }) => subject.conceptId)).size).toBe(TRACK_IDS.size);
+    expect(plan.checks.find(({ subject }) => subject.conceptId === 'idempotency')).toMatchObject({
+      topic: 'Idempotency',
+      question: expect.any(String),
+      assessedLevel: 'intermediate',
+      category: 'previously-known',
+    });
+
+    const otherLearner = await ok('get_initial_assessment_plan', {}, 'bob.read.write');
+    expect(otherLearner.checks.every(({ assessedLevel }) => assessedLevel === null)).toBe(true);
+    expect((await ok('get_assessment_history', {}, 'bob.read.write')).items).toEqual([]);
   });
 
   it('enforces the private owner workspace', async () => {

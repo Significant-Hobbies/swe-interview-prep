@@ -250,6 +250,11 @@ What the assistant can do:
   books), deduplicated by canonical URL;
 - submit assessment evidence with provenance; only this changes an assessed
   level and schedules review;
+- use `get_initial_assessment_plan` to run an answer-free baseline in chat.
+  Each curriculum area contributes one representative topic. Use the
+  learner's existing evidence where it answers the check, save new answers as
+  topic assessments, and record the attempt in study history so another chat
+  can continue it. Recommend courses and topics after reviewing the results;
 - report curriculum gaps and receive a validated `concepts.json` entry for a
   pull request, without pausing the lesson;
 - get one adaptive daily priority and override it with a recorded reason.

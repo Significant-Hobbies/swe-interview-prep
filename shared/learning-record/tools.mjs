@@ -17,6 +17,7 @@ import {
   getCurriculumItem,
   searchCurriculum,
 } from './curriculum.mjs';
+import { initialAssessmentPlan } from './initial-assessment.mjs';
 import { resolveSubject } from './knowledge.mjs';
 import { adaptivePriority } from './recommend.mjs';
 import {
@@ -403,6 +404,15 @@ const TOOLS = {
     inputSchema: s.object({ conceptId: s.id(), topic: s.text(200) }),
     annotations: read,
     handler: (args, ctx) => understandingCheck(args, ctx),
+  },
+  get_initial_assessment_plan: {
+    title: 'Get initial assessment plan',
+    description:
+      'An ordered, answer-free set of topic checks covering the curriculum, with any existing assessment level for each topic. Use when a learner requests a baseline. Ask one question at a time and record the actual response through submit_assessment.',
+    inputSchema: s.object({}),
+    annotations: read,
+    handler: async (_args, { db, userId, now }) =>
+      initialAssessmentPlan(await store.loadAllStates(db, userId), now),
   },
   get_recent_attempts: {
     title: 'Get recent drill attempts',
