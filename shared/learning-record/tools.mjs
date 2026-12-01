@@ -379,7 +379,7 @@ const TOOLS = {
       'One adaptive, appropriately challenging objective for today with rationale, curriculum references, deep links and alternatives. Accounts for active courses, assessment evidence, revision due dates, prerequisite gaps, recent sessions, emerging interests from reading and available time. Unassessed concepts are flagged for probing, not treated as beginner material.',
     inputSchema: s.object({}),
     annotations: read,
-    handler: (_args, ctx) => adaptivePriority(ctx),
+    handler: (_args, ctx) => adaptivePriority(ctx, { onboardingFirst: true }),
   },
   get_learning_progress: {
     title: 'Get product practice progress',
@@ -509,7 +509,7 @@ const TOOLS = {
   get_learning_profile: {
     title: 'Get learning profile',
     description:
-      'Learner background, experience, skills, interests and disinterests, career objectives, desired depth, preferred methods, available time and priorities, plus per-subject self-reported levels, targets and interest.',
+      'Learner background, experience, skills, interests and disinterests, career objectives, desired depth, preferred methods, available time, priorities and whether onboarding comes before lessons. Includes per-topic self-reported levels, targets and interest.',
     inputSchema: s.object({}),
     annotations: read,
     handler: (_args, ctx) => store.getProfile(ctx.db, ctx.userId),
@@ -956,7 +956,7 @@ const TOOLS = {
         },
         ctx
       );
-      return { override, priority: await adaptivePriority(ctx) };
+      return { override, priority: await adaptivePriority(ctx, { onboardingFirst: true }) };
     },
   },
   delete_learning_record: {
@@ -1026,7 +1026,7 @@ const REPLAY_READERS = {
   gap: (ref, ctx) => store.getGap(ctx.db, ctx.userId, { gapId: ref.id }),
   override: async (ref, ctx) => ({
     override: await store.getOverride(ctx.db, ctx.userId, ref.id),
-    priority: await adaptivePriority(ctx),
+    priority: await adaptivePriority(ctx, { onboardingFirst: true }),
   }),
   deletion: (ref) => ref.result,
   none: () => ({}),

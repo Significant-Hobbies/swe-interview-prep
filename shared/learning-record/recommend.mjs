@@ -487,7 +487,36 @@ async function attachContinuation(value, inputs, ctx) {
   };
 }
 
-export async function adaptivePriority(ctx, { withOverride = true } = {}) {
+function onboardingPriority({ schemaVersion, generatedAt, signals }) {
+  return {
+    schemaVersion,
+    generatedAt,
+    signals,
+    alternatives: [],
+    productPriority: null,
+    source: 'computed',
+    priority: {
+      kind: 'onboarding',
+      objective: 'Start or continue the initial assessment.',
+      rationale: 'Your learning profile puts onboarding first.',
+      evidenceRequired: 'Call get_initial_assessment_plan and continue with the next topic check.',
+      minutes: signals.availableMinutes,
+      concepts: [],
+      topics: [],
+      topic: null,
+      course: null,
+      lesson: null,
+      resource: null,
+      probeFirst: null,
+      session: null,
+      deepLinks: {},
+      actionUrl: links.profile(),
+      conceptUrl: null,
+    },
+  };
+}
+
+export async function adaptivePriority(ctx, { withOverride = true, onboardingFirst = false } = {}) {
   const now = ctx.now ?? new Date();
   const [inputs, legacy, override] = await Promise.all([
     loadRecommendationInputs(ctx.db, ctx.userId, now),
@@ -495,6 +524,7 @@ export async function adaptivePriority(ctx, { withOverride = true } = {}) {
     withOverride ? loadOverride(ctx.db, ctx.userId, now.toISOString().slice(0, 10)) : null,
   ]);
   const selected = buildAdaptivePriority({ inputs, legacy: legacy.priority, now, override });
+  if (onboardingFirst && inputs.profile.onboardingRequired) return onboardingPriority(selected);
   const priority = await attachContinuation(selected.priority, inputs, ctx);
   return { ...selected, priority };
 }

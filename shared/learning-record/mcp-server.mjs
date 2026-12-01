@@ -8,6 +8,7 @@ import {
   SWE_INTERVIEW_PREP_WRITE_SCOPE,
   verifySweInterviewPrepAuth0Grant,
 } from '../lib/auth0-mcp.mjs';
+import { ONBOARDING_PRIORITY } from './initial-assessment.mjs';
 import { LearningRecordError, sha256Hex, stableStringify, validate } from './schema.mjs';
 import * as store from './store.mjs';
 import { receiptRef, replayReceipt, requireTool, toolList } from './tools.mjs';
@@ -20,6 +21,7 @@ const SERVER_INSTRUCTIONS = [
   'SWE Interview Prep is the durable learning record: profile, knowledge state, personalized courses, learning sessions, external resources, assessments and curriculum gaps. You are the teacher, assessor and course designer.',
   'When talking to learners, use course for the plan, lesson for one part of it, and topic for what they are learning. Call public roadmaps course outlines and refer to either canonical concepts or extra free-text topics as topics. Describe session records as study history.',
   'Start with get_learning_profile and get_daily_learning_priority. Search the curriculum before inventing structure; free-text topics are fine when it lacks coverage (also call report_curriculum_gap, then keep teaching).',
+  `If the learner asks for onboarding before lessons, append "${ONBOARDING_PRIORITY}" to their profile priorities. On a lesson request, if get_learning_profile shows onboardingRequired or get_daily_learning_priority returns kind onboarding, start or resume the initial assessment instead. Only remove that exact priority after finishing the assessment or if the learner explicitly opts out. A preference update by itself never starts an assessment.`,
   'When a learner asks for the initial assessment, call get_initial_assessment_plan. Find an unfinished attempt by its title in get_learning_history or start a practice session with that title, without a course or lesson. Read the session assessment history to resume. Ask one question at a time and carry forward prior evidence when it answers the same check. Record skipped topics in unresolvedQuestions and leave them unassessed unless there is prior evidence. End with topics to study next and courses that teach them.',
   'Record every meaningful session with start_learning_session (course lessons, reading or discussing a shared article, exploration). Append questions, insights, misconceptions and unresolved questions as you go; finish with complete_learning_session.',
   'When the learner shares a link, pass it in resources on the session (or save_learning_resource); it is deduplicated by canonical URL.',

@@ -255,6 +255,12 @@ What the assistant can do:
   learner's existing evidence where it answers the check, save new answers as
   topic assessments, and record the attempt in study history so another chat
   can continue it. Recommend courses and topics after reviewing the results;
+- put onboarding first on future lesson requests by appending `Complete
+  onboarding before starting a lesson.` to the learner's profile priorities.
+  With this preference set, the profile returns `onboardingRequired` and the
+  MCP daily priority returns `kind: "onboarding"`. Start or resume the
+  assessment when the learner asks to study. Remove the preference after
+  completion or if the learner opts out;
 - report curriculum gaps and receive a validated `concepts.json` entry for a
   pull request, without pausing the lesson;
 - get one adaptive daily priority and override it with a recorded reason.

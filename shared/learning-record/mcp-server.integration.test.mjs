@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { dispatchWarsRequest } from '../api/worker-wars.mjs';
 import { TRACK_IDS } from './curriculum.mjs';
+import { ONBOARDING_PRIORITY } from './initial-assessment.mjs';
 import { createMcpHarness } from './mcp-test-harness.mjs';
 import { canonicalUrl } from './schema.mjs';
 
@@ -98,6 +99,43 @@ describe('MCP protocol and authorization', () => {
     const otherLearner = await ok('get_initial_assessment_plan', {}, 'bob.read.write');
     expect(otherLearner.checks.every(({ assessedLevel }) => assessedLevel === null)).toBe(true);
     expect((await ok('get_assessment_history', {}, 'bob.read.write')).items).toEqual([]);
+  });
+
+  it('puts onboarding before agent lesson recommendations until the profile preference is cleared', async () => {
+    await ok('create_course', {
+      title: 'Engineering',
+      objective: 'Learn debugging',
+      lessons: [{ id: 'find-cause', title: 'Find the cause', topics: ['Debugging'] }],
+      idempotencyKey: 'onboarding-first-course',
+    });
+    const before = await ok('get_daily_learning_priority', {});
+    expect(before.priority.lesson.id).toBe('find-cause');
+    const marked = await ok('update_learning_profile', {
+      append: { priorities: [ONBOARDING_PRIORITY, 'Study by doing'] },
+      idempotencyKey: 'onboarding-first-mark',
+    });
+    expect(marked.onboardingRequired).toBe(true);
+    expect((await ok('get_learning_profile', {}, 'alice.read.only')).onboardingRequired).toBe(true);
+    expect((await ok('get_learning_profile', {}, 'bob.read.write')).onboardingRequired).toBe(false);
+    const pending = await ok('get_daily_learning_priority', {}, 'alice.read.only');
+    expect(pending.priority).toMatchObject({ kind: 'onboarding', lesson: null, session: null });
+    expect(pending.alternatives).toEqual([]);
+    const override = await ok('override_daily_learning_priority', {
+      chosen: { objective: 'Review an earlier lesson' },
+      reason: 'Existing daily choice',
+      idempotencyKey: 'onboarding-first-override',
+    });
+    expect(override.priority.priority.kind).toBe('onboarding');
+    expect((await ok('get_learning_history', {})).items).toEqual([]);
+    expect((await ok('get_assessment_history', {})).items).toEqual([]);
+    const cleared = await ok('update_learning_profile', {
+      remove: { priorities: [ONBOARDING_PRIORITY] },
+      expectedVersion: marked.version,
+      idempotencyKey: 'onboarding-first-clear',
+    });
+    expect(cleared.onboardingRequired).toBe(false);
+    expect(cleared.profile.priorities).toEqual(['Study by doing']);
+    expect((await ok('get_daily_learning_priority', {})).priority.kind).toBe('override');
   });
 
   it('enforces the private owner workspace', async () => {

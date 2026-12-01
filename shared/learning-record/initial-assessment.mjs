@@ -1,6 +1,8 @@
 import { CONCEPT_BY_ID, domainOf } from './curriculum.mjs';
 import { categoryOf } from './knowledge.mjs';
 
+export const ONBOARDING_PRIORITY = 'Complete onboarding before starting a lesson.';
+
 const prompts = [
   [
     'isolation-levels',
