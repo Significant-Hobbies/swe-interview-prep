@@ -60,7 +60,7 @@ export default function Progress() {
         </div>
 
         <div className="mt-2 font-mono text-xs text-white/50">
-          concepts mastered · {Math.round(pct)}%
+          topics mastered · {Math.round(pct)}%
         </div>
 
         <div className="mt-10 -mx-1">

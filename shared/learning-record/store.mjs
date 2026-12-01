@@ -9,6 +9,7 @@ import {
   contributionGuide,
   requireConceptIds,
 } from './curriculum.mjs';
+import { ONBOARDING_PRIORITY } from './initial-assessment.mjs';
 import { categoryOf, deriveState, emptyState, presentState, resolveSubject } from './knowledge.mjs';
 import {
   INTEREST_RANK,
@@ -618,6 +619,7 @@ export async function getProfile(db, userId) {
     loadAllStates(db, userId),
   ]);
   const row = profile.rows[0];
+  const details = parseJson(row?.profile_json, {});
   const legacyProfile = parseJson(legacy.rows[0]?.profile_json, {});
   const subjectPreferences = [...states.values()]
     .filter((state) => state.self_reported_level || state.target_level || state.interest)
@@ -629,7 +631,8 @@ export async function getProfile(db, userId) {
       interest: state.interest ?? null,
     }));
   return {
-    profile: parseJson(row?.profile_json, {}),
+    profile: details,
+    onboardingRequired: (details.priorities ?? []).includes(ONBOARDING_PRIORITY),
     version: row?.version ?? 0,
     updatedAt: row?.updated_at ?? null,
     productPreferences: {
@@ -2385,6 +2388,7 @@ export async function getHistory(db, userId, args) {
     ['kind', 'kind'],
     ['status', 'status'],
     ['courseId', 'course_id'],
+    ['title', 'title'],
   ]) {
     if (args[field]) {
       where.push(`${column} = ?`);

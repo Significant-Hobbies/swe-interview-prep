@@ -26,15 +26,14 @@ export default function PathDoor({ activeRoadmapId, className = '' }: PathDoorPr
     : undefined;
 
   return (
-    <section aria-label="Learning paths" className={className}>
+    <section aria-label="Course outlines" className={className}>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
             Start here
           </h2>
           <p className="mt-1 max-w-prose text-xs text-white/45">
-            Four doors — interview, systems, AI, math. Pick one for Today&apos;s weekly focus, or
-            browse everything below.
+            Pick a subject for Today&apos;s weekly focus, or browse everything below.
           </p>
         </div>
         <Link
@@ -67,7 +66,7 @@ export default function PathDoor({ activeRoadmapId, className = '' }: PathDoorPr
                     {GROUP_EMOJI[group.id] ?? '📍'}
                   </span>
                   <span className="font-mono text-[10px] tabular-nums text-white/35">
-                    {count} path{count > 1 ? 's' : ''}
+                    {count} course{count > 1 ? 's' : ''}
                   </span>
                 </div>
                 <span className="mt-2 text-sm font-semibold tracking-tight text-white">
@@ -91,7 +90,7 @@ export default function PathDoor({ activeRoadmapId, className = '' }: PathDoorPr
                   }}
                   className="min-h-11 border-t border-white/[0.06] px-3.5 py-2 text-left font-mono text-[10px] text-white/40 transition-colors hover:bg-white/[0.03] hover:text-white/65"
                 >
-                  Set as active path →
+                  Follow this course →
                 </button>
               )}
             </div>

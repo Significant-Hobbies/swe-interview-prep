@@ -84,7 +84,7 @@ export default function Learn() {
         </Link>
         <PageHeader
           title="Everything in Learn"
-          subtitle={`${ROADMAPS.length} roadmaps · ${ALL_CONCEPTS.length} concepts · ${TRACKS.length} tracks. Search, browse, switch roadmaps.`}
+          subtitle={`${ROADMAPS.length} course outlines · ${ALL_CONCEPTS.length} topics across ${TRACKS.length} subjects.`}
         />
 
         <ActivePathHero
@@ -104,8 +104,8 @@ export default function Learn() {
 
         <section className="mt-8">
           <SectionHeader
-            title="Tracks"
-            subtitle="Each track is a learning lane. Dots = concepts coloured by status."
+            title="Browse by subject"
+            subtitle="Each dot shows your progress on a topic."
           />
           <div className="space-y-3">
             {sortedTracks().map((t) => (
@@ -160,9 +160,9 @@ function ActivePathHero({
     <div className="rounded-xl border border-white/[0.08] bg-white/[0.02]">
       <div className="p-5 sm:p-6">
         <div className="mb-2 flex items-center gap-2 text-xs text-white/50">
-          <span>Active roadmap · {HORIZON[roadmap.horizon]}</span>
+          <span>Current course · {HORIZON[roadmap.horizon]}</span>
           <span className="text-white/30">·</span>
-          <span>{roadmap.tracks.length} tracks</span>
+          <span>{roadmap.tracks.length} subjects</span>
         </div>
         <div className="flex items-baseline justify-between gap-4">
           <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
@@ -188,8 +188,7 @@ function ActivePathHero({
           <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/50">
             <span>
               <span className="text-white/80">
-                Milestone {pickActiveMilestoneIdx(roadmap, mastery) + 1} of{' '}
-                {roadmap.milestones.length}
+                Part {pickActiveMilestoneIdx(roadmap, mastery) + 1} of {roadmap.milestones.length}
               </span>{' '}
               · {activeMilestone.title.split(' — ')[0]}
             </span>
@@ -270,7 +269,7 @@ function GapsPanel({
     <section className="mt-6">
       <SectionHeader
         title="Biggest gaps"
-        subtitle="Concepts whose confidence is low, plus concepts you have never opened — retention and coverage in one list."
+        subtitle="Topics you might need to review or have yet to open."
       />
       {loading && !hasAnyMastery ? (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -284,7 +283,7 @@ function GapsPanel({
       ) : gaps.length === 0 ? (
         <EmptyState
           title="No gaps left"
-          hint="Every concept in the catalogue has been opened and none has fallen below the confidence bar. Gaps reappear here as confidence decays."
+          hint="You’ve opened every topic. Topics reappear here when they need review."
         />
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -372,7 +371,7 @@ function MasteryPanel({ mastery }: { mastery: Record<string, MasteryEntry> }) {
 
   return (
     <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-5">
-      <div className="mb-3 text-xs font-medium text-white/50">Mastery by track</div>
+      <div className="mb-3 text-xs font-medium text-white/50">Mastery by subject</div>
       <div className="flex flex-col items-center gap-3">
         <MasteryDonut segments={segments} size={180} thickness={16} />
         <ul className="grid w-full grid-cols-2 gap-x-3 gap-y-1 text-xs">
@@ -402,7 +401,7 @@ function RoadmapPicker({
 }) {
   return (
     <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-5">
-      <div className="mb-3 text-xs font-medium text-white/50">All roadmaps</div>
+      <div className="mb-3 text-xs font-medium text-white/50">All course outlines</div>
       <div className="grid gap-2 sm:grid-cols-2">
         {ROADMAPS.map((r) => {
           const ids = roadmapConceptIds(r);
@@ -431,7 +430,7 @@ function RoadmapPicker({
                 />
               </div>
               <div className="mt-1 flex items-center justify-between text-xs text-white/40">
-                <span>{r.milestones.length} milestones</span>
+                <span>{r.milestones.length} parts</span>
                 <span className="tabular-nums">
                   {roll.mastered}/{ids.length}
                 </span>
@@ -485,7 +484,7 @@ function TrackLane({
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline gap-2">
             <h3 className="text-sm font-semibold text-white">{track.title}</h3>
-            <span className="text-[11px] text-white/40">{concepts.length} concepts</span>
+            <span className="text-[11px] text-white/40">{concepts.length} topics</span>
           </div>
           <p className="line-clamp-1 text-[11px] text-white/40">{track.description}</p>
         </div>
@@ -534,7 +533,7 @@ function ConceptBrowser({
 
   return (
     <CollapsiblePanel
-      title="Browse all concepts"
+      title="Browse all topics"
       subtitle="Search, filter, deep-link."
       open={open}
       onToggle={() => setOpen((v) => !v)}
@@ -545,7 +544,7 @@ function ConceptBrowser({
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search concepts…"
+            placeholder="Search topics…"
             className="w-full rounded-lg border border-white/[0.08] bg-black py-2 pl-9 pr-3 text-sm text-white placeholder:text-white/40 focus:border-white/30 focus:outline-none"
           />
         </div>
@@ -574,7 +573,7 @@ function ConceptBrowser({
       </div>
 
       {filtered.length === 0 ? (
-        <EmptyState title="No concepts match" hint="Clear the search or filters." />
+        <EmptyState title="No topics match" hint="Clear the search or filters." />
       ) : (
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((c) => (
@@ -626,7 +625,7 @@ function ConceptCard({
         )}
         {mastery && <span className="text-white/40">· {confidencePct(mastery)}%</span>}
         {sparse && (
-          <span className="text-white/30" title="Links-first concept (no mental model authored)">
+          <span className="text-white/30" title="Topic with further reading">
             ·
           </span>
         )}

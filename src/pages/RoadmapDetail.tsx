@@ -35,9 +35,9 @@ export default function RoadmapDetail() {
     return (
       <PageShell>
         <Card className="p-8 text-center">
-          <p className="text-sm text-white/50">Roadmap not found.</p>
+          <p className="text-sm text-white/50">Course outline not found.</p>
           <Link to="/learn" className="mt-2 inline-block text-sm text-white">
-            ← Back to roadmaps
+            ← Back to course outlines
           </Link>
         </Card>
       </PageShell>
@@ -50,7 +50,7 @@ export default function RoadmapDetail() {
         to="/learn"
         className="mb-4 inline-flex items-center gap-1 text-xs text-white/40 hover:text-white/70"
       >
-        <ArrowLeft className="h-3.5 w-3.5" /> Roadmaps
+        <ArrowLeft className="h-3.5 w-3.5" /> Course outlines
       </Link>
 
       <div className="mb-6">
@@ -145,7 +145,7 @@ function RoadmapProgress({
         <div className="mb-1.5 flex items-center justify-between text-sm">
           <span className="font-medium text-white/80">Overall progress</span>
           <span className="text-white/40">
-            {roll.mastered}/{ids.length} concepts mastered
+            {roll.mastered}/{ids.length} topics mastered
           </span>
         </div>
         <ProgressBar value={pct} />
@@ -156,7 +156,7 @@ function RoadmapProgress({
           rel="noreferrer"
           className="mt-3 inline-block text-xs text-sky-400 hover:text-sky-300"
         >
-          Share public roadmap →
+          Share course outline →
         </a>
       </Card>
     </ConceptMasteryReadBoundary>
@@ -181,7 +181,7 @@ function MilestoneBlock({
     <Card className="p-5">
       <div className="mb-3 flex items-start justify-between gap-3">
         <div>
-          <div className="text-xs font-medium text-white">Milestone {index + 1}</div>
+          <div className="text-xs font-medium text-white">Part {index + 1}</div>
           <h2 className="text-lg font-bold text-white">{milestone.title}</h2>
           <p className="mt-0.5 text-sm text-white/50">{milestone.goal}</p>
         </div>
@@ -192,7 +192,7 @@ function MilestoneBlock({
 
       <div className="grid gap-4 lg:grid-cols-3">
         <div>
-          <SectionTitle>Concepts</SectionTitle>
+          <SectionTitle>Topics</SectionTitle>
           <div className="space-y-1.5">
             {milestone.concepts.map((cid) => {
               const c = CONCEPT_BY_ID[cid];

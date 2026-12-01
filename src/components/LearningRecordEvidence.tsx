@@ -11,9 +11,9 @@ export function LearningRecordEvidence({
 }) {
   const counts = data
     ? ([
-        ['Sessions completed', data.completedSessions],
-        ['Sessions in progress', data.activeSessions],
-        ['Subjects assessed', data.assessedSubjects],
+        ['Finished studying', data.completedSessions],
+        ['Currently studying', data.activeSessions],
+        ['Topics and subjects assessed', data.assessedSubjects],
         ['Reviews due', data.dueReviews],
       ] as const)
     : [];
@@ -28,8 +28,8 @@ export function LearningRecordEvidence({
         </Link>
       </div>
       <p className="mt-2 text-sm text-white/65">
-        Course sessions and assessments from ChatGPT. Web practice and its spaced reviews have their
-        own counts.
+        Study history and assessments from ChatGPT. Counts for web practice and spaced reviews
+        appear above.
       </p>
       {error && (
         <p role="status" className="mt-3 text-sm text-rose-300">
@@ -48,8 +48,9 @@ export function LearningRecordEvidence({
       )}
       {data?.weekly && (
         <p className="mt-4 text-xs text-white/60">
-          In the last 7 days via the learning record · {data.weekly.completedSessions} sessions ·{' '}
-          {data.weekly.assessments} assessments
+          Last 7 days · Finished studying {data.weekly.completedSessions}{' '}
+          {data.weekly.completedSessions === 1 ? 'time' : 'times'} · {data.weekly.assessments}{' '}
+          assessments
         </p>
       )}
     </section>

@@ -25,7 +25,7 @@ export function priorityAction(priority: SharedLearningPriority): LearningAction
       href: learningRecordPath(
         priority.session.url ?? `/record/sessions/${encodeURIComponent(priority.session.id)}`
       ),
-      label: priority.session.status === 'active' ? 'Resume session' : 'Open session',
+      label: priority.session.status === 'active' ? 'Continue studying' : 'View study notes',
     };
   }
   if (priority.course && priority.lesson?.canStart) {
@@ -97,7 +97,7 @@ export function ContinueLearning({
   return (
     <div>
       <button type="button" onClick={() => void start()} disabled={busy} className={buttonClass}>
-        {busy ? 'Opening session…' : action.label}
+        {busy ? 'Opening…' : action.label}
         {!secondary && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
       </button>
       {error && (

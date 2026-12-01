@@ -224,6 +224,11 @@ Source: canonical curriculum data projected by
 
 The ChatGPT connection proxies to the product's native MCP server at
 `POST /api/mcp` ([ADR 0011](../architecture/decisions/0011-agent-writable-learning-record.md)).
+Use the [learning vocabulary](overview.md#learning-vocabulary) when describing
+curriculum and learner records.
+The API calls a public course outline a `roadmap`. A built-in topic is a
+`concept` and an additional topic is free text. The `domain` subject field
+selects a track, and `session` records one entry in study history.
 The product verifies the gateway's Auth0 token again, maps its Google subject
 to `users.google_id` and scopes every query to that learner. Read tools need
 `swe-interview-prep.read`; tools that change the record also need
@@ -245,6 +250,17 @@ What the assistant can do:
   books), deduplicated by canonical URL;
 - submit assessment evidence with provenance; only this changes an assessed
   level and schedules review;
+- use `get_initial_assessment_plan` to run an answer-free baseline in chat.
+  Each curriculum area contributes one representative topic. Use the
+  learner's existing evidence where it answers the check, save new answers as
+  topic assessments, and record the attempt in study history so another chat
+  can continue it. Recommend courses and topics after reviewing the results;
+- put onboarding first on future lesson requests by appending `Complete
+  onboarding before starting a lesson.` to the learner's profile priorities.
+  With this preference set, the profile returns `onboardingRequired` and the
+  MCP daily priority returns `kind: "onboarding"` with the assessment plan
+  and any unfinished attempt, including attempts started in an earlier chat.
+  Remove the preference after completion or if the learner opts out;
 - report curriculum gaps and receive a validated `concepts.json` entry for a
   pull request, without pausing the lesson;
 - get one adaptive daily priority and override it with a recorded reason.

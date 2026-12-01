@@ -33,7 +33,7 @@ test.describe('Learning OS smoke', () => {
       page.getByRole('heading', { name: 'Build a causal model of Tokenization.', exact: true })
     ).toBeVisible();
     await expect(page.getByRole('link', { name: 'Start focused study' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Supporting session map' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'More for today' })).toBeVisible();
     await expect(page.getByText('Learning now', { exact: true })).toHaveCount(0);
     await expect(page.getByText('Next in practice', { exact: true })).toHaveCount(0);
   });
@@ -45,10 +45,10 @@ test.describe('Learning OS smoke', () => {
     await expect(
       page.getByRole('heading', { name: 'Understand the system.', exact: true })
     ).toBeVisible();
-    await expect(page.getByRole('link', { name: /All \d+ concepts/ })).toBeVisible();
-    await page.getByRole('searchbox', { name: /Search all concepts/i }).fill('idempotency');
+    await expect(page.getByRole('link', { name: /All \d+ topics/ })).toBeVisible();
+    await page.getByRole('searchbox', { name: /Search all topics/i }).fill('idempotency');
     await expect(page.getByRole('link', { name: /Idempotency/i }).first()).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Browse all concepts' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Browse all topics' })).toBeVisible();
   });
 
   test('Practice opens the Playground with the complete problem selector', async ({ page }) => {
@@ -85,7 +85,7 @@ test.describe('Learning OS smoke', () => {
 
   test('Progress page shows mastery rollup and notes link', async ({ page }) => {
     await page.goto('/progress');
-    await expect(page.getByText(/concepts mastered/i)).toBeVisible();
+    await expect(page.getByText(/topics mastered/i)).toBeVisible();
     await expect(page.getByRole('link', { name: 'Notes' })).toBeVisible();
     await page.getByRole('link', { name: 'Notes' }).click();
     await expect(page).toHaveURL(/\/progress\/all\?tab=notes/);
@@ -101,7 +101,7 @@ test.describe('Learning OS smoke', () => {
   test('Roadmap detail shows visual graph', async ({ page }) => {
     await page.goto('/roadmaps/prob-stats-30d');
     await expect(page.getByRole('heading', { name: /Probability & Statistics/i })).toBeVisible();
-    await expect(page.getByRole('img', { name: /roadmap graph/i })).toBeVisible();
+    await expect(page.getByRole('img', { name: /course outline graph/i })).toBeVisible();
   });
 
   test('public share roadmap works without sign-in', async ({ browser }) => {
@@ -118,7 +118,7 @@ test.describe('Learning OS smoke', () => {
       localStorage.removeItem('swe-os:onboarding-v1');
     });
     await page.goto('/onboarding');
-    await expect(page.getByRole('heading', { name: /Pick your primary path/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Choose a course/i })).toBeVisible();
     await expect(page.getByRole('button', { name: /90-Day AI Search/i })).toBeVisible();
     await expect(page.getByRole('button', { name: /LLD Practice/i })).toBeVisible();
     await expect(page.getByRole('button', { name: /Probability & Statistics/i })).toBeVisible();
@@ -126,7 +126,7 @@ test.describe('Learning OS smoke', () => {
     await expect(page.getByRole('button', { name: /Skip — explore the catalog/i })).toBeVisible();
     await clickNav(page, 'Learn');
     await expect(page).toHaveURL(/\/learn$/);
-    await expect(page.getByRole('searchbox', { name: /Search all concepts/i })).toBeVisible();
+    await expect(page.getByRole('searchbox', { name: /Search all topics/i })).toBeVisible();
   });
 
   // Titles must match `ROADMAP_GROUPS` in src/lib/roadmapGroups.ts. They cannot

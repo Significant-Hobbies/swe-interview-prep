@@ -20,7 +20,7 @@ const MODALITY_LABELS: { key: keyof ModalityWeights; label: string; hint: string
   { key: 'review', label: 'Reviews', hint: 'Spaced recall' },
   { key: 'drill', label: 'Drills', hint: 'Verified reps' },
   { key: 'build', label: 'Build', hint: 'Artifacts' },
-  { key: 'learn', label: 'Learn', hint: 'Concept reading' },
+  { key: 'learn', label: 'Learn', hint: 'Read about a topic' },
 ];
 
 export default function Onboarding() {
@@ -88,14 +88,11 @@ export default function Onboarding() {
       {step === 0 && (
         <>
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
-            Step 1 · Path
+            Step 1 · Course
           </p>
-          <h1 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
-            Pick your primary path.
-          </h1>
+          <h1 className="mt-3 text-3xl font-bold text-white sm:text-4xl">Choose a course.</h1>
           <p className="mt-3 max-w-prose text-sm text-white/50">
-            Optional — sizes Today&apos;s session to your schedule and picks a default roadmap. The
-            full catalog stays open at Explore without finishing this.
+            Pick where to start, then set your daily study time. You can browse the catalog anytime.
           </p>
 
           <div className="mt-10 space-y-10">
@@ -157,9 +154,7 @@ export default function Onboarding() {
             Step 2 · Schedule
           </p>
           <h1 className="mt-3 text-3xl font-bold text-white sm:text-4xl">How do you study?</h1>
-          <p className="mt-3 text-sm text-white/50">
-            Sessions are packed to fit your day — no infinite queues.
-          </p>
+          <p className="mt-3 text-sm text-white/50">Your study plan fits the time you set.</p>
 
           <div className="mt-8">
             <div className="text-xs font-medium text-white/40">Daily time budget</div>
@@ -206,7 +201,7 @@ export default function Onboarding() {
 
           <div className="mt-8">
             <div className="text-xs font-medium text-white/40">
-              Tracks you care about{' '}
+              Areas you care about{' '}
               <span className="text-white/25">(optional — none selected means all)</span>
             </div>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -267,7 +262,9 @@ export default function Onboarding() {
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
             Step 3 · Mix
           </p>
-          <h1 className="mt-3 text-3xl font-bold text-white sm:text-4xl">Session balance.</h1>
+          <h1 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
+            How do you want to study?
+          </h1>
           <p className="mt-3 text-sm text-white/50">
             Rough split for a typical {minutes}-minute day. Adjust anytime in Settings.
           </p>

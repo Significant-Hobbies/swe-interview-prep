@@ -89,9 +89,9 @@ export default function ConceptDetail() {
     return (
       <PageShell>
         <Card className="p-8 text-center">
-          <p className="text-sm text-white/50">Concept not found.</p>
+          <p className="text-sm text-white/50">Topic not found.</p>
           <Link to="/learn" className="mt-2 inline-block text-sm text-white">
-            ← Back to concepts
+            ← Back to topics
           </Link>
         </Card>
       </PageShell>
@@ -129,7 +129,7 @@ export default function ConceptDetail() {
         to="/learn"
         className="mb-4 inline-flex min-h-11 items-center gap-1 text-xs text-white/60 hover:text-white"
       >
-        <ArrowLeft className="h-3.5 w-3.5" /> Concepts
+        <ArrowLeft className="h-3.5 w-3.5" /> Topics
       </Link>
 
       {/* Header — tags row + difficulty + status. First tag is the primary group. */}
@@ -503,7 +503,7 @@ export default function ConceptDetail() {
             <SidebarList title="Prerequisites" ids={concept.prerequisites} />
           )}
           {concept.related.length > 0 && (
-            <SidebarList title="Related concepts" ids={concept.related} />
+            <SidebarList title="Related topics" ids={concept.related} />
           )}
 
           {concept.projectApplications && concept.projectApplications.length > 0 && (

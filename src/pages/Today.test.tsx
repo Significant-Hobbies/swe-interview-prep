@@ -72,7 +72,7 @@ describe('Today daily priority', () => {
     vi.restoreAllMocks();
   });
 
-  it('answers what to learn before optional history and paths', async () => {
+  it('answers what to learn before optional history and roadmaps', async () => {
     drills = { [drill.id]: { attempts: 1, status: 'solved', lastCode: '' } };
     await act(async () => {
       root.render(
@@ -90,7 +90,7 @@ describe('Today daily priority', () => {
     expect(container.textContent).toContain('Evidence required');
     expect(container.textContent).toContain('45 min');
     expect(container.textContent!.indexOf('Why this wins today')).toBeLessThan(
-      container.textContent!.indexOf('Available paths')
+      container.textContent!.indexOf('More courses')
     );
     expect(container.querySelector('#learning-now')).toBeTruthy();
     expect(container.querySelector('#practice-now')).toBeTruthy();
@@ -111,7 +111,7 @@ describe('Today daily priority', () => {
     });
     expect(container.querySelector('h1')?.textContent).toContain('Inference Engines');
     expect(container.textContent).toContain('Evidence required');
-    expect(container.textContent).toContain('Supporting session map');
+    expect(container.textContent).toContain('More for today');
     expect(
       container.querySelector('a[href="/study/concept/inference-engines"]')?.textContent
     ).toContain('Start focused study');

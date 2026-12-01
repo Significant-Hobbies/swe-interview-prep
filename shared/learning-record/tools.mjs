@@ -17,6 +17,7 @@ import {
   getCurriculumItem,
   searchCurriculum,
 } from './curriculum.mjs';
+import { initialAssessmentPlan } from './initial-assessment.mjs';
 import { resolveSubject } from './knowledge.mjs';
 import { adaptivePriority } from './recommend.mjs';
 import {
@@ -39,10 +40,10 @@ import * as store from './store.mjs';
 
 const subject = s.object(
   {
-    conceptId: s.id('Curriculum concept id from search_curriculum.'),
-    domain: s.id('Curriculum track id, for domain-level knowledge.'),
+    conceptId: s.id('Built-in topic ID from search_curriculum.'),
+    domain: s.id('ID of a curriculum area from search_curriculum with kind "track".'),
     topic: s.text(200, {
-      description: 'Free-text subject outside the curriculum, e.g. "CRDT tombstones".',
+      description: 'Additional topic as free text, e.g. "CRDT tombstones".',
     }),
   },
   [],
@@ -378,7 +379,7 @@ const TOOLS = {
       'One adaptive, appropriately challenging objective for today with rationale, curriculum references, deep links and alternatives. Accounts for active courses, assessment evidence, revision due dates, prerequisite gaps, recent sessions, emerging interests from reading and available time. Unassessed concepts are flagged for probing, not treated as beginner material.',
     inputSchema: s.object({}),
     annotations: read,
-    handler: (_args, ctx) => adaptivePriority(ctx),
+    handler: (_args, ctx) => adaptivePriority(ctx, { onboardingFirst: true }),
   },
   get_learning_progress: {
     title: 'Get product practice progress',
@@ -403,6 +404,15 @@ const TOOLS = {
     inputSchema: s.object({ conceptId: s.id(), topic: s.text(200) }),
     annotations: read,
     handler: (args, ctx) => understandingCheck(args, ctx),
+  },
+  get_initial_assessment_plan: {
+    title: 'Get initial assessment plan',
+    description:
+      'An ordered, answer-free set of topic checks covering the curriculum, with any existing assessment level for each topic. Use when a learner requests a baseline. Ask one question at a time and record the actual response through submit_assessment.',
+    inputSchema: s.object({}),
+    annotations: read,
+    handler: async (_args, { db, userId, now }) =>
+      initialAssessmentPlan(await store.loadAllStates(db, userId), now),
   },
   get_recent_attempts: {
     title: 'Get recent drill attempts',
@@ -499,7 +509,7 @@ const TOOLS = {
   get_learning_profile: {
     title: 'Get learning profile',
     description:
-      'Learner background, experience, skills, interests and disinterests, career objectives, desired depth, preferred methods, available time and priorities, plus per-subject self-reported levels, targets and interest.',
+      'Learner background, experience, skills, interests and disinterests, career objectives, desired depth, preferred methods, available time, priorities and whether onboarding comes before lessons. Includes per-topic self-reported levels, targets and interest.',
     inputSchema: s.object({}),
     annotations: read,
     handler: (_args, ctx) => store.getProfile(ctx.db, ctx.userId),
@@ -946,7 +956,7 @@ const TOOLS = {
         },
         ctx
       );
-      return { override, priority: await adaptivePriority(ctx) };
+      return { override, priority: await adaptivePriority(ctx, { onboardingFirst: true }) };
     },
   },
   delete_learning_record: {
@@ -1016,7 +1026,7 @@ const REPLAY_READERS = {
   gap: (ref, ctx) => store.getGap(ctx.db, ctx.userId, { gapId: ref.id }),
   override: async (ref, ctx) => ({
     override: await store.getOverride(ctx.db, ctx.userId, ref.id),
-    priority: await adaptivePriority(ctx),
+    priority: await adaptivePriority(ctx, { onboardingFirst: true }),
   }),
   deletion: (ref) => ref.result,
   none: () => ({}),

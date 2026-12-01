@@ -55,8 +55,8 @@ peer destination:
 
 | Tab | Role |
 | --- | --- |
-| Dashboard | Answer what to learn today with one evidence-backed priority; keep recent work and paths as supporting context |
-| Learn | Searchable high-level entry to concepts and learning paths |
+| Dashboard | Show one evidence-backed priority with recent work and course outlines for context |
+| Learn | Browse courses and topics |
 | Practice | The Playground workspace with a selector over the complete problem inventory |
 | Wars | One-minute MCQ battles and thirty-minute solo or matched engineering battles |
 
@@ -96,6 +96,14 @@ Monaco and Excalidraw tools, keeping notes, code, and diagrams together while
 making all three read-only at the freeze boundary. Competitive ratings, ranked
 answers, deadlines, challenge state, and live Tradeoff phases remain
 server-owned. Signup is therefore an upgrade for durable state, not a play gate.
+
+## Learning vocabulary
+
+| Term | Meaning |
+| --- | --- |
+| Course | An ordered plan for reaching a learning goal. Browse a course outline or continue your saved course. |
+| Lesson | One part of a course with a clear goal. You can finish it over several sittings. |
+| Topic | Something you learn or practice, such as idempotency. Your evidence about a topic can carry across courses. |
 
 ## Tracks
 

@@ -11,7 +11,7 @@ export default function PublicRoadmap() {
   if (!roadmap) {
     return (
       <div className="mx-auto max-w-3xl px-6 py-20 text-center">
-        <p className="text-white/50">Roadmap not found.</p>
+        <p className="text-white/50">Course outline not found.</p>
         <Link to="/" className="mt-4 inline-block text-sm text-white">
           Home
         </Link>
@@ -32,7 +32,7 @@ export default function PublicRoadmap() {
 
       <main className="mx-auto max-w-5xl px-6 py-12">
         <p className="font-mono text-[10px] uppercase tracking-widest text-white/40">
-          Learning path
+          Course outline
         </p>
         <h1 className="mt-2 text-3xl font-bold">{roadmap.title}</h1>
         <p className="mt-3 max-w-2xl text-sm text-white/60">{roadmap.description}</p>

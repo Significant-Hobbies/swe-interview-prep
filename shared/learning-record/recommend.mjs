@@ -12,8 +12,10 @@
  */
 import { loadDailyLearningProjection } from '../lib/daily-learning-projection.mjs';
 import { CONCEPT_BY_ID, PRODUCT_ORIGIN, conceptSummary, conceptUrl } from './curriculum.mjs';
+import { initialAssessmentPlan } from './initial-assessment.mjs';
 import { belowTarget, categoryOf, presentState, resolveSubject } from './knowledge.mjs';
 import {
+  getHistory,
   getOpenCourseSession,
   links,
   loadLessonReadings,
@@ -487,7 +489,45 @@ async function attachContinuation(value, inputs, ctx) {
   };
 }
 
-export async function adaptivePriority(ctx, { withOverride = true } = {}) {
+async function onboardingPriority({ schemaVersion, generatedAt, signals }, states, ctx, now) {
+  const initialAssessment = initialAssessmentPlan(states, now);
+  const { items } = await getHistory(ctx.db, ctx.userId, {
+    kind: 'practice',
+    status: 'active',
+    title: initialAssessment.title,
+    limit: 1,
+  });
+  const session = items[0] ?? null;
+  return {
+    schemaVersion,
+    generatedAt,
+    signals,
+    alternatives: [],
+    productPriority: null,
+    source: 'computed',
+    priority: {
+      kind: 'onboarding',
+      objective: 'Start or continue the initial assessment.',
+      rationale: 'Your learning profile puts onboarding first.',
+      evidenceRequired: 'Ask the next question in initialAssessment and record the actual answer.',
+      initialAssessment,
+      minutes: signals.availableMinutes,
+      concepts: [],
+      topics: [],
+      topic: null,
+      course: null,
+      lesson: null,
+      resource: null,
+      probeFirst: null,
+      session,
+      deepLinks: {},
+      actionUrl: session?.url ?? links.profile(),
+      conceptUrl: null,
+    },
+  };
+}
+
+export async function adaptivePriority(ctx, { withOverride = true, onboardingFirst = false } = {}) {
   const now = ctx.now ?? new Date();
   const [inputs, legacy, override] = await Promise.all([
     loadRecommendationInputs(ctx.db, ctx.userId, now),
@@ -495,6 +535,9 @@ export async function adaptivePriority(ctx, { withOverride = true } = {}) {
     withOverride ? loadOverride(ctx.db, ctx.userId, now.toISOString().slice(0, 10)) : null,
   ]);
   const selected = buildAdaptivePriority({ inputs, legacy: legacy.priority, now, override });
+  if (onboardingFirst && inputs.profile.onboardingRequired) {
+    return onboardingPriority(selected, inputs.states, ctx, now);
+  }
   const priority = await attachContinuation(selected.priority, inputs, ctx);
   return { ...selected, priority };
 }
