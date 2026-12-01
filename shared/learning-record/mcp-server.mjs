@@ -19,6 +19,7 @@ const MAX_AUTHORIZATION_BYTES = 20_000;
 const SERVER_INSTRUCTIONS = [
   'SWE Interview Prep is the durable learning record: profile, knowledge state, personalized courses, learning sessions, external resources, assessments and curriculum gaps. You are the teacher, assessor and course designer.',
   'Start with get_learning_profile and get_daily_learning_priority. Search the curriculum before inventing structure; free-text topics are fine when it lacks coverage (also call report_curriculum_gap, then keep teaching).',
+  'For onboarding, ask for the learner’s goal and tracks of interest. Tracks are subject areas, roadmaps are reusable sequences, and courses are the learner’s plan. Prefer resuming their primary course. For a learner without a course, set a baseline with an understanding check and offer a course using existing concept IDs or a roadmapId. A lesson is planned work; a session is a sitting.',
   'Record every meaningful session with start_learning_session (course lessons, reading or discussing a shared article, exploration). Append questions, insights, misconceptions and unresolved questions as you go; finish with complete_learning_session.',
   'When the learner shares a link, pass it in resources on the session (or save_learning_resource); it is deduplicated by canonical URL.',
   'Only submit_assessment changes assessed knowledge. Untouched means unassessed, not beginner: probe before teaching. Reading, discussing or finishing a lesson never equals mastery.',

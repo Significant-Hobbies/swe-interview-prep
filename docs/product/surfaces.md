@@ -43,7 +43,8 @@ disagrees with code, code wins.
 | `/roadmaps/:id` | Roadmap detail |
 | `/projects/:id` | Project detail |
 | `/share/roadmaps/:id` | Public shared roadmap |
-| `/onboarding`, `/about`, `/privacy` | Static |
+| `/onboarding` | Set a learning focus and resume an active course or start from a roadmap |
+| `/about`, `/privacy` | Static |
 | `/login` | Product pitch page. Reachable, but **not** a gate — see below |
 
 There is no `/build-lab` route.
@@ -145,6 +146,7 @@ route set (anything else returns `404 API route not found`):
 | `POST /api/mcp` | Native MCP server: learning profile, knowledge state, courses, sessions, resources, assessments, curriculum gaps, adaptive daily priority, curriculum search | Auth0 OAuth, `swe-interview-prep.read`; mutations also `swe-interview-prep.write` |
 | `GET /api/learning-record?view=…` | Read-only learning record for the `/record` pages | JWT |
 | `POST /api/learning-record?view=check` | Grade an answer to a product-selected question and save the assessment | Owner JWT, same origin |
+| `GET/POST /api/learning-record?view=starter-course` | Read starter eligibility, then start from a roadmap or resume the active course | JWT, owner and same origin for writes |
 | `GET /api/mcp/attempts` | Recent drill attempts: submitted code plus the statements the grader runs | Auth0 OAuth, `swe-interview-prep.read` |
 | `GET /api/mcp/daily` | Product-computed daily learning priority for the ChatGPT connection | Auth0 OAuth, `swe-interview-prep.read` |
 | `GET /api/mcp/progress` | Read-only concept, drill, explain-back, and activity projection | Auth0 OAuth, `swe-interview-prep.read` |

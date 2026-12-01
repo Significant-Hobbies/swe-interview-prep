@@ -3,6 +3,78 @@ import { expect, test } from '@playwright/test';
 import { handleLearningRecordRequest } from '../../shared/learning-record/browser-api.mjs';
 import { createMcpHarness } from '../../shared/learning-record/mcp-test-harness.mjs';
 
+test('onboarding picks a focus and starts a course shared with MCP', async ({
+  context,
+  page,
+}, info) => {
+  const h = createMcpHarness();
+  try {
+    const user = { id: 'alice', name: 'Learner', email: 'alice@example.invalid' };
+    await context.addInitScript((profile) => {
+      localStorage.removeItem('dsa-prep-guest');
+      localStorage.setItem('dsa-prep-profile', JSON.stringify(profile));
+    }, user);
+    await context.route(
+      (url) => url.pathname.startsWith('/api/'),
+      async (route) => {
+        const incoming = route.request();
+        const url = new URL(incoming.url());
+        if (url.pathname === '/api/auth/verify') return route.fulfill({ json: { user } });
+        if (url.pathname !== '/api/learning-record')
+          return route.fulfill({ json: { mastery: {}, profile: {} } });
+        const response = await handleLearningRecordRequest({
+          request: new Request(incoming.url(), {
+            method: incoming.method(),
+            headers: await incoming.allHeaders(),
+            body: incoming.postData(),
+          }),
+          client: h.client,
+          user,
+          json: Response.json,
+          now: h.now,
+        });
+        return route.fulfill({ status: response.status, json: await response.json() });
+      }
+    );
+
+    await page.goto('/onboarding');
+    await expect(page.getByRole('heading', { name: 'What do you want to study?' })).toBeVisible();
+    async function captureScreens(name) {
+      const viewport = page.viewportSize();
+      for (const width of [390, 768, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+          width + 1
+        );
+        await page.screenshot({
+          path: info.outputPath(`${name}-${width}.png`),
+          animations: 'disabled',
+        });
+      }
+      await page.setViewportSize(viewport);
+    }
+    await captureScreens('learning-focus');
+    await page.getByRole('button', { name: 'Databases & Storage' }).click();
+    await page.getByRole('button', { name: 'Backend', exact: true }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(
+      page.getByRole('heading', { name: 'Choose a roadmap to start from' })
+    ).toBeVisible();
+    await captureScreens('roadmap-choice');
+    await page.getByRole('button', { name: /Probability & Statistics/ }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('button', { name: 'Start course' }).click();
+    await expect(page).toHaveURL(/\/record\/courses\//);
+    const courseId = new URL(page.url()).pathname.split('/').at(-1);
+    const { course } = await h.ok('get_course', { courseId });
+    expect(course.title).toMatch(/Probability & Statistics/);
+    expect(course.isPrimary).toBe(true);
+    expect(h.count('learning_assessments')).toBe(0);
+  } finally {
+    h.close();
+  }
+});
+
 test('Dashboard, reading and MCP use the same course session', async ({ context, page }, info) => {
   const h = createMcpHarness();
   try {

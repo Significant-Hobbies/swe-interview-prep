@@ -121,7 +121,7 @@ export default function Learn() {
                   >
                     <span className="min-w-0">
                       <span className="text-xs text-white/60">
-                        {result.kind === 'path' ? 'Path' : 'Concept'}
+                        {result.kind === 'path' ? 'Roadmap' : 'Concept'}
                       </span>
                       <span className="mt-1 block font-medium text-white">{result.title}</span>
                       <span className="mt-1 block truncate text-sm text-white/50">

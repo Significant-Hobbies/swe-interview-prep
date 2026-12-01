@@ -118,12 +118,14 @@ test.describe('Learning OS smoke', () => {
       localStorage.removeItem('swe-os:onboarding-v1');
     });
     await page.goto('/onboarding');
-    await expect(page.getByRole('heading', { name: /Pick your primary path/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /What do you want to study/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Explore the catalog/i })).toBeVisible();
+    await page.getByRole('button', { name: 'Continue', exact: true }).click();
+    await expect(page.getByRole('heading', { name: /Choose a roadmap/i })).toBeVisible();
     await expect(page.getByRole('button', { name: /90-Day AI Search/i })).toBeVisible();
     await expect(page.getByRole('button', { name: /LLD Practice/i })).toBeVisible();
     await expect(page.getByRole('button', { name: /Probability & Statistics/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Interview prep', exact: true })).toBeVisible();
-    await expect(page.getByRole('button', { name: /Skip — explore the catalog/i })).toBeVisible();
     await clickNav(page, 'Learn');
     await expect(page).toHaveURL(/\/learn$/);
     await expect(page.getByRole('searchbox', { name: /Search all concepts/i })).toBeVisible();

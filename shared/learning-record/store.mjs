@@ -850,6 +850,15 @@ async function loadCourses(db, userId, statuses) {
   return result.rows.map(courseFromRow);
 }
 
+export async function getPrimaryActiveCourse(db, userId) {
+  const result = await db.execute({
+    sql: `SELECT * FROM learning_courses WHERE user_id = ? AND status = 'active'
+          ORDER BY is_primary DESC, updated_at DESC LIMIT 1`,
+    args: [userId],
+  });
+  return result.rows[0] ? courseFromRow(result.rows[0]) : null;
+}
+
 /** Every distinct subject a course covers (uncapped). */
 function courseSubjectKeys(course) {
   const keys = new Set();
@@ -929,10 +938,16 @@ export async function createCourse(db, userId, args, ctx) {
   const status = args.status ?? 'active';
   const isPrimary = await shouldBePrimary(db, userId, args, status);
   const token = crypto.randomUUID();
+  const starterGuard = ctx.starterCourse
+    ? `WHERE NOT EXISTS (
+         SELECT 1 FROM learning_courses WHERE user_id = ? AND status = 'active'
+       )`
+    : 'WHERE 1';
   const insert = {
     sql: `INSERT INTO learning_courses (id, user_id, title, objective, target_level, status, is_primary,
             lessons_json, supplemental_objectives_json, notes, write_token, created_at, updated_at)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING`,
+          SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? ${starterGuard}
+          ON CONFLICT(id) DO NOTHING`,
     args: [
       id,
       userId,
@@ -947,9 +962,16 @@ export async function createCourse(db, userId, args, ctx) {
       token,
       nowIso(ctx),
       nowIso(ctx),
+      ...(ctx.starterCourse ? [userId] : []),
     ],
   };
-  await db.batch(isPrimary ? [insert, CLEAR_OTHER_PRIMARIES(userId, id, token)] : [insert]);
+  const [created] = await db.batch(
+    isPrimary ? [insert, CLEAR_OTHER_PRIMARIES(userId, id, token)] : [insert]
+  );
+  if (ctx.starterCourse && !created.rowsAffected) {
+    const existing = await getPrimaryActiveCourse(db, userId);
+    if (existing) return getCourse(db, userId, { courseId: existing.id }, ctx);
+  }
   return getCourse(db, userId, { courseId: id }, ctx);
 }
 

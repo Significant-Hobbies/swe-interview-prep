@@ -34,6 +34,7 @@ import {
   s,
 } from './schema.mjs';
 import * as store from './store.mjs';
+import { roadmapCourseDraft, startStarterCourse } from './starter-course.mjs';
 
 const subject = s.object(
   {
@@ -426,6 +427,7 @@ const TOOLS = {
     annotations: read,
     handler: async (args, ctx) => {
       const item = getCurriculumItem(args.kind, args.id);
+      if (args.kind === 'roadmap') return { ...item, starterCourse: roadmapCourseDraft(args.id) };
       if (args.kind !== 'concept') return item;
       const knowledge = await store.getKnowledgeState(
         ctx.db,
@@ -546,11 +548,12 @@ const TOOLS = {
   create_course: {
     title: 'Create course',
     description:
-      'Create a personalized course: title, objective, target level and lessons that reference curriculum concepts (conceptIds) and/or free-text topics for coverage the curriculum lacks. Lessons may declare dependsOn. The first active course becomes primary unless isPrimary is set.',
+      'Create a personalized course with title and objective, or pass roadmapId alone to start a roadmap-backed starter course or resume an existing active course. Lessons reference canonical concepts or supplemental free-text topics and may declare prerequisites.',
     inputSchema: s.object(
       {
         title: s.text(300),
         objective: s.text(4_000),
+        roadmapId: s.id('For onboarding. Start from this roadmap or resume an active course.'),
         targetLevel: s.enumOf(ASSESSED_LEVELS),
         status: s.enumOf(COURSE_STATUSES),
         isPrimary: { type: 'boolean' },
@@ -559,11 +562,20 @@ const TOOLS = {
         notes: s.text(8_000),
         idempotencyKey,
       },
-      ['title', 'objective', 'idempotencyKey']
+      ['idempotencyKey']
     ),
     annotations: write,
     mutation: true,
-    handler: (args, ctx) => store.createCourse(ctx.db, ctx.userId, args, ctx),
+    handler: (args, ctx) => {
+      if (args.roadmapId) {
+        if (Object.keys(args).length !== 1)
+          throw invalid('Pass roadmapId by itself when starting a starter course.');
+        return startStarterCourse(ctx, args.roadmapId);
+      }
+      if (!args.title || !args.objective)
+        throw invalid('A personal course needs a title and objective.');
+      return store.createCourse(ctx.db, ctx.userId, args, ctx);
+    },
   },
   get_course: {
     title: 'Get course',

@@ -42,7 +42,7 @@ export default function Explore() {
             to="/onboarding"
             className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm text-white/70 transition-colors hover:border-white/30 hover:text-white"
           >
-            Personalize Today&apos;s plan
+            Choose your learning focus
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
           <Link
