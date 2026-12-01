@@ -7,6 +7,8 @@ import {
   loadAttemptsProjection,
   loadDailyLearningProjection,
 } from '../lib/daily-learning-projection.mjs';
+import { WAR_MODES } from '../software-wars/contracts.mjs';
+import { WarsRepository } from '../software-wars/repository.mjs';
 import { learningCheckFor } from './check-prompts.mjs';
 import {
   CONCEPT_BY_ID,
@@ -348,6 +350,28 @@ const write = {
 
 const TOOLS = {
   // --- Existing read tools (preserved names) -------------------------------------
+  get_software_wars_status: {
+    title: 'Read Software Wars availability',
+    description:
+      'Read the public launch gates and validated content counts for Software Wars Blitz and Tradeoff.',
+    inputSchema: s.object({}),
+    annotations: read,
+    handler: (_args, { db, env }) => new WarsRepository(db, { env }).launchStatus(),
+  },
+  get_software_wars_leaderboard: {
+    title: 'Read the Software Wars leaderboard',
+    description:
+      'Read the published leaderboard for Blitz or Tradeoff. Includes only players who opted in to public ranking.',
+    inputSchema: s.object(
+      { mode: s.enumOf(WAR_MODES), limit: s.int(1, 100, 'Maximum rows (default 50).') },
+      ['mode']
+    ),
+    annotations: read,
+    handler: async ({ mode, limit }, { db, env }) => ({
+      mode,
+      items: await new WarsRepository(db, { env }).leaderboard(mode, limit),
+    }),
+  },
   get_daily_learning_priority: {
     title: "Get today's learning priority",
     description:
