@@ -387,7 +387,7 @@ function SessionDetail({ id }: { id: string }) {
           )}
           <List title="Objectives" items={session.objectives} />
           <List
-            title="Concepts and topics"
+            title="Topics"
             items={[...session.concepts.map((concept: Json) => concept.name), ...session.topics]}
           />
           <List title="Questions" items={session.questions} />
@@ -532,7 +532,7 @@ function ResourceDetail({ id }: { id: string }) {
           {resource.summary && (
             <p className="mt-5 max-w-2xl text-sm leading-6 text-white/70">{resource.summary}</p>
           )}
-          <List title="Concepts and topics" items={[...resource.conceptIds, ...resource.topics]} />
+          <List title="Topics" items={[...resource.conceptIds, ...resource.topics]} />
           <Section id="sessions" title="Discussions" count={data.sessions.length}>
             {data.sessions.length ? (
               <SessionList sessions={data.sessions} />

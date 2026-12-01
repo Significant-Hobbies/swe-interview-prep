@@ -57,7 +57,6 @@ type View =
   | 'overview'
   | 'check'
   | 'course'
-  | 'starter-course'
   | 'session'
   | 'resource'
   | 'gap';

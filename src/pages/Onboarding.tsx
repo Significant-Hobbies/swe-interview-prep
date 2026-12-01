@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import { ROADMAPS, sortedTracks } from '../data/learning-os';
-import { learningRecordRequest, useLearningRecordView } from '../hooks/useLearningRecordView';
 import { useProfile } from '../hooks/useProfile';
 import { DEFAULT_ONBOARDING_PATH_ID, ONBOARDING_PATH_GROUPS } from '../lib/onboardingPaths';
 import {
@@ -17,23 +16,6 @@ const MINUTES = [15, 30, 45, 90] as const;
 const EXPERIENCE: ExperienceLevel[] = ['student', 'mid', 'senior'];
 const TRACKS = sortedTracks();
 
-interface StarterCourse {
-  id: string;
-  title: string;
-}
-
-async function startCourse(roadmapId: string) {
-  const { course } = await learningRecordRequest<{ course: StarterCourse }>(
-    new URLSearchParams({ view: 'starter-course' }),
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ roadmapId }),
-    }
-  );
-  return course;
-}
-
 const MODALITY_LABELS: { key: keyof ModalityWeights; label: string; hint: string }[] = [
   { key: 'review', label: 'Reviews', hint: 'Spaced recall' },
   { key: 'drill', label: 'Drills', hint: 'Verified reps' },
@@ -44,16 +26,8 @@ const MODALITY_LABELS: { key: keyof ModalityWeights; label: string; hint: string
 export default function Onboarding() {
   const navigate = useNavigate();
   const { saveProfile } = useProfile();
-  const record = useLearningRecordView<{ canStart: boolean; activeCourse: StarterCourse | null }>(
-    'starter-course'
-  );
-  const activeCourse = record.data?.activeCourse;
-  const finishing = useRef(false);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const [step, setStep] = useState(0);
-  const stageHeading = useRef<HTMLHeadingElement>(null);
-  const [picked, setPicked] = useState<string | null>(null);
+  const [picked, setPicked] = useState<string>(DEFAULT_ONBOARDING_PATH_ID);
   const [minutes, setMinutes] = useState<15 | 30 | 45 | 90>(45);
   const [experience, setExperience] = useState<ExperienceLevel>('mid');
   const [horizon, setHorizon] = useState<string>('');
@@ -66,16 +40,6 @@ export default function Onboarding() {
     build: 24,
     learn: 12,
   });
-  const matchedRoadmaps = new Set(
-    ROADMAPS.filter((roadmap) => roadmap.tracks.some((id) => trackIds.includes(id))).map(
-      ({ id }) => id
-    )
-  );
-  const roadmapId = picked ?? matchedRoadmaps.values().next().value ?? DEFAULT_ONBOARDING_PATH_ID;
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    stageHeading.current?.focus({ preventScroll: true });
-  }, [step]);
 
   function setModality(key: keyof ModalityWeights, val: number) {
     setModalities((prev) => ({ ...prev, [key]: val }));
@@ -86,41 +50,29 @@ export default function Onboarding() {
   }
 
   async function finish() {
-    if (finishing.current || record.loading) return;
-    finishing.current = true;
-    setBusy(true);
-    setError(null);
-    try {
-      const course = activeCourse ?? (record.data?.canStart ? await startCourse(roadmapId) : null);
-      const horizonDays = horizon ? parseInt(horizon, 10) : null;
-      await saveProfile({
-        minutesPerDay: minutes,
-        experience,
-        interviewHorizonDays: Number.isFinite(horizonDays) ? horizonDays : null,
-        ...(!activeCourse && { roadmapWeights: { [roadmapId]: 1 } }),
-        trackIds,
-        modalityWeights: {
-          review: modalities.review / 100,
-          drill: modalities.drill / 100,
-          build: modalities.build / 100,
-          learn: modalities.learn / 100,
-        },
-      });
-      saveLocal(STORE_KEYS.onboarding, { done: true, roadmapId, at: new Date().toISOString() });
-      navigate(course ? `/record/courses/${encodeURIComponent(course.id)}` : '/dashboard', {
-        replace: true,
-      });
-    } catch (failure) {
-      setError(failure instanceof Error ? failure.message : 'Could not start your course.');
-    } finally {
-      setBusy(false);
-      finishing.current = false;
-    }
+    const exists = ROADMAPS.some((r) => r.id === picked);
+    const roadmapId = exists ? picked : DEFAULT_ONBOARDING_PATH_ID;
+    const horizonDays = horizon ? parseInt(horizon, 10) : null;
+    await saveProfile({
+      minutesPerDay: minutes,
+      experience,
+      interviewHorizonDays: Number.isFinite(horizonDays) ? horizonDays : null,
+      roadmapWeights: { [roadmapId]: 1 },
+      trackIds,
+      modalityWeights: {
+        review: modalities.review / 100,
+        drill: modalities.drill / 100,
+        build: modalities.build / 100,
+        learn: modalities.learn / 100,
+      },
+    });
+    saveLocal(STORE_KEYS.onboarding, { done: true, roadmapId, at: new Date().toISOString() });
+    navigate('/today', { replace: true });
   }
 
   return (
     <div
-      className={`mx-auto w-full px-6 py-16 ${step === 1 ? 'max-w-4xl' : 'flex min-h-[70vh] max-w-3xl flex-col justify-center'}`}
+      className={`mx-auto w-full px-6 py-16 ${step === 0 ? 'max-w-4xl' : 'max-w-3xl'} ${step === 0 ? '' : 'flex min-h-[70vh] flex-col justify-center'}`}
     >
       <div className="mb-8 flex items-center gap-2">
         {[0, 1, 2].map((s) => (
@@ -133,128 +85,81 @@ export default function Onboarding() {
         ))}
       </div>
 
-      {step === 1 && (
+      {step === 0 && (
         <>
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
-            Step 2 · Course
+            Step 1 · Path
           </p>
-          <h1
-            ref={stageHeading}
-            tabIndex={-1}
-            className="mt-3 text-3xl font-bold text-white outline-none sm:text-4xl"
-          >
-            {activeCourse ? 'Continue your course' : 'Choose a roadmap to start from'}
+          <h1 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
+            Pick your primary path.
           </h1>
           <p className="mt-3 max-w-prose text-sm text-white/50">
-            {activeCourse
-              ? activeCourse.title
-              : 'A roadmap supplies the starting sequence. Choose one for your current focus.'}
+            Optional — sizes Today&apos;s session to your schedule and picks a default roadmap. The
+            full catalog stays open at Explore without finishing this.
           </p>
 
-          {!activeCourse && (
-            <div className="mt-10 space-y-10">
-              {ONBOARDING_PATH_GROUPS.map((group) => (
-                <section key={group.id}>
-                  <h2 className="text-base font-semibold tracking-tight text-white">
-                    {group.title}
-                  </h2>
-                  <p className="mt-1 max-w-prose text-xs text-white/45">{group.subtitle}</p>
-                  <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                    {group.paths.map((p) => (
-                      <button
-                        key={p.id}
-                        type="button"
-                        aria-pressed={roadmapId === p.id}
-                        onClick={() => setPicked(p.id)}
-                        className={`rounded-xl border p-4 text-left transition-all duration-150 ${
-                          roadmapId === p.id
-                            ? 'border-white/30 bg-white/[0.06] ring-1 ring-white/10'
-                            : 'border-white/[0.08] bg-black hover:border-white/15'
-                        }`}
-                      >
-                        <div className="flex items-start justify-between gap-2">
-                          <span className="text-lg">{p.emoji}</span>
-                          <span className="font-mono text-[10px] tabular-nums text-white/35">
-                            {p.horizon}
-                          </span>
-                        </div>
-                        <div className="mt-2 text-sm font-semibold text-white">{p.title}</div>
-                        <div className="mt-1 line-clamp-2 text-xs leading-snug text-white/50">
-                          {p.subtitle}
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                </section>
-              ))}
-            </div>
-          )}
+          <div className="mt-10 space-y-10">
+            {ONBOARDING_PATH_GROUPS.map((group) => (
+              <section key={group.id}>
+                <h2 className="text-base font-semibold tracking-tight text-white">{group.title}</h2>
+                <p className="mt-1 max-w-prose text-xs text-white/45">{group.subtitle}</p>
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  {group.paths.map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => setPicked(p.id)}
+                      className={`rounded-xl border p-4 text-left transition-all duration-150 ${
+                        picked === p.id
+                          ? 'border-white/30 bg-white/[0.06] ring-1 ring-white/10'
+                          : 'border-white/[0.08] bg-black hover:border-white/15'
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <span className="text-lg">{p.emoji}</span>
+                        <span className="font-mono text-[10px] tabular-nums text-white/35">
+                          {p.horizon}
+                        </span>
+                      </div>
+                      <div className="mt-2 text-sm font-semibold text-white">{p.title}</div>
+                      <div className="mt-1 line-clamp-2 text-xs leading-snug text-white/50">
+                        {p.subtitle}
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
             <button
               type="button"
-              onClick={() => setStep(0)}
-              className="rounded-full border border-white/15 px-6 py-3 text-sm text-white/70 hover:text-white"
-            >
-              Back
-            </button>
-            <button
-              type="button"
-              onClick={() => setStep(2)}
+              onClick={() => setStep(1)}
               className="w-full rounded-full bg-white py-3 text-sm font-semibold text-black hover:bg-white/90 sm:w-auto sm:px-12"
             >
               Continue
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/explore', { replace: true })}
+              className="w-full rounded-full border border-white/15 py-3 text-sm text-white/65 transition-colors hover:border-white/30 hover:text-white sm:w-auto sm:px-8"
+            >
+              Skip — explore the catalog
             </button>
           </div>
         </>
       )}
 
-      {step === 0 && (
+      {step === 1 && (
         <>
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
-            Step 1 · Focus
+            Step 2 · Schedule
           </p>
-          <h1
-            ref={stageHeading}
-            tabIndex={-1}
-            className="mt-3 text-3xl font-bold text-white outline-none sm:text-4xl"
-          >
-            What do you want to study?
-          </h1>
+          <h1 className="mt-3 text-3xl font-bold text-white sm:text-4xl">How do you study?</h1>
           <p className="mt-3 text-sm text-white/50">
-            Pick the tracks you care about and set a daily time budget.
+            Sessions are packed to fit your day — no infinite queues.
           </p>
-          {activeCourse && (
-            <Link
-              to={`/record/courses/${encodeURIComponent(activeCourse.id)}`}
-              className="mt-4 inline-flex min-h-11 items-center self-start text-sm text-sky-300 hover:underline"
-            >
-              Resume {activeCourse.title}
-            </Link>
-          )}
-
-          <div className="mt-8">
-            <div className="text-xs font-medium text-white/40">
-              Tracks to follow <span className="text-white/40">(choose any)</span>
-            </div>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {TRACKS.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  aria-pressed={trackIds.includes(t.id)}
-                  onClick={() => toggleTrack(t.id)}
-                  className={`rounded-full border px-4 py-2 text-sm transition-colors ${
-                    trackIds.includes(t.id)
-                      ? 'border-white/30 bg-white/[0.06] text-white'
-                      : 'border-white/[0.08] text-white/60 hover:border-white/15'
-                  }`}
-                >
-                  {t.title}
-                </button>
-              ))}
-            </div>
-          </div>
 
           <div className="mt-8">
             <div className="text-xs font-medium text-white/40">Daily time budget</div>
@@ -300,11 +205,34 @@ export default function Onboarding() {
           </div>
 
           <div className="mt-8">
-            <label htmlFor="interview-horizon" className="block text-xs font-medium text-white/40">
+            <div className="text-xs font-medium text-white/40">
+              Tracks you care about{' '}
+              <span className="text-white/25">(optional — none selected means all)</span>
+            </div>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {TRACKS.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  aria-pressed={trackIds.includes(t.id)}
+                  onClick={() => toggleTrack(t.id)}
+                  className={`rounded-full border px-4 py-2 text-sm transition-colors ${
+                    trackIds.includes(t.id)
+                      ? 'border-white/30 bg-white/[0.06] text-white'
+                      : 'border-white/[0.08] text-white/60 hover:border-white/15'
+                  }`}
+                >
+                  {t.title}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-8">
+            <label className="text-xs font-medium text-white/40">
               Interview horizon (optional, days)
             </label>
             <input
-              id="interview-horizon"
               type="number"
               min={1}
               max={365}
@@ -318,14 +246,14 @@ export default function Onboarding() {
           <div className="mt-8 flex gap-3">
             <button
               type="button"
-              onClick={() => navigate('/explore', { replace: true })}
+              onClick={() => setStep(0)}
               className="rounded-full border border-white/15 px-6 py-3 text-sm text-white/70 hover:text-white"
             >
-              Explore the catalog
+              Back
             </button>
             <button
               type="button"
-              onClick={() => setStep(1)}
+              onClick={() => setStep(2)}
               className="rounded-full bg-white px-8 py-3 text-sm font-semibold text-black hover:bg-white/90"
             >
               Continue
@@ -339,13 +267,7 @@ export default function Onboarding() {
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
             Step 3 · Mix
           </p>
-          <h1
-            ref={stageHeading}
-            tabIndex={-1}
-            className="mt-3 text-3xl font-bold text-white outline-none sm:text-4xl"
-          >
-            Session balance.
-          </h1>
+          <h1 className="mt-3 text-3xl font-bold text-white sm:text-4xl">Session balance.</h1>
           <p className="mt-3 text-sm text-white/50">
             Rough split for a typical {minutes}-minute day. Adjust anytime in Settings.
           </p>
@@ -370,20 +292,6 @@ export default function Onboarding() {
             ))}
           </div>
 
-          {error && (
-            <p role="alert" className="mt-5 text-sm text-rose-300">
-              {error}
-            </p>
-          )}
-          {record.error && (
-            <button
-              type="button"
-              className="mt-5 inline-flex min-h-11 items-center self-start text-sm text-sky-300"
-              onClick={record.refresh}
-            >
-              Retry loading courses
-            </button>
-          )}
           <div className="mt-10 flex gap-3">
             <button
               type="button"
@@ -395,16 +303,9 @@ export default function Onboarding() {
             <button
               type="button"
               onClick={() => void finish()}
-              disabled={busy || record.loading || Boolean(record.error)}
-              className="rounded-full bg-white px-8 py-3 text-sm font-semibold text-black hover:bg-white/90 disabled:opacity-50"
+              className="rounded-full bg-white px-8 py-3 text-sm font-semibold text-black hover:bg-white/90"
             >
-              {busy
-                ? 'Saving…'
-                : activeCourse
-                  ? 'Open course'
-                  : record.data?.canStart
-                    ? 'Start course'
-                    : 'Start studying'}
+              Start today&apos;s plan
             </button>
           </div>
         </>

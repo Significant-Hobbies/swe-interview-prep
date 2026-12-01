@@ -99,17 +99,6 @@ server-owned. Signup is therefore an upgrade for durable state, not a play gate.
 
 ## Tracks
 
-Tracks are subject areas learners can follow together. A roadmap is a reusable
-sequence of milestones that can span tracks. A course is a learner-owned plan
-with ordered lessons and one primary course guiding the next recommendation.
-Each lesson states the work to do, while a session records one sitting and its
-checkpoint. Concepts are stable curriculum subjects whose evidence carries
-across courses. Topics supplement that curriculum with free-text subjects.
-
-Signed-in onboarding offers to resume an active course or to start one from a
-selected roadmap. The browser and MCP create the same kind of course record.
-The public roadmap and its curriculum subjects retain their stable IDs.
-
 Nineteen learning tracks (`TRACKS` in `src/data/learning-os.ts`) preserve the
 original Search/IR, mathematics, vector DB, AI, backend, databases, system
 design, DSA, and product paths, then add Systems Foundations, Infrastructure &

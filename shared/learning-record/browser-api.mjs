@@ -1,7 +1,6 @@
 import { answerBrowserCheck, browserSessionSubjects, loadBrowserCheck } from './browser-checks.mjs';
 import { adaptivePriority } from './recommend.mjs';
 import { LearningRecordError, RESOURCE_STATUSES, invalid, s, validate } from './schema.mjs';
-import { startStarterCourse } from './starter-course.mjs';
 import * as store from './store.mjs';
 
 const PAGE = 30;
@@ -44,7 +43,6 @@ const lessonStart = s.object(
   },
   ['courseId', 'lessonId']
 );
-const starterCourse = s.object({ roadmapId: s.id() }, ['roadmapId']);
 
 async function parseLessonStart(request) {
   const args = validate(lessonStart, await readBody(request, 1_024));
@@ -101,7 +99,6 @@ function readRecord(view, params, ctx) {
   if (view === 'priority') return adaptivePriority(ctx);
   if (view === 'progress') return store.getLearningRecordProgress(db, userId, now);
   if (view === 'resource-topics') return store.listResourceTopics(db, userId);
-  if (view === 'starter-course') return readStarterCourse(ctx);
   if (Object.hasOwn(DETAIL_VIEWS, view)) {
     return DETAIL_VIEWS[view](db, userId, params.get('id') || '', ctx);
   }
@@ -122,16 +119,8 @@ function readRecord(view, params, ctx) {
   return LIST_SECTIONS[section](db, userId, params.get('cursor') || undefined, ctx, filters);
 }
 
-async function readStarterCourse(ctx) {
-  const course = await store.getPrimaryActiveCourse(ctx.db, ctx.userId);
-  return {
-    canStart: ctx.canCheck,
-    activeCourse: course ? { id: course.id, title: course.title } : null,
-  };
-}
-
 function recordMethodAllowed(view, method) {
-  if (['check', 'starter-course'].includes(view)) return method === 'GET' || method === 'POST';
+  if (view === 'check') return method === 'GET' || method === 'POST';
   return method === (view === 'start' ? 'POST' : 'GET');
 }
 
@@ -145,10 +134,6 @@ async function writeRecord(view, request, url, ctx, json, headers) {
   if (view === 'start') {
     const args = await parseLessonStart(request);
     return json(await store.startBrowserLesson(ctx.db, ctx.userId, args, ctx), { headers });
-  }
-  if (view === 'starter-course') {
-    const { roadmapId } = validate(starterCourse, await readBody(request, 1_024));
-    return json(await startStarterCourse(ctx, roadmapId), { headers });
   }
   const payload = await readBody(request, 25_000);
   const { searchParams } = url;
