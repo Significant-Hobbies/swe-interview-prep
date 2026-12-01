@@ -147,7 +147,7 @@ async function replayFromReceipt(receipt, name, hash, ctx) {
   };
 }
 
-async function callTool({ params, auth, client, now, clientName }) {
+async function callTool({ params, auth, client, env, now, clientName }) {
   const name = params?.name;
   const tool = requireTool(name);
   const args = validate(tool.inputSchema, params?.arguments ?? {});
@@ -158,7 +158,7 @@ async function callTool({ params, auth, client, now, clientName }) {
     );
   }
   const userId = auth.user.id;
-  const ctx = { db: client, userId, now, clientName };
+  const ctx = { db: client, env, userId, now, clientName };
   if (!tool.mutation || !args.idempotencyKey) return tool.handler(args, ctx);
 
   const { idempotencyKey, ...rest } = args;
@@ -277,12 +277,13 @@ function initializeResult(params) {
   };
 }
 
-async function handleToolCall({ id, message, request, auth, client, now }) {
+async function handleToolCall({ id, message, request, auth, client, env, now }) {
   try {
     const payload = await callTool({
       params: message.params,
       auth,
       client,
+      env,
       now: now ?? new Date(),
       clientName: request.headers.get('x-mcp-client-name')?.slice(0, 100) ?? null,
     });
@@ -318,6 +319,6 @@ export async function handleLearningMcpRequest({
   if (message.method === 'ping') return rpcResult(id, {});
   if (message.method === 'tools/list') return rpcResult(id, { tools: toolList() });
   if (message.method === 'tools/call')
-    return handleToolCall({ id, message, request, auth, client, now });
+    return handleToolCall({ id, message, request, auth, client, env, now });
   return rpcError(200, id, -32601, `Method "${message.method}" is not supported.`);
 }

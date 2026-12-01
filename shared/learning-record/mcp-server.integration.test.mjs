@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
+import { dispatchWarsRequest } from '../api/worker-wars.mjs';
 import { createMcpHarness } from './mcp-test-harness.mjs';
 import { canonicalUrl } from './schema.mjs';
 
@@ -47,6 +48,8 @@ describe('MCP protocol and authorization', () => {
       'get_curriculum_item',
       'get_current_learning_check',
       'get_learning_progress',
+      'get_software_wars_status',
+      'get_software_wars_leaderboard',
     ]) {
       expect(names).toContain(name);
     }
@@ -86,6 +89,54 @@ describe('MCP protocol and authorization', () => {
     expect(result.error.details.suggestions['bm-25-scoring']).toContain('bm25');
     const missing = await call('start_learning_session', { title: 'no key' });
     expect(missing.error.message).toMatch(/idempotencyKey is required/u);
+  });
+});
+
+describe('Software Wars public reads', () => {
+  it('returns the public launch status under the existing MCP read grant', async () => {
+    const env = { WARS_ENABLED: 'false' };
+    const { body } = await rpc(
+      'tools/call',
+      { name: 'get_software_wars_status', arguments: {} },
+      'alice.read.only',
+      env
+    );
+    const response = await dispatchWarsRequest({
+      request: new Request('https://learn.example/api/wars/status'),
+      path: '/wars/status',
+      env,
+      client: h.client,
+      json: Response.json,
+    });
+    const { data } = await response.json();
+    expect(data.enabled).toBe(false);
+    expect(body.result.structuredContent).toEqual(data);
+  });
+
+  it('shows only public rankings for the chosen mode and rejects invalid arguments', async () => {
+    h.database.exec(`INSERT INTO war_ratings
+      (id, user_id, mode, rating, ranked_matches, leaderboard_visible) VALUES
+      ('a', 'alice', 'blitz', 1500, 15, 1),
+      ('b', 'bob', 'blitz', 2100, 20, 0)`);
+    const response = await dispatchWarsRequest({
+      request: new Request('https://learn.example/api/wars/leaderboard/blitz?limit=1'),
+      path: '/wars/leaderboard/blitz',
+      env: {},
+      client: h.client,
+      json: Response.json,
+    });
+    const { data } = await response.json();
+    expect(data).toMatchObject([{ rank: 1, displayName: 'Alice' }]);
+    const blitz = await ok(
+      'get_software_wars_leaderboard',
+      { mode: 'blitz', limit: 1 },
+      'alice.read.only'
+    );
+    expect(blitz).toEqual({ mode: 'blitz', items: data, isError: false });
+    const tradeoff = await ok('get_software_wars_leaderboard', { mode: 'tradeoff' });
+    expect(tradeoff.items).toEqual([]);
+    const invalid = await call('get_software_wars_leaderboard', { mode: 'unknown' });
+    expect(invalid.error.code).toBe('invalid_input');
   });
 });
 
