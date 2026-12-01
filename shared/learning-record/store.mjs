@@ -2388,6 +2388,7 @@ export async function getHistory(db, userId, args) {
     ['kind', 'kind'],
     ['status', 'status'],
     ['courseId', 'course_id'],
+    ['title', 'title'],
   ]) {
     if (args[field]) {
       where.push(`${column} = ?`);

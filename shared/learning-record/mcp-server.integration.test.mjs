@@ -117,12 +117,25 @@ describe('MCP protocol and authorization', () => {
     expect(marked.onboardingRequired).toBe(true);
     expect((await ok('get_learning_profile', {}, 'alice.read.only')).onboardingRequired).toBe(true);
     expect((await ok('get_learning_profile', {}, 'bob.read.write')).onboardingRequired).toBe(false);
+    const otherPriority = await ok('get_daily_learning_priority', {}, 'bob.read.write');
+    expect(otherPriority.priority.kind).not.toBe('onboarding');
+    expect(otherPriority.priority).not.toHaveProperty('initialAssessment');
     const pending = await ok('get_daily_learning_priority', {}, 'alice.read.only');
     expect(pending.priority).toMatchObject({ kind: 'onboarding', lesson: null, session: null });
     expect(pending.priority.initialAssessment).toMatchObject({
       title: 'Initial engineering assessment',
       checks: (await ok('get_initial_assessment_plan', {}, 'alice.read.only')).checks,
     });
+    for (const check of pending.priority.initialAssessment.checks) {
+      expect(Object.keys(check).sort()).toEqual([
+        'areaId',
+        'assessedLevel',
+        'category',
+        'question',
+        'subject',
+        'topic',
+      ]);
+    }
     expect(pending.alternatives).toEqual([]);
     const override = await ok('override_daily_learning_priority', {
       chosen: { objective: 'Review an earlier lesson' },
@@ -132,6 +145,46 @@ describe('MCP protocol and authorization', () => {
     expect(override.priority.priority.kind).toBe('onboarding');
     expect((await ok('get_learning_history', {})).items).toEqual([]);
     expect((await ok('get_assessment_history', {})).items).toEqual([]);
+    expect((await ok('get_learning_profile', {})).version).toBe(marked.version);
+
+    const { title, checks } = pending.priority.initialAssessment;
+    const { session } = await ok('start_learning_session', {
+      title,
+      kind: 'practice',
+      startedAt: '2026-10-01T15:00:00.000Z',
+      idempotencyKey: 'onboarding-first-attempt',
+    });
+    await ok('start_learning_session', {
+      title: `${title} notes`,
+      kind: 'practice',
+      idempotencyKey: 'onboarding-first-unrelated-practice',
+    });
+    const { subject, question } = checks[0];
+    await ok('submit_assessment', {
+      subject,
+      question,
+      sessionId: session.id,
+      method: 'tradeoff-analysis',
+      response: 'At snapshot isolation each transaction updates a different row.',
+      evaluation: 'Identifies the race and its cause.',
+      outcome: 'needs-depth',
+      demonstratedLevel: 'intermediate',
+      idempotencyKey: 'onboarding-first-assessment',
+    });
+    const resumed = await ok('get_daily_learning_priority', {}, 'alice.read.only');
+    expect(resumed.priority).toMatchObject({
+      kind: 'onboarding',
+      session: { id: session.id, assessmentCount: 1 },
+      actionUrl: session.url,
+    });
+    expect(
+      (await ok('get_assessment_history', { sessionId: session.id }, 'alice.read.only')).items
+    ).toHaveLength(1);
+    await ok('complete_learning_session', {
+      sessionId: session.id,
+      idempotencyKey: 'onboarding-first-finish',
+    });
+    expect((await ok('get_daily_learning_priority', {})).priority.session).toBeNull();
     const cleared = await ok('update_learning_profile', {
       remove: { priorities: [ONBOARDING_PRIORITY] },
       expectedVersion: marked.version,

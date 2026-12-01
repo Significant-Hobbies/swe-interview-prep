@@ -15,6 +15,7 @@ import { CONCEPT_BY_ID, PRODUCT_ORIGIN, conceptSummary, conceptUrl } from './cur
 import { initialAssessmentPlan } from './initial-assessment.mjs';
 import { belowTarget, categoryOf, presentState, resolveSubject } from './knowledge.mjs';
 import {
+  getHistory,
   getOpenCourseSession,
   links,
   loadLessonReadings,
@@ -488,7 +489,15 @@ async function attachContinuation(value, inputs, ctx) {
   };
 }
 
-function onboardingPriority({ schemaVersion, generatedAt, signals }, initialAssessment) {
+async function onboardingPriority({ schemaVersion, generatedAt, signals }, states, ctx, now) {
+  const initialAssessment = initialAssessmentPlan(states, now);
+  const { items } = await getHistory(ctx.db, ctx.userId, {
+    kind: 'practice',
+    status: 'active',
+    title: initialAssessment.title,
+    limit: 1,
+  });
+  const session = items[0] ?? null;
   return {
     schemaVersion,
     generatedAt,
@@ -510,9 +519,9 @@ function onboardingPriority({ schemaVersion, generatedAt, signals }, initialAsse
       lesson: null,
       resource: null,
       probeFirst: null,
-      session: null,
+      session,
       deepLinks: {},
-      actionUrl: links.profile(),
+      actionUrl: session?.url ?? links.profile(),
       conceptUrl: null,
     },
   };
@@ -527,7 +536,7 @@ export async function adaptivePriority(ctx, { withOverride = true, onboardingFir
   ]);
   const selected = buildAdaptivePriority({ inputs, legacy: legacy.priority, now, override });
   if (onboardingFirst && inputs.profile.onboardingRequired) {
-    return onboardingPriority(selected, initialAssessmentPlan(inputs.states, now));
+    return onboardingPriority(selected, inputs.states, ctx, now);
   }
   const priority = await attachContinuation(selected.priority, inputs, ctx);
   return { ...selected, priority };
