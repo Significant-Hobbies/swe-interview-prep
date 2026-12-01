@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { ROADMAPS, sortedTracks } from '../data/learning-os';
@@ -52,6 +52,7 @@ export default function Onboarding() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [step, setStep] = useState(0);
+  const stageHeading = useRef<HTMLHeadingElement>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const [minutes, setMinutes] = useState<15 | 30 | 45 | 90>(45);
   const [experience, setExperience] = useState<ExperienceLevel>('mid');
@@ -71,6 +72,10 @@ export default function Onboarding() {
     )
   );
   const roadmapId = picked ?? matchedRoadmaps.values().next().value ?? DEFAULT_ONBOARDING_PATH_ID;
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    stageHeading.current?.focus({ preventScroll: true });
+  }, [step]);
 
   function setModality(key: keyof ModalityWeights, val: number) {
     setModalities((prev) => ({ ...prev, [key]: val }));
@@ -133,7 +138,11 @@ export default function Onboarding() {
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
             Step 2 · Course
           </p>
-          <h1 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
+          <h1
+            ref={stageHeading}
+            tabIndex={-1}
+            className="mt-3 text-3xl font-bold text-white outline-none sm:text-4xl"
+          >
             {activeCourse ? 'Continue your course' : 'Choose a roadmap to start from'}
           </h1>
           <p className="mt-3 max-w-prose text-sm text-white/50">
@@ -205,7 +214,11 @@ export default function Onboarding() {
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
             Step 1 · Focus
           </p>
-          <h1 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
+          <h1
+            ref={stageHeading}
+            tabIndex={-1}
+            className="mt-3 text-3xl font-bold text-white outline-none sm:text-4xl"
+          >
             What do you want to study?
           </h1>
           <p className="mt-3 text-sm text-white/50">
@@ -326,7 +339,13 @@ export default function Onboarding() {
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
             Step 3 · Mix
           </p>
-          <h1 className="mt-3 text-3xl font-bold text-white sm:text-4xl">Session balance.</h1>
+          <h1
+            ref={stageHeading}
+            tabIndex={-1}
+            className="mt-3 text-3xl font-bold text-white outline-none sm:text-4xl"
+          >
+            Session balance.
+          </h1>
           <p className="mt-3 text-sm text-white/50">
             Rough split for a typical {minutes}-minute day. Adjust anytime in Settings.
           </p>

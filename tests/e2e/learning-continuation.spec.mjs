@@ -59,7 +59,7 @@ test('onboarding picks a focus and starts a course shared with MCP', async ({
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(
       page.getByRole('heading', { name: 'Choose a roadmap to start from' })
-    ).toBeVisible();
+    ).toBeInViewport();
     await captureScreens('roadmap-choice');
     await page.getByRole('button', { name: /Probability & Statistics/ }).click();
     await page.getByRole('button', { name: 'Continue' }).click();
