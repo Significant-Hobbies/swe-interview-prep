@@ -45,7 +45,7 @@ for (const width of [390, 768, 1440]) {
         'Build a causal model of Tokenization.'
       );
       await expect(main.getByText('Evidence required', { exact: true })).toBeVisible();
-      await expect(main.getByRole('heading', { name: 'Supporting session map' })).toBeVisible();
+      await expect(main.getByRole('heading', { name: 'More for today' })).toBeVisible();
       await expect(page.getByRole('contentinfo')).toBeVisible();
       await page.waitForFunction(() =>
         Array.from(document.styleSheets).some(
@@ -120,7 +120,7 @@ for (const width of [390, 768, 1440]) {
       await page.goto('/dashboard');
       await clickNav(page, 'Learn');
       await expect(page).toHaveURL(/\/learn$/);
-      await expect(page.getByRole('link', { name: /All \d+ concepts/ })).toBeVisible();
+      await expect(page.getByRole('link', { name: /All \d+ topics/ })).toBeVisible();
       await page.getByRole('link', { name: 'Browse the complete catalogue' }).click();
       await expect(page).toHaveURL(/\/learn\/all$/);
       expect(verifyRequests).toEqual([]);

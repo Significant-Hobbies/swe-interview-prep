@@ -66,8 +66,8 @@ for (const width of [390, 768, 1440]) {
         await expect(page.getByRole('button', { name: 'Again', exact: true })).toHaveCount(0);
       }
       if (path.startsWith('/roadmaps/')) {
-        await expect(page.getByText('0/18 concepts mastered')).not.toBeVisible();
-        await expect(page.getByRole('img', { name: /roadmap graph/ })).toBeVisible();
+        await expect(page.getByText('0/18 topics mastered')).not.toBeVisible();
+        await expect(page.getByRole('img', { name: /course outline graph/ })).toBeVisible();
         await expect(page.getByText('Mastery unavailable', { exact: true })).toBeVisible();
       }
       if (path.startsWith('/projects/'))

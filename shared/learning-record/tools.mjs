@@ -39,10 +39,10 @@ import * as store from './store.mjs';
 
 const subject = s.object(
   {
-    conceptId: s.id('Curriculum concept id from search_curriculum.'),
-    domain: s.id('Curriculum track ID for a track-level subject.'),
+    conceptId: s.id('Built-in topic ID from search_curriculum.'),
+    domain: s.id('ID of a curriculum area from search_curriculum with kind "track".'),
     topic: s.text(200, {
-      description: 'Supplemental free-text subject, e.g. "CRDT tombstones".',
+      description: 'Additional topic as free text, e.g. "CRDT tombstones".',
     }),
   },
   [],

@@ -45,10 +45,10 @@ for (const width of [390, 768, 1440]) {
     await expect(page.getByRole('alert')).toContainText('Could not load concept mastery (503).', {
       timeout: 30000,
     });
-    await expect(page.getByText('concepts mastered', { exact: false })).toHaveCount(0);
+    await expect(page.getByText('topics mastered', { exact: false })).toHaveCount(0);
     failed = false;
     await page.getByRole('button', { name: 'Try again', exact: true }).click();
-    await expect(page.getByText('concepts mastered', { exact: false })).toBeVisible();
+    await expect(page.getByText('topics mastered', { exact: false })).toBeVisible();
     await expect(page.getByRole('alert')).toHaveCount(0);
     await expect(page.locator('studio-footer [data-footer-mode="compact"]')).toHaveCount(1);
     await expect(page.locator('studio-footer form, studio-footer textarea')).toHaveCount(0);

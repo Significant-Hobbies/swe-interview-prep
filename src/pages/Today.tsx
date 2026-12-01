@@ -243,7 +243,7 @@ export default function Today() {
         <section className="mt-8" aria-labelledby="session-map">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 id="session-map" className="text-sm font-semibold text-white">
-              Supporting session map
+              More for today
             </h2>
             <span className="text-xs text-white/60">
               Primary decision stays fixed until evidence changes
@@ -281,7 +281,7 @@ export default function Today() {
                   id="learning-now"
                   className="mt-2 text-2xl font-semibold tracking-tight text-white"
                 >
-                  {activeRoadmap?.title ?? 'Choose a roadmap'}
+                  {activeRoadmap?.title ?? 'Choose a course'}
                 </h2>
               </div>
               {activeRoadmap && (
@@ -289,7 +289,7 @@ export default function Today() {
                   to={`/roadmaps/${activeRoadmap.id}`}
                   className="inline-flex min-h-11 items-center gap-2 text-sm text-white/60 hover:text-white"
                 >
-                  View roadmap <ArrowRight className="h-4 w-4" />
+                  View course outline <ArrowRight className="h-4 w-4" />
                 </Link>
               )}
             </div>
@@ -297,20 +297,17 @@ export default function Today() {
             <div className="mt-6 grid gap-px overflow-hidden rounded-xl bg-white/[0.08] md:grid-cols-2">
               <DashboardStep
                 label="Learning now"
-                title={currentConcept?.name ?? 'No concept selected'}
-                detail={
-                  currentConcept?.description ?? 'Choose a roadmap to build your learning queue.'
-                }
+                title={currentConcept?.name ?? 'Choose a topic'}
+                detail={currentConcept?.description ?? 'Choose a course to find topics to study.'}
                 href={currentConcept ? `/concepts/${currentConcept.id}` : '/learn'}
-                action={currentConcept ? 'Continue' : 'Choose roadmap'}
+                action={currentConcept ? 'Continue' : 'Find a course'}
                 icon={BookOpen}
               />
               <DashboardStep
                 label="Next in learning"
-                title={nextConcept?.name ?? 'Roadmap checkpoint'}
+                title={nextConcept?.name ?? 'Next topic'}
                 detail={
-                  nextConcept?.description ??
-                  'Complete the current concept and the roadmap will advance automatically.'
+                  nextConcept?.description ?? 'Finish the current topic to see what comes next.'
                 }
                 href={
                   nextConcept
@@ -334,7 +331,7 @@ export default function Today() {
                   id="practice-now"
                   className="mt-2 text-2xl font-semibold tracking-tight text-white"
                 >
-                  Turn the concept into evidence.
+                  Practice what you learned.
                 </h2>
               </div>
               <Link
@@ -379,7 +376,7 @@ export default function Today() {
           >
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="text-sm text-white/55">Available roadmaps</p>
+                <p className="text-sm text-white/55">More courses</p>
                 <h2
                   id="available-paths"
                   className="mt-2 text-2xl font-semibold tracking-tight text-white"
@@ -391,7 +388,7 @@ export default function Today() {
                 to="/explore"
                 className="inline-flex min-h-11 items-center gap-2 text-sm text-white/60 hover:text-white"
               >
-                Browse all {ROADMAPS.length} roadmaps <ArrowRight className="h-4 w-4" />
+                Browse all {ROADMAPS.length} course outlines <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
             <div className="mt-5 divide-y divide-white/[0.08] border-y border-white/[0.08]">
@@ -439,7 +436,7 @@ export default function Today() {
                 </nav>
               ) : (
                 <p className="mt-4 text-sm text-white/50">
-                  Concepts, roadmaps, and practice problems you open will appear here.
+                  Topics, courses, and practice problems you open will appear here.
                 </p>
               )}
             </div>

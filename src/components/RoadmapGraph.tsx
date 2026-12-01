@@ -37,7 +37,7 @@ export function RoadmapGraph({ roadmap, mastery, masteryUnavailable = false }: R
         viewBox={`0 0 ${width} ${height}`}
         className="min-w-[640px] w-full"
         role="img"
-        aria-label={`${roadmap.title} roadmap graph`}
+        aria-label={`${roadmap.title} course outline graph`}
       >
         {roadmap.milestones.map((m, col) => {
           const x = GAP_X + col * (NODE_W + GAP_X) + NODE_W / 2;

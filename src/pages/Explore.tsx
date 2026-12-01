@@ -34,8 +34,9 @@ export default function Explore() {
           Explore everything.
         </h1>
         <p className="mt-4 max-w-prose text-sm text-white/50 sm:text-base">
-          {ROADMAPS.length} roadmaps · {CONCEPTS.length} concepts · {TRACKS.length} tracks ·{' '}
-          {EDITORIAL_DRILLS.length} editorial drills. No onboarding required — jump anywhere.
+          {ROADMAPS.length} course outlines · {CONCEPTS.length} topics across {TRACKS.length}{' '}
+          subjects · {EDITORIAL_DRILLS.length} editorial drills. No onboarding required — jump
+          anywhere.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
@@ -49,7 +50,7 @@ export default function Explore() {
             to="/learn/all"
             className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-black transition-all hover:bg-white/90"
           >
-            Search all concepts
+            Search all topics
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -59,25 +60,24 @@ export default function Explore() {
 
       <PlaygroundHero className="mt-10" />
 
-      <section className="mt-12" aria-label="Pack quality">
+      <section className="mt-12" aria-label="Study materials">
         <h2 className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
-          Concept study packs
+          Study materials
         </h2>
         <p className="mt-1 max-w-prose text-xs text-white/45">
-          Each concept pack is an array of resources — category, title, url. Filled external links
-          are industry-canonical only.
+          Find articles, videos, and other material by topic.
         </p>
         <div className="mt-4 rounded-xl border border-white/[0.08] bg-white/[0.02] px-4 py-4">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <span className="text-2xl font-semibold tabular-nums text-white">
               {packStats.averageItems.toFixed(1)}
-              <span className="text-base font-normal text-white/40"> avg items / concept</span>
+              <span className="text-base font-normal text-white/40"> avg items / topic</span>
             </span>
             <Link
               to="/learn/all"
               className="font-mono text-[11px] text-white/40 hover:text-white/65"
             >
-              Browse all concepts →
+              Browse all topics →
             </Link>
           </div>
           <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[10px] text-white/35">
@@ -116,7 +116,7 @@ export default function Explore() {
                       </Link>
                       <p className="mt-1 line-clamp-2 text-xs text-white/40">{r.goal}</p>
                       <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white/35">
-                        {r.milestones.length} milestones · {HORIZON_LABEL[r.horizon] ?? r.horizon}
+                        {HORIZON_LABEL[r.horizon] ?? r.horizon}
                       </p>
                     </div>
                     <div className="flex shrink-0 flex-wrap gap-2">
@@ -134,7 +134,7 @@ export default function Explore() {
                         to={`/roadmaps/${r.id}`}
                         className="rounded-full bg-white/10 px-3 py-1.5 font-mono text-[10px] text-white transition-colors hover:bg-white/15"
                       >
-                        Open roadmap
+                        View course outline
                       </Link>
                     </div>
                   </div>

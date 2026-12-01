@@ -136,8 +136,8 @@ function Overview() {
   return (
     <Shell eyebrow="Learning record" title={OVERVIEW_TITLE}>
       <p className="mt-4 max-w-2xl text-sm leading-6 text-white/55">
-        Continue a course here or in ChatGPT. Course sessions, saved readings and assessments use
-        the same record.
+        Continue a course here or in ChatGPT. Your study history, saved readings and assessments
+        appear here.
       </p>
       <Status loading={loading} error={error} signedIn={signedIn} />
       {data && <RecordOverview data={data} />}
@@ -177,16 +177,21 @@ function RecordOverview({ data }: { data: Json }) {
       <nav className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-white/50">
         {['profile', 'knowledge', 'courses', 'sessions', 'resources', 'gaps'].map((anchor) => (
           <a key={anchor} href={'#' + anchor} className="hover:text-white">
-            {anchor}
+            {anchor === 'sessions' ? 'study history' : anchor}
           </a>
         ))}
       </nav>
       <CoursesSection data={view} more={footers.courses} />
-      <Section id="sessions" title="Sessions" count={view.sessionsCount} footer={footers.sessions}>
+      <Section
+        id="sessions"
+        title="Study history"
+        count={view.sessionsCount}
+        footer={footers.sessions}
+      >
         {view.sessions.length ? (
           <SessionList sessions={view.sessions} />
         ) : (
-          <Empty>No sessions recorded yet.</Empty>
+          <Empty>No study history yet.</Empty>
         )}
       </Section>
       <ReadingLibrary initial={data.resources} />
@@ -218,7 +223,7 @@ function GapDetail({ id }: { id: string }) {
           <List title="Learning objectives" items={gap.learningObjectives} />
           <List title="Evidence" items={gap.evidence} />
           <List
-            title="Related concepts"
+            title="Related topics"
             items={[...gap.prerequisiteConceptIds, ...gap.relatedConceptIds]}
           />
         </>
@@ -251,11 +256,11 @@ function CourseDetail({ id }: { id: string }) {
             </ol>
           </Section>
           <List title="Supplemental objectives" items={course.supplementalObjectives} />
-          <Section id="sessions" title="Recent sessions" count={course.recentSessions.length}>
+          <Section id="sessions" title="Recent study" count={course.recentSessions.length}>
             {course.recentSessions.length ? (
               <SessionList sessions={course.recentSessions} />
             ) : (
-              <Empty>No sessions yet.</Empty>
+              <Empty>No study history yet.</Empty>
             )}
           </Section>
         </>
@@ -322,7 +327,7 @@ function CourseLessonActions({ course, lesson }: { course: Json; lesson: Json })
           course.activeSession
             ? {
                 href: recordHref('sessions', course.activeSession.id),
-                label: 'Resume session',
+                label: 'Continue studying',
               }
             : { courseId: course.id, lessonId: lesson.id, label: 'Start lesson' }
         }
@@ -335,7 +340,7 @@ function CourseLessonActions({ course, lesson }: { course: Json; lesson: Json })
             courseId: course.id,
             lessonId: lesson.id,
             startFresh: true,
-            label: 'Start a new session',
+            label: 'Start again',
           }}
         />
       )}
@@ -347,7 +352,7 @@ function SessionDetail({ id }: { id: string }) {
   const { data, loading, error, signedIn, refresh } = useLearningRecordView<Json>('session', id);
   const session = data?.session;
   return (
-    <Shell back eyebrow="Session" title={session?.title ?? 'Session'}>
+    <Shell back eyebrow="Study notes" title={session?.title ?? 'Study notes'}>
       <Status loading={loading} error={error} signedIn={signedIn} />
       {session && (
         <>
@@ -387,7 +392,7 @@ function SessionDetail({ id }: { id: string }) {
           )}
           <List title="Objectives" items={session.objectives} />
           <List
-            title="Concepts and topics"
+            title="Topics"
             items={[...session.concepts.map((concept: Json) => concept.name), ...session.topics]}
           />
           <List title="Questions" items={session.questions} />
@@ -532,7 +537,7 @@ function ResourceDetail({ id }: { id: string }) {
           {resource.summary && (
             <p className="mt-5 max-w-2xl text-sm leading-6 text-white/70">{resource.summary}</p>
           )}
-          <List title="Concepts and topics" items={[...resource.conceptIds, ...resource.topics]} />
+          <List title="Topics" items={[...resource.conceptIds, ...resource.topics]} />
           <Section id="sessions" title="Discussions" count={data.sessions.length}>
             {data.sessions.length ? (
               <SessionList sessions={data.sessions} />

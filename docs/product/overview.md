@@ -55,8 +55,8 @@ peer destination:
 
 | Tab | Role |
 | --- | --- |
-| Dashboard | Show one evidence-backed priority with recent work and roadmaps for context |
-| Learn | Browse tracks, roadmaps, and concepts |
+| Dashboard | Show one evidence-backed priority with recent work and course outlines for context |
+| Learn | Browse courses and topics |
 | Practice | The Playground workspace with a selector over the complete problem inventory |
 | Wars | One-minute MCQ battles and thirty-minute solo or matched engineering battles |
 
@@ -101,22 +101,9 @@ server-owned. Signup is therefore an upgrade for durable state, not a play gate.
 
 | Term | Meaning |
 | --- | --- |
-| Track | A broad curriculum area, such as Databases & Storage. Learners can select multiple tracks. |
-| Roadmap | A reusable sequence of milestones and concepts. A roadmap can span tracks. |
-| Milestone | A group of work within a roadmap with a shared goal. |
-| Course | A learner's plan for reaching an outcome, organized into lessons. A primary course can guide the daily priority. |
-| Lesson | A planned unit of work within a course, with an objective and any linked concepts or topics. |
-| Session | A sitting in which the learner studies or practices. A lesson can span several sessions. |
-| Concept | A canonical curriculum subject with a stable ID. Evidence about it carries across courses. |
-| Topic | A free-text subject that supplements the canonical concepts. |
-| Resource | Material to study, such as an article, paper, or repository. |
-| Drill | A focused exercise. |
-| Artifact | A deliverable that records applied work, such as code, a diagram, or a design document. |
-| Assessment | Recorded evidence of what a learner demonstrated. |
-| Review | A later check to practice retrieving or applying material. |
-
-The Learning Record API uses **subject** for a concept, topic, or track.
-The `domain` field identifies a track in a subject selector.
+| Course | An ordered plan for reaching a learning goal. Browse a course outline or continue your saved course. |
+| Lesson | One part of a course with a clear goal. You can finish it over several sittings. |
+| Topic | Something you learn or practice, such as idempotency. Your evidence about a topic can carry across courses. |
 
 ## Tracks
 

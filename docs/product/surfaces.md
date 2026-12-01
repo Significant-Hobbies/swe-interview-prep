@@ -226,6 +226,9 @@ The ChatGPT connection proxies to the product's native MCP server at
 `POST /api/mcp` ([ADR 0011](../architecture/decisions/0011-agent-writable-learning-record.md)).
 Use the [learning vocabulary](overview.md#learning-vocabulary) when describing
 curriculum and learner records.
+The API calls a public course outline a `roadmap`. A built-in topic is a
+`concept` and an additional topic is free text. The `domain` subject field
+selects a track, and `session` records one entry in study history.
 The product verifies the gateway's Auth0 token again, maps its Google subject
 to `users.google_id` and scopes every query to that learner. Read tools need
 `swe-interview-prep.read`; tools that change the record also need

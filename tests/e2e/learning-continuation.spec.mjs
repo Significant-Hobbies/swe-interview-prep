@@ -137,14 +137,14 @@ test('Dashboard, reading and MCP use the same course session', async ({ context,
     expect(session.id).toBe(sessionId);
     expect(h.count('learning_sessions')).toBe(1);
     await page.goto('/dashboard');
-    await expect(page.getByRole('link', { name: 'Resume session' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Continue studying' })).toBeVisible();
     await h.ok('update_learning_session', {
       sessionId,
       append: { nextSteps: ['Map the runtime first.', 'Trace the cancellation boundary.'] },
       idempotencyKey: 'browser-continuation-checkpoint',
     });
     await page.evaluate(() => window.dispatchEvent(new Event('focus')));
-    await expect(page.getByRole('link', { name: 'Resume session' })).toHaveAttribute(
+    await expect(page.getByRole('link', { name: 'Continue studying' })).toHaveAttribute(
       'href',
       `/record/sessions/${sessionId}`
     );
@@ -173,7 +173,7 @@ test('Dashboard, reading and MCP use the same course session', async ({ context,
     await expect(page.getByText('Web practice mastery', { exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Learning record', exact: true })).toBeVisible();
     await expect(
-      page.getByText('Sessions in progress', { exact: true }).locator('..').getByText('1')
+      page.getByText('Currently studying', { exact: true }).locator('..').getByText('1')
     ).toBeVisible();
     expect(h.count('concept_mastery')).toBe(0);
     priorityOffline = false;
