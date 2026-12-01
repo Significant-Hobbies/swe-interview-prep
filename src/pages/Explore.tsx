@@ -61,7 +61,7 @@ export default function Explore() {
 
       <section className="mt-12" aria-label="Pack quality">
         <h2 className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
-          S-tier topic packs
+          Concept study packs
         </h2>
         <p className="mt-1 max-w-prose text-xs text-white/45">
           Each concept pack is an array of resources — category, title, url. Filled external links

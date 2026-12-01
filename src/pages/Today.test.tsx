@@ -72,7 +72,7 @@ describe('Today daily priority', () => {
     vi.restoreAllMocks();
   });
 
-  it('answers what to learn before optional history and paths', async () => {
+  it('answers what to learn before optional history and roadmaps', async () => {
     drills = { [drill.id]: { attempts: 1, status: 'solved', lastCode: '' } };
     await act(async () => {
       root.render(
@@ -90,7 +90,7 @@ describe('Today daily priority', () => {
     expect(container.textContent).toContain('Evidence required');
     expect(container.textContent).toContain('45 min');
     expect(container.textContent!.indexOf('Why this wins today')).toBeLessThan(
-      container.textContent!.indexOf('Available paths')
+      container.textContent!.indexOf('Available roadmaps')
     );
     expect(container.querySelector('#learning-now')).toBeTruthy();
     expect(container.querySelector('#practice-now')).toBeTruthy();

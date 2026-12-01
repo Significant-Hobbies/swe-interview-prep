@@ -31,9 +31,7 @@ export default function PublicRoadmap() {
       </header>
 
       <main className="mx-auto max-w-5xl px-6 py-12">
-        <p className="font-mono text-[10px] uppercase tracking-widest text-white/40">
-          Learning path
-        </p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/40">Roadmap</p>
         <h1 className="mt-2 text-3xl font-bold">{roadmap.title}</h1>
         <p className="mt-3 max-w-2xl text-sm text-white/60">{roadmap.description}</p>
         <p className="mt-2 text-xs text-white/40">Goal: {roadmap.goal}</p>

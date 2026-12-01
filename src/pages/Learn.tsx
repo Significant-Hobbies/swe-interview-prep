@@ -73,13 +73,13 @@ export default function Learn() {
           Understand the system.
         </h1>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/60 sm:text-base">
-          Follow one path or search the complete library when you need something specific.
+          Follow a roadmap or search the complete curriculum for a specific concept.
         </p>
       </header>
 
       <section className="mt-10" aria-labelledby="learn-search-label">
         <label id="learn-search-label" htmlFor="learn-search" className="sr-only">
-          Search all concepts and learning paths
+          Search all concepts and roadmaps
         </label>
         <div className="flex min-h-14 items-center gap-3 rounded-lg border border-white/15 bg-white/[0.025] px-4 focus-within:border-white/30">
           <Search className="h-4 w-4 shrink-0 text-white/45" />
@@ -88,7 +88,7 @@ export default function Learn() {
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder={`Search ${CONCEPTS.length} concepts and ${ROADMAPS.length} paths`}
+            placeholder={`Search ${CONCEPTS.length} concepts and ${ROADMAPS.length} roadmaps`}
             className="min-w-0 flex-1 bg-transparent py-3 text-base text-white outline-none placeholder:text-white/40"
           />
           <Link
@@ -121,7 +121,7 @@ export default function Learn() {
                   >
                     <span className="min-w-0">
                       <span className="text-xs text-white/60">
-                        {result.kind === 'path' ? 'Path' : 'Concept'}
+                        {result.kind === 'path' ? 'Roadmap' : 'Concept'}
                       </span>
                       <span className="mt-1 block font-medium text-white">{result.title}</span>
                       <span className="mt-1 block truncate text-sm text-white/50">
@@ -208,7 +208,7 @@ export default function Learn() {
       <section className="mt-14 border-t border-white/[0.08] pt-8" aria-labelledby="active-path">
         <div className="flex flex-wrap items-start justify-between gap-6">
           <div className="max-w-2xl">
-            <p className="text-sm text-white/55">Active path</p>
+            <p className="text-sm text-white/55">Active roadmap</p>
             <h2 id="active-path" className="mt-2 text-2xl font-semibold tracking-tight text-white">
               {activeRoadmap.title}
             </h2>
@@ -239,7 +239,7 @@ export default function Learn() {
             </Link>
           </div>
         ) : (
-          <p className="mt-6 text-sm text-emerald-300">This path is complete.</p>
+          <p className="mt-6 text-sm text-emerald-300">This roadmap is complete.</p>
         )}
 
         <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm">
@@ -247,13 +247,13 @@ export default function Learn() {
             to={`/roadmaps/${activeRoadmap.id}`}
             className="inline-flex min-h-11 items-center gap-2 text-white/65 hover:text-white"
           >
-            View active path <ArrowRight className="h-4 w-4" />
+            View active roadmap <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
             to="/explore"
             className="inline-flex min-h-11 items-center gap-2 text-white/50 hover:text-white"
           >
-            Change path
+            Change roadmap
           </Link>
         </div>
       </section>
@@ -261,7 +261,7 @@ export default function Learn() {
       <section className="mt-12 border-t border-white/[0.08] pt-8" aria-labelledby="learn-domains">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-sm text-white/55">Browse by domain</p>
+            <p className="text-sm text-white/55">Roadmap groups</p>
             <h2
               id="learn-domains"
               className="mt-2 text-2xl font-semibold tracking-tight text-white"
@@ -273,7 +273,7 @@ export default function Learn() {
             to="/explore"
             className="inline-flex min-h-11 items-center gap-2 text-sm text-white/60 hover:text-white"
           >
-            Complete path catalogue <ArrowRight className="h-4 w-4" />
+            Complete roadmap catalogue <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
@@ -294,7 +294,7 @@ export default function Learn() {
               </span>
               <span className="text-sm text-white/50">{group.subtitle}</span>
               <span className="text-xs text-white/60">
-                {group.roadmapIds.length} path{group.roadmapIds.length === 1 ? '' : 's'}
+                {group.roadmapIds.length} roadmap{group.roadmapIds.length === 1 ? '' : 's'}
               </span>
             </Link>
           ))}
@@ -306,7 +306,7 @@ export default function Learn() {
           All {CONCEPTS.length} concepts
         </Link>
         <Link to="/explore" className="inline-flex min-h-11 items-center hover:text-white">
-          All {ROADMAPS.length} paths
+          All {ROADMAPS.length} roadmaps
         </Link>
         <Link
           to="/curriculum/"

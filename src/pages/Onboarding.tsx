@@ -88,10 +88,10 @@ export default function Onboarding() {
       {step === 0 && (
         <>
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
-            Step 1 · Path
+            Step 1 · Roadmap
           </p>
           <h1 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
-            Pick your primary path.
+            Pick your primary roadmap.
           </h1>
           <p className="mt-3 max-w-prose text-sm text-white/50">
             Optional — sizes Today&apos;s session to your schedule and picks a default roadmap. The

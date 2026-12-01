@@ -55,8 +55,8 @@ peer destination:
 
 | Tab | Role |
 | --- | --- |
-| Dashboard | Answer what to learn today with one evidence-backed priority; keep recent work and paths as supporting context |
-| Learn | Searchable high-level entry to concepts and learning paths |
+| Dashboard | Show one evidence-backed priority with recent work and roadmaps for context |
+| Learn | Browse tracks, roadmaps, and concepts |
 | Practice | The Playground workspace with a selector over the complete problem inventory |
 | Wars | One-minute MCQ battles and thirty-minute solo or matched engineering battles |
 
@@ -96,6 +96,27 @@ Monaco and Excalidraw tools, keeping notes, code, and diagrams together while
 making all three read-only at the freeze boundary. Competitive ratings, ranked
 answers, deadlines, challenge state, and live Tradeoff phases remain
 server-owned. Signup is therefore an upgrade for durable state, not a play gate.
+
+## Learning vocabulary
+
+| Term | Meaning |
+| --- | --- |
+| Track | A broad curriculum area, such as Databases & Storage. Learners can select multiple tracks. |
+| Roadmap | A reusable sequence of milestones and concepts. A roadmap can span tracks. |
+| Milestone | A group of work within a roadmap with a shared goal. |
+| Course | A learner's plan for reaching an outcome, organized into lessons. A primary course can guide the daily priority. |
+| Lesson | A planned unit of work within a course, with an objective and any linked concepts or topics. |
+| Session | A sitting in which the learner studies or practices. A lesson can span several sessions. |
+| Concept | A canonical curriculum subject with a stable ID. Evidence about it carries across courses. |
+| Topic | A free-text subject that supplements the canonical concepts. |
+| Resource | Material to study, such as an article, paper, or repository. |
+| Drill | A focused exercise. |
+| Artifact | A deliverable that records applied work, such as code, a diagram, or a design document. |
+| Assessment | Recorded evidence of what a learner demonstrated. |
+| Review | A later check to practice retrieving or applying material. |
+
+The Learning Record API uses **subject** for a concept, topic, or track.
+The `domain` field identifies a track in a subject selector.
 
 ## Tracks
 
