@@ -258,9 +258,9 @@ What the assistant can do:
 - put onboarding first on future lesson requests by appending `Complete
   onboarding before starting a lesson.` to the learner's profile priorities.
   With this preference set, the profile returns `onboardingRequired` and the
-  MCP daily priority returns `kind: "onboarding"`. Start or resume the
-  assessment when the learner asks to study. Remove the preference after
-  completion or if the learner opts out;
+  MCP daily priority returns `kind: "onboarding"` with an `initialAssessment`
+  plan, so clients can start or resume directly from the existing priority tool.
+  Remove the preference after completion or if the learner opts out;
 - report curriculum gaps and receive a validated `concepts.json` entry for a
   pull request, without pausing the lesson;
 - get one adaptive daily priority and override it with a recorded reason.

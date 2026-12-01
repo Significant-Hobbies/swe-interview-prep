@@ -12,6 +12,7 @@
  */
 import { loadDailyLearningProjection } from '../lib/daily-learning-projection.mjs';
 import { CONCEPT_BY_ID, PRODUCT_ORIGIN, conceptSummary, conceptUrl } from './curriculum.mjs';
+import { initialAssessmentPlan } from './initial-assessment.mjs';
 import { belowTarget, categoryOf, presentState, resolveSubject } from './knowledge.mjs';
 import {
   getOpenCourseSession,
@@ -487,7 +488,7 @@ async function attachContinuation(value, inputs, ctx) {
   };
 }
 
-function onboardingPriority({ schemaVersion, generatedAt, signals }) {
+function onboardingPriority({ schemaVersion, generatedAt, signals }, initialAssessment) {
   return {
     schemaVersion,
     generatedAt,
@@ -499,7 +500,8 @@ function onboardingPriority({ schemaVersion, generatedAt, signals }) {
       kind: 'onboarding',
       objective: 'Start or continue the initial assessment.',
       rationale: 'Your learning profile puts onboarding first.',
-      evidenceRequired: 'Call get_initial_assessment_plan and continue with the next topic check.',
+      evidenceRequired: 'Ask the next question in initialAssessment and record the actual answer.',
+      initialAssessment,
       minutes: signals.availableMinutes,
       concepts: [],
       topics: [],
@@ -524,7 +526,9 @@ export async function adaptivePriority(ctx, { withOverride = true, onboardingFir
     withOverride ? loadOverride(ctx.db, ctx.userId, now.toISOString().slice(0, 10)) : null,
   ]);
   const selected = buildAdaptivePriority({ inputs, legacy: legacy.priority, now, override });
-  if (onboardingFirst && inputs.profile.onboardingRequired) return onboardingPriority(selected);
+  if (onboardingFirst && inputs.profile.onboardingRequired) {
+    return onboardingPriority(selected, initialAssessmentPlan(inputs.states, now));
+  }
   const priority = await attachContinuation(selected.priority, inputs, ctx);
   return { ...selected, priority };
 }

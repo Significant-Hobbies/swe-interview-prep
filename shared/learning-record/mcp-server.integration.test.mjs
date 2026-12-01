@@ -119,6 +119,10 @@ describe('MCP protocol and authorization', () => {
     expect((await ok('get_learning_profile', {}, 'bob.read.write')).onboardingRequired).toBe(false);
     const pending = await ok('get_daily_learning_priority', {}, 'alice.read.only');
     expect(pending.priority).toMatchObject({ kind: 'onboarding', lesson: null, session: null });
+    expect(pending.priority.initialAssessment).toMatchObject({
+      title: 'Initial engineering assessment',
+      checks: (await ok('get_initial_assessment_plan', {}, 'alice.read.only')).checks,
+    });
     expect(pending.alternatives).toEqual([]);
     const override = await ok('override_daily_learning_priority', {
       chosen: { objective: 'Review an earlier lesson' },
