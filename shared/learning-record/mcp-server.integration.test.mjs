@@ -53,6 +53,7 @@ describe('MCP protocol and authorization', () => {
       'get_learning_progress',
       'get_software_wars_status',
       'get_software_wars_leaderboard',
+      'browse_scale_toolkit',
     ]) {
       expect(names).toContain(name);
     }
@@ -217,7 +218,20 @@ describe('MCP protocol and authorization', () => {
   });
 });
 
-describe('Software Wars public reads', () => {
+describe('Public simulator reference reads', () => {
+  it('browses Scale Workbench decisions under the existing read grant', async () => {
+    const catalog = await ok('browse_scale_toolkit', {}, 'alice.read.only');
+    expect(catalog.sourceUrl).toBe('https://learn.significanthobbies.com/play/scale');
+    expect(catalog.simulatedCosts).toBe(true);
+    expect(catalog.items).toHaveLength(17);
+    const edge = await ok('browse_scale_toolkit', { group: 'Edge' }, 'alice.read.only');
+    expect(edge.items.map(({ id }) => id)).toEqual(['cache', 'cdn', 'cache-scale']);
+    const pool = await ok('browse_scale_toolkit', { decisionId: 'pool' }, 'alice.read.only');
+    expect(pool.items).toMatchObject([{ id: 'pool', group: 'Compute', hours: 10, upfront: 70 }]);
+    const invalid = await call('browse_scale_toolkit', { group: 'unknown' }, 'alice.read.only');
+    expect(invalid.error.code).toBe('invalid_input');
+  });
+
   it('returns the public launch status under the existing MCP read grant', async () => {
     const env = { WARS_ENABLED: 'false' };
     const { body } = await rpc(

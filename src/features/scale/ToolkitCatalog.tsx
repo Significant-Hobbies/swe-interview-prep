@@ -1,3 +1,7 @@
+import {
+  SCALE_DECISION_GROUPS,
+  scaleDecisionGroup,
+} from '../../../shared/scale/decision-catalog.mjs';
 import { ToolLearning } from './LearningLinks';
 import { DECISIONS, available, cost, upgrade } from './game/model';
 import { complexity, prerequisite, projectHours } from './game/toolkit';
@@ -5,9 +9,6 @@ import type { Command, View } from './game/runtime';
 
 export function ToolkitCatalog({ view, send }: { view: View; send: (c: Command) => void }) {
   const a = view.architecture;
-  const groups = ['Compute', 'Data', 'Edge', 'Messaging', 'Reliability'];
-  const groupOf = (id: string, group?: string) =>
-    group ?? (['app', 'horizontal'].includes(id) ? 'Compute' : id === 'cache' ? 'Edge' : 'Data');
   return (
     <div className="toolkit-catalog">
       <p>
@@ -15,14 +16,17 @@ export function ToolkitCatalog({ view, send }: { view: View; send: (c: Command) 
         {complexity(a)}% to new engineering projects. Expand a category to compare costs and
         consequences.
       </p>
-      {groups.map((group) => (
+      {SCALE_DECISION_GROUPS.map((group) => (
         <details key={group} className="toolkit-group">
           <summary>
             {group}
-            <span>{DECISIONS.filter((d) => groupOf(d.id, d.group) === group).length} options</span>
+            <span>
+              {DECISIONS.filter((decision) => scaleDecisionGroup(decision) === group).length}{' '}
+              options
+            </span>
           </summary>
           <div className="project-catalog">
-            {DECISIONS.filter((d) => groupOf(d.id, d.group) === group).map((d) => {
+            {DECISIONS.filter((decision) => scaleDecisionGroup(decision) === group).map((d) => {
               const reason = prerequisite(a, d.id);
               const enabled = available(a, d.id);
               const stopped =
