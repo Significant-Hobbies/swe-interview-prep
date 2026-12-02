@@ -7,6 +7,11 @@ import {
   loadAttemptsProjection,
   loadDailyLearningProjection,
 } from '../lib/daily-learning-projection.mjs';
+import {
+  DECISIONS,
+  SCALE_DECISION_GROUPS,
+  scaleDecisionGroup,
+} from '../scale/decision-catalog.mjs';
 import { WAR_MODES } from '../software-wars/contracts.mjs';
 import { WarsRepository } from '../software-wars/repository.mjs';
 import { learningCheckFor } from './check-prompts.mjs';
@@ -371,6 +376,28 @@ const TOOLS = {
     handler: async ({ mode, limit }, { db, env }) => ({
       mode,
       items: await new WarsRepository(db, { env }).leaderboard(mode, limit),
+    }),
+  },
+  browse_scale_toolkit: {
+    title: 'Browse the Scale Workbench toolkit',
+    description:
+      'Read the simulator’s engineering decisions, tradeoffs, base engineering hours, and base setup costs. Filter by category or exact decision ID. Costs are simulation values.',
+    inputSchema: s.object({
+      group: s.enumOf(SCALE_DECISION_GROUPS, 'Toolkit category.'),
+      decisionId: s.id('Exact decision ID. Omit to browse the catalog.'),
+    }),
+    annotations: read,
+    handler: ({ group, decisionId }) => ({
+      sourceUrl: `${PRODUCT_ORIGIN}/play/scale`,
+      simulatedCosts: true,
+      items: DECISIONS.map((decision) => ({
+        ...decision,
+        group: scaleDecisionGroup(decision),
+      })).filter(
+        (decision) =>
+          (group === undefined || group === decision.group) &&
+          (decisionId === undefined || decisionId === decision.id)
+      ),
     }),
   },
   get_daily_learning_priority: {

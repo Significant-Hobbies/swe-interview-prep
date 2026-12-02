@@ -1,10 +1,10 @@
+import { DECISIONS, TOOLKIT } from '../../../../shared/scale/decision-catalog.mjs';
 import { campaignLoad, freshCampaign, validCampaign, type Campaign } from './campaign';
 import {
   extraAvailable,
   extraCost,
   extraUpgrade,
   validExtras,
-  TOOLKIT,
   type ExtraArchitecture,
   type ExtraUpgrade,
 } from './toolkit';
@@ -64,55 +64,7 @@ export interface Decision {
   benefit: string;
   tradeoff: string;
 }
-export const DECISIONS: Decision[] = [
-  {
-    id: 'database',
-    title: 'Upgrade MySQL',
-    subtitle: 'More room on one machine',
-    hours: 2,
-    upfront: 40,
-    benefit: 'Doubles concurrent database work. Useful for both reads and writes.',
-    tradeoff: 'Recurring cost grows faster than capacity. Write contention remains.',
-  },
-  {
-    id: 'index',
-    title: 'Optimize the query path',
-    subtitle: 'Do less work per request',
-    hours: 36,
-    upfront: 120,
-    benefit: 'Profiles and indexes the repeated read path. Largest benefit for read-heavy traffic.',
-    tradeoff: 'Takes engineering time. Index maintenance adds write work.',
-  },
-  {
-    id: 'cache',
-    title: 'Introduce Redis',
-    subtitle: 'Keep repeat reads off MySQL',
-    hours: 18,
-    upfront: 80,
-    benefit: 'Serves eligible repeat reads from memory. Warms gradually after deployment.',
-    tradeoff:
-      'Adds $180/mo. Low-cacheability workloads benefit less. Assumes eligible reads tolerate a 30-second TTL.',
-  },
-  {
-    id: 'app',
-    title: 'Upgrade the app server',
-    subtitle: 'More compute, same architecture',
-    hours: 1,
-    upfront: 20,
-    benefit: 'Doubles application concurrency without adding another service.',
-    tradeoff: 'Does not increase database capacity. Larger machines become expensive.',
-  },
-  {
-    id: 'horizontal',
-    title: 'Add an app instance',
-    subtitle: 'Spread requests across servers',
-    hours: 8,
-    upfront: 60,
-    benefit: 'Adds an application instance and a load balancer on the first rollout.',
-    tradeoff: 'Adds running cost. All instances still share the same database.',
-  },
-  ...TOOLKIT,
-];
+export { DECISIONS };
 export const WORKLOADS = {
   saas: {
     title: 'Tiny SaaS',
