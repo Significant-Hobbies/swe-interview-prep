@@ -974,23 +974,23 @@
     {
       "repoId": "vllm",
       "repoName": "vLLM",
-      "sectionId": "docs-features-speculative-decoding-readme-md",
+      "sectionId": "docs-features-speculative-decoding-readme-md-my-package-init-py-registered-as-a-vllm-general-plugins-entry-point-lossless-guarantees-of-speculative-decoding",
+      "title": "Lossless Guarantees of Speculative Decoding",
+      "snippet": "## Lossless guarantees of Speculative Decoding In vLLM, speculative decoding aims to enhance inference efficiency while maintaining accuracy. This section addresses the lossless guarantees of speculative decoding, breaking do…"
+    },
+    {
+      "repoId": "vllm",
+      "repoName": "vLLM",
+      "sectionId": "docs-features-speculative-decoding-readme-md-speculative-decoding-vllm-speculation-methods",
+      "title": "V Llm Speculation Methods",
+      "snippet": "…Speculation Methods vLLM supports a variety of methods of speculative decoding. Model-based methods such as EAGLE, MTP and draft models provide the best latency reduction, while simpler methods such as n-gram and suffix decoding provide modest speedups witho…"
+    },
+    {
+      "repoId": "vllm",
+      "repoName": "vLLM",
+      "sectionId": "docs-features-speculative-decoding-readme-md-speculative-decoding",
       "title": "Speculative Decoding",
       "snippet": "# Speculative Decoding This document shows how to use [Speculative Decoding](https://arxiv.org/pdf/2302.01318) with vLLM to reduce inter-token latency under medium-to-low QPS (queries per second), memo…"
-    },
-    {
-      "repoId": "vllm",
-      "repoName": "vLLM",
-      "sectionId": "docs-features-preload-md-node-r-4-local-gpus-speculative-decoding",
-      "title": "Speculative Decoding",
-      "snippet": "## Speculative decoding With MTP, EAGLE or EAGLE3 speculative decoding, `vllm preload` additionally starts a draft daemon group that caches the draft model. It uses its own cache key, Unix sockets (`*_d…"
-    },
-    {
-      "repoId": "vllm",
-      "repoName": "vLLM",
-      "sectionId": "docs-features-speculative-decoding-dynamic-speculative-decoding-md",
-      "title": "Dynamic Speculative Decoding",
-      "snippet": "# Dynamic Speculative Decoding ## Why is Dynamic SD needed? SD methods need to verify K tokens for each sequence during decoding. As BS increases, the effective BS becomes BS\\*K which increases the compute re…"
     }
   ],
   "gpu-utilization": [
