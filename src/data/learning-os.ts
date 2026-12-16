@@ -139,6 +139,7 @@ export interface Drill {
   difficulty: Difficulty;
   prompt: string;
   expectedOutput: string;
+  starterCode?: string;
   hints: string[];
   solutionNotes: string;
   /** Automated checks — editorial drills should include at least one. */

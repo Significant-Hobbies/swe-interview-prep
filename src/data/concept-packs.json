@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "generatedAt": "2026-08-19",
+  "generatedAt": "2026-12-16",
   "_meta": {
     "tier": "S",
     "optional": true,
@@ -2296,7 +2296,7 @@
         },
         {
           "category": "problem",
-          "title": "Pluggable pricing strategies",
+          "title": "Strategy Pattern Drill for Checkout Discounts",
           "url": "/drills/design-pricing-strategies"
         },
         {

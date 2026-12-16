@@ -5598,7 +5598,7 @@
     },
     {
       "id": "design-pricing-strategies",
-      "title": "Pluggable pricing strategies",
+      "title": "Strategy Pattern Drill for Checkout Discounts",
       "conceptId": "strategy-pattern",
       "type": "system-design-prompt",
       "difficulty": "intro",

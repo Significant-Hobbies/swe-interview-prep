@@ -319,7 +319,7 @@ export function ratingForSolve(
 function DrillWorkspace({ drillId }: { drillId: string }) {
   const drill = DRILL_BY_ID[drillId];
   const { user } = useAuth();
-  const { getDrill, setDrill } = useDrillStore();
+  const { drills, getDrill, setDrill } = useDrillStore();
   const { mastery, refresh, review } = useConceptMastery();
   const { mastery: rqMastery, review: reviewRq } = useReviewMastery();
   const logActivity = useActivityLogger();
@@ -332,7 +332,11 @@ function DrillWorkspace({ drillId }: { drillId: string }) {
   // An untouched editor follows asynchronously restored account progress.
   // Once edited, including an intentional empty draft, it belongs to the learner.
   const [draft, setCode] = useState<string | null>(null);
-  const code = draft ?? (entry.lastCode || STARTER.typescript);
+  // The default entry and a deliberately cleared saved answer both have lastCode=''.
+  const initialCode = drill?.starterCode
+    ? (drills[drillId]?.lastCode ?? drill.starterCode)
+    : entry.lastCode || STARTER.typescript;
+  const code = draft ?? initialCode;
   const [testMessage, setTestMessage] = useState<string | null>(null);
   // Post-solve Feynman flow: a skippable explain-back nudge that opens the gate.
   const [showExplainNudge, setShowExplainNudge] = useState(false);
@@ -433,6 +437,7 @@ function DrillWorkspace({ drillId }: { drillId: string }) {
   }
 
   function switchLanguage(lang: Language) {
+    if (drill.starterCode && lang === language) return;
     setLanguage(lang);
     const isStarter = !code.trim() || Object.values(STARTER).includes(code);
     if (isStarter) setCode(STARTER[lang]);

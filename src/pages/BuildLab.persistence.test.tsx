@@ -115,6 +115,62 @@ describe('drill grading and saved exercise resume', () => {
     vi.unstubAllGlobals();
   });
 
+  it('starts checkout practice with a blank, runnable outline and grades only the learner input', async () => {
+    await render('design-pricing-strategies');
+    const starter = editor().value;
+    expect(starter).toContain('function designOutline()');
+    const run = [...container.querySelectorAll('button')].find(
+      (button) => button.textContent?.trim() === 'Run'
+    )!;
+    await act(async () => click(run));
+    expect(container.textContent).toContain('Test 1 failed');
+    expect(container.textContent).not.toContain('is not defined');
+    let filled = starter;
+    for (const field of ['pricingInterface', 'strategies', 'runtimeSelection']) {
+      expect(starter).toContain(`${field}: ''`);
+      filled = filled.replace(
+        `${field}: ''`,
+        `${field}: 'Synthetic response for the ${field} field of this exercise'`
+      );
+    }
+    await act(async () => typeCode(editor(), filled));
+    await act(async () => click(run));
+    expect(container.textContent).toContain('All tests passed.');
+    expect(storage.has(STORE_KEYS.drills)).toBe(false);
+    expect(mastery.review).not.toHaveBeenCalled();
+  });
+
+  it.each(['', 'function solve() { return 7; }'])(
+    'preserves saved checkout code %j and a cleared draft',
+    async (lastCode) => {
+      const id = 'design-pricing-strategies';
+      await render(id);
+      await act(async () => typeCode(editor(), lastCode));
+      await act(async () =>
+        click(
+          [...container.querySelectorAll('button')].find(
+            (button) => button.textContent === 'Save attempt'
+          )!
+        )
+      );
+      await act(async () => root.unmount());
+      root = createRoot(container);
+      await render(id);
+      expect(editor().value).toBe(lastCode);
+      await act(async () => typeCode(editor(), 'draft'));
+      await act(async () => typeCode(editor(), ''));
+      await act(async () =>
+        click(
+          [...container.querySelectorAll('button')].find(
+            (button) => button.textContent === 'typescript'
+          )!
+        )
+      );
+      expect(editor().value).toBe('');
+      expect(JSON.parse(storage.get(STORE_KEYS.drills)!)[id].lastCode).toBe(lastCode);
+    }
+  );
+
   it('rejects a wrong solution, grades actual reference code, then restores saved completion after remount', async () => {
     await render();
     await act(async () => click(solve()));

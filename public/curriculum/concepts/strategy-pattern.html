@@ -62,7 +62,7 @@
     <section>
       <h2>How to study Strategy Pattern</h2>
       <p>Begin by restating the mental model in your own words, then connect it to a concrete system you have built or operated. Name the mechanism, the constraint it addresses, and the trade-off it introduces. Use Refactoring Guru — Strategy to check details, but close the source before writing your explanation. Retrieval is the learning step; rereading is only preparation.</p>
-      <p>Next, compare Strategy Pattern with the neighboring concepts in its roadmap. Ask what changes in correctness, latency, resource use, operability, and failure recovery. Complete Pluggable pricing strategies and preserve the command, input, output, and one failed attempt as evidence. Finish by explaining the idea without jargon to someone who has not studied the track.</p>
+      <p>Next, compare Strategy Pattern with the neighboring concepts in its roadmap. Ask what changes in correctness, latency, resource use, operability, and failure recovery. Complete Strategy Pattern Drill for Checkout Discounts and preserve the command, input, output, and one failed attempt as evidence. Finish by explaining the idea without jargon to someone who has not studied the track.</p>
     </section>
 
     <section>
@@ -87,9 +87,9 @@
     <section>
       <h2>Practice and explain it back</h2>
       <div class="practice-card">
-          <h3>Pluggable pricing strategies</h3>
-          <p>Design a checkout system where pricing strategy is swappable: flat, percentage-off, BOGO, member-tier. Each strategy is a class with the same price(cart) signature.</p>
-          <p><strong>Expected evidence:</strong> Interface + 4 concrete strategies + how the cart picks one at runtime.</p>
+          <h3>Strategy Pattern Drill for Checkout Discounts</h3>
+          <p>Design a checkout using the Strategy pattern. Give fixed, percentage, buy-one-get-one and member discounts the same price(cart) interface.</p>
+          <p><strong>Expected evidence:</strong> Describe the shared interface, the four strategy classes and how the cart picks one at runtime. The check covers the outline, not design quality.</p>
           <a href="/curriculum/drills/design-pricing-strategies">Read the practice brief</a> · <a href="/drills/design-pricing-strategies">Open the interactive drill →</a>
         </div>
       <h3>Review prompts</h3><ul><li>Strategy pattern versus a switch statement — what concretely changes?</li></ul>

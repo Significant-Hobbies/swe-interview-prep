@@ -3,25 +3,25 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Pluggable pricing strategies | SWE Prep</title>
-    <meta name="description" content="Design a checkout system where pricing strategy is swappable: flat, percentage-off, BOGO, member-tier. Each strategy is a class with the same price(cart)…">
-    <meta name="ai-summary" content="Design a checkout system where pricing strategy is swappable: flat, percentage-off, BOGO, member-tier. Each strategy is a class with the same price(cart)…">
+    <title>Strategy Pattern Drill for Checkout Discounts | SWE Prep</title>
+    <meta name="description" content="Design a checkout using the Strategy pattern. Give fixed, percentage, buy-one-get-one and member discounts the same price(cart) interface.">
+    <meta name="ai-summary" content="Design a checkout using the Strategy pattern. Give fixed, percentage, buy-one-get-one and member discounts the same price(cart) interface.">
     <link rel="alternate" type="text/markdown" href="https://learn.significanthobbies.com/curriculum/drills/design-pricing-strategies.md">
     <link rel="canonical" href="https://learn.significanthobbies.com/curriculum/drills/design-pricing-strategies">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="SWE Interview Prep">
-    <meta property="og:title" content="Pluggable pricing strategies | SWE Prep">
-    <meta property="og:description" content="Design a checkout system where pricing strategy is swappable: flat, percentage-off, BOGO, member-tier. Each strategy is a class with the same price(cart)…">
+    <meta property="og:title" content="Strategy Pattern Drill for Checkout Discounts | SWE Prep">
+    <meta property="og:description" content="Design a checkout using the Strategy pattern. Give fixed, percentage, buy-one-get-one and member discounts the same price(cart) interface.">
     <meta property="og:url" content="https://learn.significanthobbies.com/curriculum/drills/design-pricing-strategies">
     <meta property="og:image" content="https://learn.significanthobbies.com/og-image.svg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Pluggable pricing strategies | SWE Prep">
-    <meta name="twitter:description" content="Design a checkout system where pricing strategy is swappable: flat, percentage-off, BOGO, member-tier. Each strategy is a class with the same price(cart)…">
+    <meta name="twitter:title" content="Strategy Pattern Drill for Checkout Discounts | SWE Prep">
+    <meta name="twitter:description" content="Design a checkout using the Strategy pattern. Give fixed, percentage, buy-one-get-one and member discounts the same price(cart) interface.">
     <meta name="twitter:image" content="https://learn.significanthobbies.com/og-image.svg">
     <link rel="stylesheet" href="/curriculum/styles.css">
     <link rel="stylesheet" href="/footer.css">
     <script type="module" src="/footer.js"></script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Pluggable pricing strategies","description":"Design a checkout system where pricing strategy is swappable: flat, percentage-off, BOGO, member-tier. Each strategy is a class with the same price(cart) signature.","url":"https://learn.significanthobbies.com/curriculum/drills/design-pricing-strategies","educationalLevel":"intro","learningResourceType":"Practice exercise","teaches":"Strategy Pattern","isPartOf":{"@type":"CollectionPage","name":"SWE Prep practice briefs","url":"https://learn.significanthobbies.com/curriculum/drills/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Strategy Pattern Drill for Checkout Discounts","description":"Design a checkout using the Strategy pattern. Give fixed, percentage, buy-one-get-one and member discounts the same price(cart) interface.","url":"https://learn.significanthobbies.com/curriculum/drills/design-pricing-strategies","educationalLevel":"intro","learningResourceType":"Practice exercise","teaches":"Strategy Pattern","isPartOf":{"@type":"CollectionPage","name":"SWE Prep practice briefs","url":"https://learn.significanthobbies.com/curriculum/drills/"}}</script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -50,13 +50,13 @@
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/curriculum/">Curriculum</a><span aria-hidden="true">/</span><a href="/curriculum/concepts/strategy-pattern">Strategy Pattern</a></nav>
       <article>
       <p class="eyebrow">intro practice · system design prompt</p>
-      <h1>Pluggable pricing strategies</h1>
-      <p class="lede drill-prompt">Design a checkout system where pricing strategy is swappable: flat, percentage-off, BOGO, member-tier. Each strategy is a class with the same price(cart) signature.</p>
+      <h1>Strategy Pattern Drill for Checkout Discounts</h1>
+      <p class="lede drill-prompt">Design a checkout using the Strategy pattern. Give fixed, percentage, buy-one-get-one and member discounts the same price(cart) interface.</p>
+      <p class="cta"><a href="/drills/design-pricing-strategies">Try this drill in the practice workspace →</a></p>
       <section><h2>The mechanism</h2><p>The strategy pattern lets you swap an algorithm at runtime by hiding it behind a common interface. The caller does not know (or care) which version is used. Reach for it when &quot;the same operation has many implementations&quot; — pricing rules, sort orders, routing strategies.</p>
         <p><a href="/curriculum/concepts/strategy-pattern">Study Strategy Pattern</a></p>
       </section>
-      <section><h2>Expected evidence</h2><pre>Interface + 4 concrete strategies + how the cart picks one at runtime.</pre></section>
-      <p class="cta"><a href="/drills/design-pricing-strategies">Try this drill in the practice workspace →</a></p>
+      <section><h2>Expected evidence</h2><pre>Describe the shared interface, the four strategy classes and how the cart picks one at runtime. The check covers the outline, not design quality.</pre></section>
       <details class="practice-card"><summary>Hints when you need them</summary><ul><li>Inject the strategy; do not let cart code know its type.</li><li>Compose strategies for stacked discounts.</li></ul></details>
 
       <section><h2>Check the sources</h2><ul><li><a href="https://refactoring.guru/design-patterns/strategy" rel="noreferrer">Refactoring Guru — Strategy</a></li></ul></section>
