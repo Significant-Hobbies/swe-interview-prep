@@ -18,6 +18,22 @@ const concepts = (conceptsData as { concepts: { id: string }[] }).concepts;
 const roadmaps = (roadmapsData as { roadmaps: { id: string }[] }).roadmaps;
 
 describe('public curriculum publication', () => {
+  it('identifies the checkout design exercise and leads directly to its workspace', () => {
+    const id = 'design-pricing-strategies';
+    const brief = drillsData.drills.find((item) => item.id === id)!;
+    const base = resolve(root, 'public/curriculum/drills', id);
+    const html = readFileSync(`${base}.html`, 'utf8');
+    expect(brief.title).toMatch(/Strategy Pattern.*Checkout Discounts/i);
+    expect(html).toContain(`<title>${brief.title} | SWE Prep</title>`);
+    expect(html).toContain(`<meta name="description" content="${brief.prompt}">`);
+    expect(html).toContain(`<meta property="og:title" content="${brief.title} | SWE Prep">`);
+    const action = `href="/drills/${id}"`;
+    expect(html.split(action)).toHaveLength(2);
+    expect(html.indexOf(action)).toBeLessThan(html.indexOf('<h2>The mechanism</h2>'));
+    expect(readFileSync(`${base}.md`, 'utf8')).toContain(brief.title);
+    expect(catalog.drills.find((item) => item.id === id)?.title).toBe(brief.title);
+  });
+
   it('publishes every canonical track, roadmap, and concept', () => {
     expect(manifest.counts.tracks).toBe(TRACKS.length);
     expect(manifest.counts.roadmaps).toBe(roadmaps.length);

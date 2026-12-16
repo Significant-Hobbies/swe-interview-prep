@@ -2,7 +2,7 @@
 
 > A personal learning OS that turns software-engineering interview study into retained, artifact-backed understanding.
 
-Generated: 2026-11-08
+Generated: 2026-12-16
 
 ---
 <!-- source: https://learn.significanthobbies.com/ -->
@@ -3037,7 +3037,7 @@ Canonical: https://learn.significanthobbies.com/curriculum/drills/
 - [Kth largest element with a heap](https://learn.significanthobbies.com/curriculum/drills/kth-largest-heap)
 - [Design a parking lot](https://learn.significanthobbies.com/curriculum/drills/design-parking-lot)
 - [Design a vending machine](https://learn.significanthobbies.com/curriculum/drills/design-vending-machine)
-- [Pluggable pricing strategies](https://learn.significanthobbies.com/curriculum/drills/design-pricing-strategies)
+- [Strategy Pattern Drill for Checkout Discounts](https://learn.significanthobbies.com/curriculum/drills/design-pricing-strategies)
 - [In-process pub/sub bus](https://learn.significanthobbies.com/curriculum/drills/design-pub-sub-bus)
 - [Notification factory](https://learn.significanthobbies.com/curriculum/drills/design-notification-factory)
 - [Coffee-shop order decorator](https://learn.significanthobbies.com/curriculum/drills/design-coffee-decorator)

@@ -703,12 +703,13 @@
     },
     {
       "id": "design-pricing-strategies",
-      "title": "Pluggable pricing strategies",
+      "title": "Strategy Pattern Drill for Checkout Discounts",
       "conceptId": "strategy-pattern",
       "type": "system-design-prompt",
       "difficulty": "intro",
-      "prompt": "Design a checkout system where pricing strategy is swappable: flat, percentage-off, BOGO, member-tier. Each strategy is a class with the same price(cart) signature.",
-      "expectedOutput": "Interface + 4 concrete strategies + how the cart picks one at runtime.",
+      "prompt": "Design a checkout using the Strategy pattern. Give fixed, percentage, buy-one-get-one and member discounts the same price(cart) interface.",
+      "expectedOutput": "Describe the shared interface, the four strategy classes and how the cart picks one at runtime. The check covers the outline, not design quality.",
+      "starterCode": "// Give each field a different answer of at least 6 words and 40 characters.\nfunction designOutline() {\n  return {\n    pricingInterface: '',\n    strategies: '',\n    runtimeSelection: '',\n  };\n}\n",
       "hints": [
         "Inject the strategy; do not let cart code know its type.",
         "Compose strategies for stacked discounts."

@@ -21,11 +21,11 @@ The strategy pattern lets you swap an algorithm at runtime by hiding it behind a
 
 ## Practice
 
-### Pluggable pricing strategies
+### Strategy Pattern Drill for Checkout Discounts
 
-Design a checkout system where pricing strategy is swappable: flat, percentage-off, BOGO, member-tier. Each strategy is a class with the same price(cart) signature.
+Design a checkout using the Strategy pattern. Give fixed, percentage, buy-one-get-one and member discounts the same price(cart) interface.
 
-**Expected evidence:** Interface + 4 concrete strategies + how the cart picks one at runtime.
+**Expected evidence:** Describe the shared interface, the four strategy classes and how the cart picks one at runtime. The check covers the outline, not design quality.
 
 ## Review prompts
 

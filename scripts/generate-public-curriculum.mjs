@@ -435,6 +435,7 @@ function drillPage(drill) {
   const related = DRILLS.filter(
     (item) => item.conceptId === drill.conceptId && item.id !== drill.id
   );
+  const practice = `<p class="cta"><a href="/drills/${escapeHtml(drill.id)}">Try this drill in the practice workspace →</a></p>`;
   return page({
     title: drill.title,
     description: drill.prompt,
@@ -444,12 +445,11 @@ function drillPage(drill) {
     body: `<article>
       <p class="eyebrow">${escapeHtml(drill.difficulty)} practice · ${escapeHtml(drill.type.replaceAll('-', ' '))}</p>
       <h1>${escapeHtml(drill.title)}</h1>
-      <p class="lede drill-prompt">${escapeHtml(drill.prompt)}</p>
+      <p class="lede drill-prompt">${escapeHtml(drill.prompt)}</p>${drill.starterCode ? `\n      ${practice}` : ''}
       <section><h2>The mechanism</h2><p>${escapeHtml(concept.mentalModel)}</p>
         <p><a href="${conceptUrl(concept.id)}">Study ${escapeHtml(concept.name)}</a></p>
       </section>
-      <section><h2>Expected evidence</h2><pre>${escapeHtml(drill.expectedOutput)}</pre></section>
-      <p class="cta"><a href="/drills/${escapeHtml(drill.id)}">Try this drill in the practice workspace →</a></p>
+      <section><h2>Expected evidence</h2><pre>${escapeHtml(drill.expectedOutput)}</pre></section>${drill.starterCode ? '' : `\n      ${practice}`}
       ${drill.hints.length ? `<details class="practice-card"><summary>Hints when you need them</summary><ul>${drill.hints.map((hint) => `<li>${escapeHtml(hint)}</li>`).join('')}</ul></details>` : ''}
       ${concept.commonMistakes?.length ? `<section><h2>Watch for these mistakes</h2><ul>${concept.commonMistakes.map((mistake) => `<li>${escapeHtml(mistake)}</li>`).join('')}</ul></section>` : ''}
       ${concept.resources?.length ? `<section><h2>Check the sources</h2><ul>${concept.resources.map((resource) => `<li><a href="${escapeHtml(resource.url)}" rel="noreferrer">${escapeHtml(resource.title)}</a></li>`).join('')}</ul></section>` : ''}
