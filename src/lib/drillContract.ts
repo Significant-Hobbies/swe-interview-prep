@@ -261,3 +261,25 @@ export function drillContract(testCases: DrillTestCase[] | undefined): DrillCont
 
   return { required, calls };
 }
+
+// Read only the catalog's fixed outline contract. Never evaluate a test to
+// build the editor or insert arbitrary expressions into a learner's draft.
+export function outlineStarter(tests: DrillTestCase[] | undefined): string | undefined {
+  if (tests?.length !== 1) return;
+  const match =
+    /^console\.log\(validateOutline\(designOutline\(\), (\["[a-zA-Z][a-zA-Z0-9_]*"(?:,"[a-zA-Z][a-zA-Z0-9_]*")*\])\)\);$/.exec(
+      tests[0].run
+    );
+  if (!match) return;
+  const keys: string[] = JSON.parse(match[1]);
+  if (new Set(keys).size !== keys.length) return;
+  return [
+    '// Give each field a different answer of at least 6 words and 40 characters.',
+    'function designOutline() {',
+    '  return {',
+    ...keys.map((key) => `    ${key}: '',`),
+    '  };',
+    '}',
+    '',
+  ].join('\n');
+}

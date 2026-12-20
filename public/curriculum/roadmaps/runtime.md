@@ -27,6 +27,8 @@ Concepts the later milestones depend on. Without these the planner cannot serve 
 
 
 
+
+
 ## Milestone 2: Phase 0-1 — Five-job model + execution
 
 Frame what every runtime does. Tier ladders: interpreter, baseline JIT, optimising JIT, deopt.
@@ -38,11 +40,15 @@ Frame what every runtime does. Tier ladders: interpreter, baseline JIT, optimisi
 
 
 
+
+
 ## Milestone 3: Phase 2 — Memory & GC
 
 Allocation, escape analysis, generational/concurrent/pauseless collectors, read/write barriers.
 
 ### Concepts
+
+
 
 
 
@@ -58,6 +64,8 @@ Cooperative vs preemptive, async runtimes, fibers, work-stealing, goroutine + BE
 
 
 
+
+
 ## Milestone 5: Phase 4 — Isolation
 
 Process, thread, V8 isolate, Wasm sandbox, Firecracker, gVisor.
@@ -65,6 +73,8 @@ Process, thread, V8 isolate, Wasm sandbox, Firecracker, gVisor.
 ### Concepts
 
 - [Distributed Infra](https://learn.significanthobbies.com/curriculum/concepts/distributed-infra) — Service discovery, orchestration.
+
+
 
 
 
@@ -78,11 +88,15 @@ Sampling profilers, JFR, async-profiler, Go pprof, eBPF runtime hooks.
 
 
 
+
+
 ## Milestone 7: Phase 6 — Language runtimes deep-dive
 
 Pick at least one outside your comfort zone: JVM, Go, BEAM, V8, or .NET CLR.
 
 ### Concepts
+
+
 
 
 
@@ -98,6 +112,8 @@ vLLM PagedAttention, SGLang RadixAttention, llama.cpp, TensorRT-LLM, continuous 
 
 
 
+
+
 ## Milestone 9: Phase 8 — Edge & serverless runtimes
 
 Workers, Deno, Bun, wasmtime, Firecracker — cold start, isolate startup, multi-tenant scheduling.
@@ -106,6 +122,8 @@ Workers, Deno, Bun, wasmtime, Firecracker — cold start, isolate startup, multi
 
 - [Distributed Infra](https://learn.significanthobbies.com/curriculum/concepts/distributed-infra) — Service discovery, orchestration.
 - [Load Balancing](https://learn.significanthobbies.com/curriculum/concepts/load-balancing) — L4/L7, consistent hashing, health checks.
+
+
 
 
 

@@ -37,6 +37,25 @@ Concepts the later milestones depend on. Without these the planner cannot serve 
 - [Top-k Vector Search](https://learn.significanthobbies.com/curriculum/concepts/topk-vector-search) — Returning the k nearest vectors to a query, exact or approximate.
 - [Brute-Force Vector DB](https://learn.significanthobbies.com/curriculum/concepts/brute-force-vector-db) — Exact nearest-neighbour search by scanning every vector — the correctness baseline.
 
+### Practice drills
+
+- [Dot product and matmul shapes](https://learn.significanthobbies.com/curriculum/drills/ml-dot-matmul-shapes)
+- [Apply Bayes' rule](https://learn.significanthobbies.com/curriculum/drills/conditional-probability-bayes)
+- [Summarize a small dataset](https://learn.significanthobbies.com/curriculum/drills/summarize-dataset-stats)
+- [Log-sum-exp without overflow](https://learn.significanthobbies.com/curriculum/drills/logsumexp-stable)
+- [Size a write-heavy service](https://learn.significanthobbies.com/curriculum/drills/size-a-write-heavy-service)
+- [Split functional from non-functional](https://learn.significanthobbies.com/curriculum/drills/classify-requirements)
+- [Embed a corpus and search it](https://learn.significanthobbies.com/curriculum/drills/embed-and-search)
+- [Idempotent POST retry](https://learn.significanthobbies.com/curriculum/drills/http-idempotent-retry)
+- [Schema-constrained extraction](https://learn.significanthobbies.com/curriculum/drills/structured-extraction)
+- [Build a search tokenizer](https://learn.significanthobbies.com/curriculum/drills/build-tokenizer)
+- [Build a tool-calling loop](https://learn.significanthobbies.com/curriculum/drills/build-tool-loop)
+- [Implement similarity metrics](https://learn.significanthobbies.com/curriculum/drills/implement-similarity-metrics)
+- [Build an inverted index](https://learn.significanthobbies.com/curriculum/drills/build-inverted-index)
+- [Calculate a TF-IDF score by hand](https://learn.significanthobbies.com/curriculum/drills/calculate-tfidf)
+- [Top-k with a bounded heap](https://learn.significanthobbies.com/curriculum/drills/implement-topk-heap)
+- [Build a brute-force vector index](https://learn.significanthobbies.com/curriculum/drills/build-brute-force-index)
+
 
 
 ## Milestone 2: Q1 — Retrieval and vector foundations
@@ -50,6 +69,8 @@ Complete the 90-day AI search/infra roadmap.
 - [HNSW](https://learn.significanthobbies.com/curriculum/concepts/hnsw) — Hierarchical Navigable Small World graphs — the dominant ANN index.
 - [Metadata Filtering](https://learn.significanthobbies.com/curriculum/concepts/metadata-filtering) — Combining vector search with structured predicates (tenant, date, tags).
 - [RAG](https://learn.significanthobbies.com/curriculum/concepts/rag) — Retrieval-Augmented Generation: ground an LLM answer in retrieved context.
+
+
 
 ### Build evidence
 
@@ -69,6 +90,12 @@ API platform strength: keys, limits, idempotency, queues, observability.
 - [Idempotency](https://learn.significanthobbies.com/curriculum/concepts/idempotency) — Idempotency keys and dedup windows for safe retries of mutations.
 - [Retries & DLQ](https://learn.significanthobbies.com/curriculum/concepts/retries-dlq) — Backoff + jitter, poison messages, dead-letter queues.
 - [Observability](https://learn.significanthobbies.com/curriculum/concepts/monitoring-analytics) — Metrics, logs, traces, context propagation, semantic conventions, sampling, collectors, and telemetry pipelines.
+
+### Practice drills
+
+- [Implement a token-bucket rate limiter](https://learn.significanthobbies.com/curriculum/drills/implement-token-bucket)
+- [Implement idempotency keys](https://learn.significanthobbies.com/curriculum/drills/implement-idempotency-key)
+- [Implement backoff with jitter](https://learn.significanthobbies.com/curriculum/drills/implement-backoff-jitter)
 
 ### Build evidence
 
@@ -90,6 +117,11 @@ Build the storage foundations behind a Turbopuffer-class system.
 - [Object Storage](https://learn.significanthobbies.com/curriculum/concepts/object-storage) — S3-style blob storage: cheap, durable, high-latency, immutable objects.
 - [Columnar Storage](https://learn.significanthobbies.com/curriculum/concepts/columnar-storage) — Column-oriented layout for analytics: compression and vectorized scans.
 
+### Practice drills
+
+- [Build a write-ahead log](https://learn.significanthobbies.com/curriculum/drills/build-wal)
+- [Build a memtable + SSTable flush](https://learn.significanthobbies.com/curriculum/drills/build-memtable-sstable)
+
 ### Build evidence
 
 - **Toy write-ahead log** — An append-only WAL with crash recovery.
@@ -106,6 +138,11 @@ Turn the depth into architecture-level design and a real prototype.
 - [RAG System Design](https://learn.significanthobbies.com/curriculum/concepts/rag-system-design) — Architecting a production RAG system: ingestion, retrieval, generation, evals.
 - [Model Routing](https://learn.significanthobbies.com/curriculum/concepts/model-routing) — Sending each request to the cheapest model that can handle it.
 - [Agent Loops](https://learn.significanthobbies.com/curriculum/concepts/agent-loops) — The plan → act → observe loop, with memory and stopping conditions.
+
+### Practice drills
+
+- [Build a tool-calling loop](https://learn.significanthobbies.com/curriculum/drills/build-tool-loop)
+- [Build an LLM eval](https://learn.significanthobbies.com/curriculum/drills/build-llm-eval)
 
 ### Build evidence
 

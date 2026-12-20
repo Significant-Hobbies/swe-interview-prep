@@ -33,6 +33,21 @@ The pattern recognition that unlocks 30%+ of interview problems.
 - [Sliding Window](https://learn.significanthobbies.com/curriculum/concepts/sliding-window) — Variable/fixed window over sequences.
 - [Intervals](https://learn.significanthobbies.com/curriculum/concepts/intervals) — Merge, overlap, sweep line.
 
+### Practice drills
+
+- [Solve a divide-and-conquer recurrence](https://learn.significanthobbies.com/curriculum/drills/recurrence-depth)
+- [k-th smallest by quickselect](https://learn.significanthobbies.com/curriculum/drills/kth-smallest-quickselect)
+- [Answer range-sum queries in O(1)](https://learn.significanthobbies.com/curriculum/drills/range-sum-queries)
+- [Next greater element](https://learn.significanthobbies.com/curriculum/drills/next-greater-element)
+- [Rabin-Karp substring search](https://learn.significanthobbies.com/curriculum/drills/rolling-hash-search)
+- [Total weight of a minimum spanning tree](https://learn.significanthobbies.com/curriculum/drills/kruskal-mst-weight)
+- [Amortised growth of a dynamic array](https://learn.significanthobbies.com/curriculum/drills/analyse-amortised-growth)
+- [Stable sort by one key](https://learn.significanthobbies.com/curriculum/drills/stable-sort-by-key)
+- [Two Sum with a hash map](https://learn.significanthobbies.com/curriculum/drills/two-sum-hashmap)
+- [Valid palindrome with two pointers](https://learn.significanthobbies.com/curriculum/drills/valid-palindrome-two-pointers)
+- [Longest substring without repeats](https://learn.significanthobbies.com/curriculum/drills/longest-substring-sliding-window)
+- [Merge overlapping intervals](https://learn.significanthobbies.com/curriculum/drills/merge-intervals)
+
 
 
 ## Milestone 2: Days 6-10 — Linear structures
@@ -47,6 +62,8 @@ Stack, linked list, math/geometry — the bread-and-butter scaffolds.
 
 
 
+
+
 ## Milestone 3: Days 11-16 — Trees & heaps
 
 Recursive thinking and priority-queue patterns.
@@ -56,6 +73,11 @@ Recursive thinking and priority-queue patterns.
 - [Trees](https://learn.significanthobbies.com/curriculum/concepts/trees) — Binary trees, BSTs, DFS/BFS.
 - [Trie](https://learn.significanthobbies.com/curriculum/concepts/tries) — Prefix trees.
 - [Heap / Priority Queue](https://learn.significanthobbies.com/curriculum/concepts/heap) — Top-k, k-way merge, scheduling.
+
+### Practice drills
+
+- [Binary tree level-order traversal](https://learn.significanthobbies.com/curriculum/drills/level-order-traversal)
+- [Kth largest element with a heap](https://learn.significanthobbies.com/curriculum/drills/kth-largest-heap)
 
 
 
@@ -67,6 +89,10 @@ Two of the highest-leverage problem-solving frames.
 
 - [Binary Search](https://learn.significanthobbies.com/curriculum/concepts/binary-search) — Halving sorted search space, predicate search.
 - [Greedy](https://learn.significanthobbies.com/curriculum/concepts/greedy) — Local-optimal-as-global proofs.
+
+### Practice drills
+
+- [Search in a rotated sorted array](https://learn.significanthobbies.com/curriculum/drills/search-rotated-array)
 
 
 
@@ -81,6 +107,10 @@ Traversal, shortest-path, union-find, backtracking — the harder half of any in
 - [Shortest Path](https://learn.significanthobbies.com/curriculum/concepts/shortest-path) — Dijkstra, Bellman-Ford, A*.
 - [Union-Find](https://learn.significanthobbies.com/curriculum/concepts/union-find) — Disjoint set, path compression.
 
+### Practice drills
+
+- [Number of islands](https://learn.significanthobbies.com/curriculum/drills/number-of-islands)
+
 
 
 ## Milestone 6: Days 28-30 — DP & bit tricks
@@ -92,3 +122,7 @@ The "hardest" categories — 1D/2D DP and bit manipulation.
 - [1D DP](https://learn.significanthobbies.com/curriculum/concepts/dp-1d) — Linear state recurrences.
 - [2D DP](https://learn.significanthobbies.com/curriculum/concepts/dp-2d) — Grid DP, edit distance, knapsack.
 - [Bit Manipulation](https://learn.significanthobbies.com/curriculum/concepts/bit-manipulation) — Bitwise ops, masks, XOR tricks.
+
+### Practice drills
+
+- [House robber (1D DP)](https://learn.significanthobbies.com/curriculum/drills/house-robber-dp)

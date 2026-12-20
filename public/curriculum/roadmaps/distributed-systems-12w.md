@@ -30,6 +30,18 @@ Build the domain vocabulary and explain the core mechanisms from first principle
 - [Sharding](https://learn.significanthobbies.com/curriculum/concepts/sharding) — Range/hash/geo partitioning.
 - [CAP & Consistency Models](https://learn.significanthobbies.com/curriculum/concepts/cap-theorem) — Strong/eventual/causal, PACELC.
 
+### Practice drills
+
+- [Idempotent POST retry](https://learn.significanthobbies.com/curriculum/drills/http-idempotent-retry)
+- [Implement idempotency keys](https://learn.significanthobbies.com/curriculum/drills/implement-idempotency-key)
+- [L7 load balancer](https://learn.significanthobbies.com/curriculum/drills/design-load-balancer)
+- [Consistent-hash key router](https://learn.significanthobbies.com/curriculum/drills/design-consistent-hashing)
+- [Exponential backoff with full jitter](https://learn.significanthobbies.com/curriculum/drills/backoff-with-jitter)
+- [Leader election walkthrough](https://learn.significanthobbies.com/curriculum/drills/design-leader-election)
+- [Read-your-writes under lag](https://learn.significanthobbies.com/curriculum/drills/replication-lag-read)
+- [Pick a shard key](https://learn.significanthobbies.com/curriculum/drills/shard-key-choice)
+- [CAP under partition](https://learn.significanthobbies.com/curriculum/drills/cap-partition-choice)
+
 
 
 ## Milestone 2: Weeks 5-8 — Production systems and trade-offs
@@ -43,6 +55,13 @@ Design the production path, including resource, scale, safety, and operability t
 - [Caching](https://learn.significanthobbies.com/curriculum/concepts/caching) — Cache-aside, write-through, eviction policies.
 - [Real-time Systems](https://learn.significanthobbies.com/curriculum/concepts/messaging-realtime) — WebSockets, server-sent events, presence, synchronization, ordering, reconnects, optimistic UI, and conflict handling.
 
+### Practice drills
+
+- [Queue backpressure](https://learn.significanthobbies.com/curriculum/drills/queue-backpressure)
+- [Design exercise: Event Streaming & Kafka](https://learn.significanthobbies.com/curriculum/drills/practice-event-streaming-kafka)
+- [Cache stampede](https://learn.significanthobbies.com/curriculum/drills/cache-stampede)
+- [Realtime chat system](https://learn.significanthobbies.com/curriculum/drills/design-chat-system)
+
 
 
 ## Milestone 3: Weeks 9-12 — Reliability, verification, and synthesis
@@ -54,6 +73,12 @@ Test failure modes, measure outcomes, and ship the synthesis artifact.
 - [Distributed Infra](https://learn.significanthobbies.com/curriculum/concepts/distributed-infra) — Service discovery, orchestration.
 - [Distributed Workflows & Temporal](https://learn.significanthobbies.com/curriculum/concepts/distributed-workflows-temporal) — Durable execution, event histories, deterministic replay, activities, retries, timers, and long-running workflows.
 - [Distributed Failure Recovery](https://learn.significanthobbies.com/curriculum/concepts/distributed-failure-recovery) — Partial failure, timeouts, retries, deduplication, fencing, repair, anti-entropy, and disaster recovery.
+
+### Practice drills
+
+- [Distributed rate limiter](https://learn.significanthobbies.com/curriculum/drills/design-rate-limiter)
+- [Design exercise: Distributed Workflows & Temporal](https://learn.significanthobbies.com/curriculum/drills/practice-distributed-workflows-temporal)
+- [Design exercise: Distributed Failure Recovery](https://learn.significanthobbies.com/curriculum/drills/practice-distributed-failure-recovery)
 
 ### Build evidence
 

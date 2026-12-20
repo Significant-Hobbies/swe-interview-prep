@@ -26,6 +26,14 @@ Build the domain vocabulary and explain the core mechanisms from first principle
 - [Compute, Memory & Storage Hierarchy](https://learn.significanthobbies.com/curriculum/concepts/compute-memory-storage-hierarchy) — CPU caches, NUMA, DRAM, GPU memory, NVMe, object storage, and the movement costs between them.
 - [Operating System Mechanics](https://learn.significanthobbies.com/curriculum/concepts/operating-system-mechanics) — Processes, threads, virtual memory, scheduling, filesystems, syscalls, and kernel boundaries.
 
+### Practice drills
+
+- [Design a parking lot](https://learn.significanthobbies.com/curriculum/drills/design-parking-lot)
+- [Encode a binary compatibility fixture](https://learn.significanthobbies.com/curriculum/drills/practice-data-representation)
+- [Trace a program into process memory](https://learn.significanthobbies.com/curriculum/drills/practice-program-memory-model)
+- [Design exercise: Compute, Memory & Storage Hierarchy](https://learn.significanthobbies.com/curriculum/drills/practice-compute-memory-storage-hierarchy)
+- [Design exercise: Operating System Mechanics](https://learn.significanthobbies.com/curriculum/drills/practice-operating-system-mechanics)
+
 
 
 ## Milestone 2: Weeks 5-8 — Production systems and trade-offs
@@ -37,6 +45,11 @@ Design the production path, including resource, scale, safety, and operability t
 - [Network Protocol Engineering](https://learn.significanthobbies.com/curriculum/concepts/network-protocol-engineering) — Packet flow across Ethernet, IP, TCP/QUIC, TLS, DNS, HTTP, load balancers, and application protocols.
 - [Concurrency Design](https://learn.significanthobbies.com/curriculum/concepts/concurrency-design) — Thread-safety, locks, producer-consumer.
 
+### Practice drills
+
+- [Design exercise: Network Protocol Engineering](https://learn.significanthobbies.com/curriculum/drills/practice-network-protocol-engineering)
+- [Concurrent bank transfers](https://learn.significanthobbies.com/curriculum/drills/design-bank-account-locking)
+
 
 
 ## Milestone 3: Weeks 9-12 — Reliability, verification, and synthesis
@@ -47,6 +60,11 @@ Test failure modes, measure outcomes, and ship the synthesis artifact.
 
 - [Runtime & Performance Engineering](https://learn.significanthobbies.com/curriculum/concepts/runtime-performance-engineering) — Profiling, allocation, JIT/AOT execution, garbage collection, scheduling, contention, and tail latency.
 - [Security & Isolation Boundaries](https://learn.significanthobbies.com/curriculum/concepts/security-isolation-boundaries) — Threat models, least privilege, capabilities, process and VM isolation, side channels, and secure defaults.
+
+### Practice drills
+
+- [Design exercise: Runtime & Performance Engineering](https://learn.significanthobbies.com/curriculum/drills/practice-runtime-performance-engineering)
+- [Design exercise: Security & Isolation Boundaries](https://learn.significanthobbies.com/curriculum/drills/practice-security-isolation-boundaries)
 
 ### Build evidence
 

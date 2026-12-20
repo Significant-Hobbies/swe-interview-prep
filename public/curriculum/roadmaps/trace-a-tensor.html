@@ -51,6 +51,7 @@
       <article>
     <p class="eyebrow">30d roadmap · 4 milestones</p>
     <h1>Trace a Tensor</h1>
+
     <p class="lede">A compact AI-systems synthesis path. Four milestones connect the work expressed by a model to the machine and serving layers that execute it, ending in a measured bottleneck diagnosis and defended optimization.</p>
     <p><strong>Outcome:</strong> Follow one model workload from representation and gradients to memory, kernels, scheduling, and serving economics.</p>
     <div class="pills"><span>Systems Foundations</span><span>AI Systems</span><span>Inference &amp; Serving</span></div>
@@ -68,6 +69,7 @@
           <p>Explain how values become tensors and how a forward computation creates the work required by backpropagation.</p>
           <h4>Concepts</h4>
           <ul class="link-list"><li><a href="/curriculum/concepts/data-representation">Data Representation</a></li><li><a href="/curriculum/concepts/ml-backprop">Backpropagation</a></li></ul>
+          <h4>Practice drills</h4><ul class="link-list"><li><a href="/curriculum/drills/practice-data-representation">Encode a binary compatibility fixture</a></li><li><a href="/curriculum/drills/ml-chain-rule-gate">Chain rule on a tiny graph</a></li></ul>
 
         </article><article class="milestone">
           <p class="eyebrow">Milestone 2</p>
@@ -75,6 +77,7 @@
           <p>Locate tensor data across the memory hierarchy and profile the runtime before choosing an optimization.</p>
           <h4>Concepts</h4>
           <ul class="link-list"><li><a href="/curriculum/concepts/compute-memory-storage-hierarchy">Compute, Memory &amp; Storage Hierarchy</a></li><li><a href="/curriculum/concepts/runtime-performance-engineering">Runtime &amp; Performance Engineering</a></li><li><a href="/curriculum/concepts/inference-hardware">Inference Hardware</a></li><li><a href="/curriculum/concepts/gpu-utilization">GPU Utilization</a></li></ul>
+          <h4>Practice drills</h4><ul class="link-list"><li><a href="/curriculum/drills/practice-compute-memory-storage-hierarchy">Design exercise: Compute, Memory &amp; Storage Hierarchy</a></li><li><a href="/curriculum/drills/practice-runtime-performance-engineering">Design exercise: Runtime &amp; Performance Engineering</a></li><li><a href="/curriculum/drills/practice-inference-hardware">Design exercise: Inference Hardware</a></li><li><a href="/curriculum/drills/practice-gpu-utilization">Design exercise: GPU Utilization</a></li></ul>
 
         </article><article class="milestone">
           <p class="eyebrow">Milestone 3</p>
@@ -82,6 +85,7 @@
           <p>Reduce data movement or numerical work with hardware-aware kernels and model representation changes while preserving quality.</p>
           <h4>Concepts</h4>
           <ul class="link-list"><li><a href="/curriculum/concepts/flashattention-kernels">FlashAttention &amp; Attention Kernels</a></li><li><a href="/curriculum/concepts/model-quantization">Model Quantization</a></li></ul>
+          <h4>Practice drills</h4><ul class="link-list"><li><a href="/curriculum/drills/practice-flashattention-kernels">Design exercise: FlashAttention &amp; Attention Kernels</a></li><li><a href="/curriculum/drills/practice-model-quantization">Design exercise: Model Quantization</a></li></ul>
 
         </article><article class="milestone">
           <p class="eyebrow">Milestone 4</p>
@@ -89,6 +93,7 @@
           <p>Connect engine scheduling to latency, throughput, utilization, quality, and cost, then defend the measured system.</p>
           <h4>Concepts</h4>
           <ul class="link-list"><li><a href="/curriculum/concepts/inference-engines">vLLM &amp; Inference Engines</a></li><li><a href="/curriculum/concepts/continuous-batching">Continuous Batching</a></li><li><a href="/curriculum/concepts/inference-cost-latency">Inference Cost &amp; Latency Optimization</a></li></ul>
+          <h4>Practice drills</h4><ul class="link-list"><li><a href="/curriculum/drills/practice-inference-engines">Design exercise: vLLM &amp; Inference Engines</a></li><li><a href="/curriculum/drills/practice-continuous-batching">Design exercise: Continuous Batching</a></li><li><a href="/curriculum/drills/practice-inference-cost-latency">Design exercise: Inference Cost &amp; Latency Optimization</a></li></ul>
           <h4>Build evidence</h4><ul><li><strong>Trace a Tensor: Diagnose and Optimize One Workload</strong> — Trace one tensor-producing model operation from its numerical representation and computation graph through memory movement, kernel execution, engine scheduling, and request-level serving. Build or precisely model a reproducible workload, identify its dominant bottleneck, apply one justified optimization, and defend the resulting quality, latency, resource, and cost trade-offs.</li></ul>
         </article>
     </section>

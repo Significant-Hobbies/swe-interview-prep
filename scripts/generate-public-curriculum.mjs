@@ -611,11 +611,21 @@ function trackPage(track) {
   });
 }
 
+function milestoneDrills(milestone) {
+  return milestone.drills.map((id) => {
+    const drill = drillsById.get(id);
+    if (!drill) throw new Error(`Unknown roadmap drill: ${id}`);
+    return drill;
+  });
+}
+
 function roadmapPage(roadmap) {
+  const isHld = roadmap.id === 'hld-practice';
   const tracks = roadmap.tracks.map((id) => tracksById.get(id)).filter(Boolean);
   const body = `<article>
     <p class="eyebrow">${escapeHtml(roadmap.horizon)} roadmap · ${roadmap.milestones.length} milestones</p>
     <h1>${escapeHtml(roadmap.title)}</h1>
+    ${isHld ? `<p><a href="${drillUrl('design-load-balancer')}">Design a load balancer →</a> Choose how to route requests and explain what happens when a server fails.</p>` : ''}
     <p class="lede">${escapeHtml(roadmap.description)}</p>
     <p><strong>Outcome:</strong> ${escapeHtml(roadmap.goal)}</p>
     ${tagPills(tracks.map((track) => track.title))}
@@ -632,6 +642,7 @@ function roadmapPage(roadmap) {
       ${roadmap.milestones
         .map((milestone, index) => {
           const concepts = milestone.concepts.map((id) => conceptsById.get(id)).filter(Boolean);
+          const drills = milestoneDrills(milestone);
           const artifacts = milestone.artifacts.map((id) => artifactsById.get(id)).filter(Boolean);
           return `<article class="milestone">
           <p class="eyebrow">Milestone ${index + 1}</p>
@@ -643,6 +654,7 @@ function roadmapPage(roadmap) {
             (item) => conceptUrl(item.id),
             (item) => item.name
           )}
+          ${drills.length ? `<h4>Practice drills</h4>${linkList(drills, (item) => drillUrl(item.id))}` : ''}
           ${
             artifacts.length
               ? `<h4>Build evidence</h4><ul>${artifacts
@@ -663,7 +675,7 @@ function roadmapPage(roadmap) {
   </article>`;
 
   return page({
-    title: roadmap.title,
+    title: isHld ? 'HLD Practice — 30-Day System Design Roadmap' : roadmap.title,
     description: roadmap.description,
     path: roadmapUrl(roadmap.id),
     type: 'roadmap',
@@ -1631,6 +1643,7 @@ function roadmapMarkdown(roadmap) {
     .map((milestone, index) => {
       const concepts = milestone.concepts.map((id) => conceptsById.get(id)).filter(Boolean);
       const artifacts = milestone.artifacts.map((id) => artifactsById.get(id)).filter(Boolean);
+      const drills = milestoneDrills(milestone);
       return `## Milestone ${index + 1}: ${milestone.title}
 
 ${plainText(milestone.goal)}
@@ -1638,6 +1651,8 @@ ${plainText(milestone.goal)}
 ### Concepts
 
 ${concepts.map((concept) => `- [${concept.name}](${absolute(conceptUrl(concept.id))}) — ${plainText(concept.description)}`).join('\n')}
+
+${drills.length ? `### Practice drills\n\n${drills.map((drill) => `- [${drill.title}](${absolute(drillUrl(drill.id))})`).join('\n')}` : ''}
 
 ${artifacts.length ? `### Build evidence\n\n${artifacts.map((artifact) => `- **${artifact.title}** — ${plainText(artifact.description)}`).join('\n')}` : ''}`;
     })

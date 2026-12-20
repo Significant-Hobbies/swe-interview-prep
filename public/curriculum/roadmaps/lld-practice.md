@@ -25,6 +25,13 @@ State, behaviour, extension points. The vocabulary every LLD problem reaches for
 - [Factory & Creational](https://learn.significanthobbies.com/curriculum/concepts/factory-creational) — Abstract factory, builder, singleton.
 - [Strategy Pattern](https://learn.significanthobbies.com/curriculum/concepts/strategy-pattern) — Interchangeable algorithms.
 
+### Practice drills
+
+- [Design a parking lot](https://learn.significanthobbies.com/curriculum/drills/design-parking-lot)
+- [Design a vending machine](https://learn.significanthobbies.com/curriculum/drills/design-vending-machine)
+- [Notification factory](https://learn.significanthobbies.com/curriculum/drills/design-notification-factory)
+- [Strategy Pattern Drill for Checkout Discounts](https://learn.significanthobbies.com/curriculum/drills/design-pricing-strategies)
+
 
 
 ## Milestone 2: Days 8-18 — Patterns in practice
@@ -37,6 +44,12 @@ The handful of patterns that earn their weight in real interviews.
 - [Decorator & Structural](https://learn.significanthobbies.com/curriculum/concepts/decorator-structural) — Decorator, adapter, composite.
 - [Command & Chain](https://learn.significanthobbies.com/curriculum/concepts/command-chain) — Command, undo, chain of responsibility.
 
+### Practice drills
+
+- [In-process pub/sub bus](https://learn.significanthobbies.com/curriculum/drills/design-pub-sub-bus)
+- [Coffee-shop order decorator](https://learn.significanthobbies.com/curriculum/drills/design-coffee-decorator)
+- [Undo / redo stack](https://learn.significanthobbies.com/curriculum/drills/design-undo-redo)
+
 
 
 ## Milestone 3: Days 19-30 — Applied designs
@@ -48,3 +61,9 @@ Take the patterns into full design problems with concurrency and inventory edge 
 - [Concurrency Design](https://learn.significanthobbies.com/curriculum/concepts/concurrency-design) — Thread-safety, locks, producer-consumer.
 - [Booking & Inventory](https://learn.significanthobbies.com/curriculum/concepts/booking-inventory) — Reservation, hold-confirm, optimistic locking.
 - [Game/Simulation Design](https://learn.significanthobbies.com/curriculum/concepts/game-design) — Turn engines, board state, rules.
+
+### Practice drills
+
+- [Concurrent bank transfers](https://learn.significanthobbies.com/curriculum/drills/design-bank-account-locking)
+- [Hotel booking system](https://learn.significanthobbies.com/curriculum/drills/design-hotel-booking)
+- [Realtime game server](https://learn.significanthobbies.com/curriculum/drills/design-online-game-server)

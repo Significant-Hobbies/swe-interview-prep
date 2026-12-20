@@ -51,6 +51,7 @@
       <article>
     <p class="eyebrow">12mo roadmap · 13 milestones</p>
     <h1>The Software Engineering Landscape (2026)</h1>
+
     <p class="lede">Companion to docs/learning/swe-landscape.md. One milestone per domain, each a link hub to canonical sources. Pick 2-3 milestones to go deep on; treat the rest as vocabulary.</p>
     <p><strong>Outcome:</strong> Get a working mental model of every major systems-software domain — LLMs, DBs, streaming, game engines, containers, browsers, compilers, OS, networking, distributed, build, crypto.</p>
     <div class="pills"><span>System Design</span><span>Databases &amp; Storage</span><span>AI Systems</span><span>Backend</span></div>
@@ -68,6 +69,7 @@
           <p>Concepts the later milestones depend on. Without these the planner cannot serve the rest of this roadmap.</p>
           <h4>Concepts</h4>
           <ul class="link-list"><li><a href="/curriculum/concepts/caching">Caching</a></li><li><a href="/curriculum/concepts/cdn-edge-delivery">CDN &amp; Edge Delivery</a></li><li><a href="/curriculum/concepts/pagination">Pagination</a></li><li><a href="/curriculum/concepts/queueing-theory">Queueing Theory</a></li><li><a href="/curriculum/concepts/transaction-processing">Transaction Processing</a></li><li><a href="/curriculum/concepts/isolation-levels">Isolation Levels &amp; MVCC</a></li><li><a href="/curriculum/concepts/retries-and-circuit-breakers">Retries &amp; Circuit Breakers</a></li><li><a href="/curriculum/concepts/web-security-basics">Web Security Basics</a></li><li><a href="/curriculum/concepts/capacity-estimation">Capacity Estimation</a></li><li><a href="/curriculum/concepts/requirements-scoping">Requirements Scoping</a></li><li><a href="/curriculum/concepts/ml-lora">LoRA &amp; PEFT</a></li><li><a href="/curriculum/concepts/api-design">API Design</a></li><li><a href="/curriculum/concepts/consistent-hashing">Consistent Hashing</a></li><li><a href="/curriculum/concepts/descriptive-statistics">Descriptive Statistics</a></li><li><a href="/curriculum/concepts/embeddings">Embeddings</a></li><li><a href="/curriculum/concepts/idempotency">Idempotency</a></li><li><a href="/curriculum/concepts/ml-multi-head">Multi-Head Attention</a></li><li><a href="/curriculum/concepts/ml-tokenization">Tokenization (LLM)</a></li><li><a href="/curriculum/concepts/ml-training">Training &amp; Debugging</a></li><li><a href="/curriculum/concepts/object-modeling">Object Modeling</a></li><li><a href="/curriculum/concepts/probability-fundamentals">Probability Fundamentals</a></li><li><a href="/curriculum/concepts/structured-outputs">Structured Outputs</a></li><li><a href="/curriculum/concepts/ml-checkpointing">Checkpointing</a></li><li><a href="/curriculum/concepts/ml-math">ML Math Foundations</a></li><li><a href="/curriculum/concepts/ml-softmax-xent">Softmax &amp; Cross-Entropy</a></li><li><a href="/curriculum/concepts/ml-gradient-descent">Gradient Descent</a></li><li><a href="/curriculum/concepts/ml-language-modeling">Language Modeling</a></li><li><a href="/curriculum/concepts/ml-backprop">Backpropagation</a></li><li><a href="/curriculum/concepts/ml-embeddings">Embeddings (Transformer)</a></li><li><a href="/curriculum/concepts/ml-adamw">AdamW Optimizer</a></li></ul>
+          <h4>Practice drills</h4><ul class="link-list"><li><a href="/curriculum/drills/cache-stampede">Cache stampede</a></li><li><a href="/curriculum/drills/cache-key-and-ttl">Decide the edge cache key</a></li><li><a href="/curriculum/drills/keyset-pagination">Cursor pagination that survives inserts</a></li><li><a href="/curriculum/drills/utilisation-latency-curve">Latency against utilisation</a></li><li><a href="/curriculum/drills/practice-transaction-processing">Design exercise: Transaction Processing</a></li><li><a href="/curriculum/drills/detect-write-skew">Detect write skew under snapshot isolation</a></li><li><a href="/curriculum/drills/backoff-with-jitter">Exponential backoff with full jitter</a></li><li><a href="/curriculum/drills/parameterise-a-query">Parameterise instead of escaping</a></li><li><a href="/curriculum/drills/size-a-write-heavy-service">Size a write-heavy service</a></li><li><a href="/curriculum/drills/classify-requirements">Split functional from non-functional</a></li><li><a href="/curriculum/drills/ml-lora-param-count">LoRA parameter count</a></li><li><a href="/curriculum/drills/design-paginated-api">Design cursor pagination</a></li><li><a href="/curriculum/drills/design-consistent-hashing">Consistent-hash key router</a></li><li><a href="/curriculum/drills/summarize-dataset-stats">Summarize a small dataset</a></li><li><a href="/curriculum/drills/embed-and-search">Embed a corpus and search it</a></li><li><a href="/curriculum/drills/implement-idempotency-key">Implement idempotency keys</a></li><li><a href="/curriculum/drills/ml-multi-head-split">Split embedding across heads</a></li><li><a href="/curriculum/drills/ml-bpe-merge-step">One BPE merge step</a></li><li><a href="/curriculum/drills/ml-overfit-sanity-check">Overfit a single batch sanity check</a></li><li><a href="/curriculum/drills/design-parking-lot">Design a parking lot</a></li><li><a href="/curriculum/drills/conditional-probability-bayes">Apply Bayes&#39; rule</a></li><li><a href="/curriculum/drills/structured-extraction">Schema-constrained extraction</a></li><li><a href="/curriculum/drills/ml-checkpoint-resume">Checkpoint must include optimizer state</a></li><li><a href="/curriculum/drills/ml-dot-matmul-shapes">Dot product and matmul shapes</a></li><li><a href="/curriculum/drills/ml-softmax-cross-entropy">Softmax and cross-entropy loss</a></li><li><a href="/curriculum/drills/ml-sgd-step-quadratic">One SGD step on a quadratic</a></li><li><a href="/curriculum/drills/ml-perplexity-from-nll">Perplexity from average NLL</a></li><li><a href="/curriculum/drills/ml-chain-rule-gate">Chain rule on a tiny graph</a></li><li><a href="/curriculum/drills/ml-sinusoidal-position">Sinusoidal position encoding</a></li><li><a href="/curriculum/drills/ml-adamw-weight-decay">AdamW vs L2-on-gradient</a></li></ul>
 
         </article><article class="milestone">
           <p class="eyebrow">Milestone 2</p>
@@ -76,12 +78,14 @@
           <h4>Concepts</h4>
           <ul class="link-list"><li><a href="/curriculum/concepts/ml-self-attention">Self-Attention</a></li><li><a href="/curriculum/concepts/ml-transformer-block">Transformer Block</a></li><li><a href="/curriculum/concepts/ml-sampling">Sampling &amp; Decoding</a></li><li><a href="/curriculum/concepts/rag">RAG</a></li><li><a href="/curriculum/concepts/model-routing">Model Routing</a></li><li><a href="/curriculum/concepts/ml-rl-alignment">RL Alignment (GRPO &amp; Policy Gradient)</a></li></ul>
 
+
         </article><article class="milestone">
           <p class="eyebrow">Milestone 3</p>
           <h3>Databases and storage engines</h3>
           <p>B-trees, LSM, WAL, MVCC, columnar — see the dedicated DB roadmap.</p>
           <h4>Concepts</h4>
           <ul class="link-list"><li><a href="/curriculum/concepts/b-tree">B-Tree</a></li><li><a href="/curriculum/concepts/lsm-tree">LSM Tree</a></li><li><a href="/curriculum/concepts/wal">Write-Ahead Log</a></li><li><a href="/curriculum/concepts/columnar-storage">Columnar Storage</a></li></ul>
+
 
         </article><article class="milestone">
           <p class="eyebrow">Milestone 4</p>
@@ -90,12 +94,14 @@
           <h4>Concepts</h4>
           <ul class="link-list"><li><a href="/curriculum/concepts/message-queues">Message Queues</a></li><li><a href="/curriculum/concepts/messaging-realtime">Real-time Systems</a></li><li><a href="/curriculum/concepts/retries-dlq">Retries &amp; DLQ</a></li></ul>
 
+
         </article><article class="milestone">
           <p class="eyebrow">Milestone 5</p>
           <h3>Game engines and real-time graphics</h3>
           <p>Fixed-step loops, ECS, render pipelines, GPU command buffers.</p>
           <h4>Concepts</h4>
           <ul class="link-list"><li><a href="/curriculum/concepts/game-design">Game/Simulation Design</a></li><li><a href="/curriculum/concepts/concurrency-design">Concurrency Design</a></li></ul>
+
 
         </article><article class="milestone">
           <p class="eyebrow">Milestone 6</p>
@@ -104,12 +110,14 @@
           <h4>Concepts</h4>
           <ul class="link-list"><li><a href="/curriculum/concepts/distributed-infra">Distributed Infra</a></li><li><a href="/curriculum/concepts/load-balancing">Load Balancing</a></li></ul>
 
+
         </article><article class="milestone">
           <p class="eyebrow">Milestone 7</p>
           <h3>Browsers (Chromium, Firefox, Servo)</h3>
           <p>Parser, layout, JS engine, compositor, sandboxing, WebAssembly.</p>
           <h4>Concepts</h4>
           <ul class="link-list"><li><a href="/curriculum/concepts/ml-browser-runtime">Browser ML Runtime</a></li><li><a href="/curriculum/concepts/ml-webgpu">WebGPU Compute</a></li></ul>
+
 
         </article><article class="milestone">
           <p class="eyebrow">Milestone 8</p>
@@ -118,12 +126,14 @@
           <h4>Concepts</h4>
           <ul class="link-list"><li><a href="/curriculum/concepts/state-management">State Machines</a></li><li><a href="/curriculum/concepts/strategy-pattern">Strategy Pattern</a></li></ul>
 
+
         </article><article class="milestone">
           <p class="eyebrow">Milestone 9</p>
           <h3>Operating systems and kernels</h3>
           <p>Processes, virtual memory, schedulers, file systems, syscalls.</p>
           <h4>Concepts</h4>
           <ul class="link-list"><li><a href="/curriculum/concepts/concurrency-design">Concurrency Design</a></li></ul>
+
 
         </article><article class="milestone">
           <p class="eyebrow">Milestone 10</p>
@@ -132,12 +142,14 @@
           <h4>Concepts</h4>
           <ul class="link-list"><li><a href="/curriculum/concepts/http-lifecycle">HTTP Lifecycle</a></li><li><a href="/curriculum/concepts/load-balancing">Load Balancing</a></li></ul>
 
+
         </article><article class="milestone">
           <p class="eyebrow">Milestone 11</p>
           <h3>Distributed systems</h3>
           <p>Consensus, replication, 2PC, gossip, vector clocks.</p>
           <h4>Concepts</h4>
           <ul class="link-list"><li><a href="/curriculum/concepts/consensus">Consensus</a></li><li><a href="/curriculum/concepts/cap-theorem">CAP &amp; Consistency Models</a></li><li><a href="/curriculum/concepts/distributed-infra">Distributed Infra</a></li><li><a href="/curriculum/concepts/sharding">Sharding</a></li><li><a href="/curriculum/concepts/replication">Replication</a></li></ul>
+
 
         </article><article class="milestone">
           <p class="eyebrow">Milestone 12</p>
@@ -146,12 +158,14 @@
           <h4>Concepts</h4>
           <p class="muted">None assigned yet.</p>
 
+
         </article><article class="milestone">
           <p class="eyebrow">Milestone 13</p>
           <h3>Cryptography (applied)</h3>
           <p>Primitives, signatures, AEAD, TLS, MLS, ZKPs.</p>
           <h4>Concepts</h4>
           <ul class="link-list"><li><a href="/curriculum/concepts/auth-systems">Auth Systems</a></li></ul>
+
 
         </article>
     </section>

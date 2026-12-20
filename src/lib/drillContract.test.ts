@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { DRILLS } from '../data/learning-os';
-import { drillContract } from './drillContract';
+import { drillContract, outlineStarter } from './drillContract';
 
 describe('drillContract', () => {
   it('names the function the grader calls', () => {
@@ -81,5 +81,31 @@ describe('drill catalog contracts', () => {
       )
       .map((d) => d.id);
     expect(missing).toEqual([]);
+  });
+});
+
+describe('outlineStarter', () => {
+  it('matches each outline grader and leaves other drills alone', () => {
+    for (const drill of DRILLS) {
+      const starter = outlineStarter(drill.testCases);
+      const run = drill.testCases?.[0]?.run ?? '';
+      if (!run.includes('validateOutline(designOutline()')) {
+        expect(starter).toBeUndefined();
+        continue;
+      }
+      expect(starter, drill.id).toBeDefined();
+      const keys = JSON.parse(run.slice(run.indexOf('['), run.indexOf(']') + 1));
+      expect([...starter!.matchAll(/ {4}(\w+): '',/g)].map((m) => m[1])).toEqual(keys);
+    }
+  });
+
+  it('rejects expressions and duplicate keys', () => {
+    for (const arg of ['getKeys()', '["a","a"]', '["a-b"]', '["__proto__"]']) {
+      expect(
+        outlineStarter([
+          { run: `console.log(validateOutline(designOutline(), ${arg}));`, expect: 'true' },
+        ])
+      ).toBeUndefined();
+    }
   });
 });

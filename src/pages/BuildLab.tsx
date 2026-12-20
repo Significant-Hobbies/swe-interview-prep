@@ -54,7 +54,7 @@ import {
   drillVerification,
   isMetadataDrill,
 } from '../lib/contentQuality';
-import { drillContract } from '../lib/drillContract';
+import { drillContract, outlineStarter } from '../lib/drillContract';
 import { type DrillTestCase, runDrillTests } from '../lib/drillRunner';
 import type { MasteryRating } from '../lib/fsrs';
 import { difficultyToElo } from '../lib/elo';
@@ -333,8 +333,11 @@ function DrillWorkspace({ drillId }: { drillId: string }) {
   // Once edited, including an intentional empty draft, it belongs to the learner.
   const [draft, setCode] = useState<string | null>(null);
   // The default entry and a deliberately cleared saved answer both have lastCode=''.
-  const initialCode = drill?.starterCode
-    ? (drills[drillId]?.lastCode ?? drill.starterCode)
+  const starter =
+    drill?.starterCode ??
+    (drill?.type === 'system-design-prompt' ? outlineStarter(drill.testCases) : undefined);
+  const initialCode = starter
+    ? (drills[drillId]?.lastCode ?? starter)
     : entry.lastCode || STARTER.typescript;
   const code = draft ?? initialCode;
   const [testMessage, setTestMessage] = useState<string | null>(null);
@@ -437,7 +440,7 @@ function DrillWorkspace({ drillId }: { drillId: string }) {
   }
 
   function switchLanguage(lang: Language) {
-    if (drill.starterCode && lang === language) return;
+    if (starter && lang === language) return;
     setLanguage(lang);
     const isStarter = !code.trim() || Object.values(STARTER).includes(code);
     if (isStarter) setCode(STARTER[lang]);

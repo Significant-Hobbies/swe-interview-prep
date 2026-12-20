@@ -29,6 +29,17 @@ Conditional probability, Bayes, distributions — plus simulate random processes
 - [Classical Distributions](https://learn.significanthobbies.com/curriculum/concepts/classical-distributions) — Bernoulli, Binomial, Poisson, Normal, and Exponential — when each models the world and what to expect from them.
 - [Random Walks & Markov Chains](https://learn.significanthobbies.com/curriculum/concepts/random-walks-markov) — Markov property, random walks, transition matrices — generative story behind market efficiency intuition.
 
+### Practice drills
+
+- [Dot product and matmul shapes](https://learn.significanthobbies.com/curriculum/drills/ml-dot-matmul-shapes)
+- [Count with inclusion-exclusion](https://learn.significanthobbies.com/curriculum/drills/count-with-inclusion-exclusion)
+- [Log-sum-exp without overflow](https://learn.significanthobbies.com/curriculum/drills/logsumexp-stable)
+- [Latency against utilisation](https://learn.significanthobbies.com/curriculum/drills/utilisation-latency-curve)
+- [Distances concentrate as dimensions grow](https://learn.significanthobbies.com/curriculum/drills/distance-concentration)
+- [Apply Bayes' rule](https://learn.significanthobbies.com/curriculum/drills/conditional-probability-bayes)
+- [Match distribution to scenario](https://learn.significanthobbies.com/curriculum/drills/match-distribution-scenario)
+- [Simulate a two-state Markov chain](https://learn.significanthobbies.com/curriculum/drills/simulate-markov-chain)
+
 ### Build evidence
 
 - **Simulate coin flips, dice, and random walks** — Code simulators (no stats libraries): Bernoulli trials, dice sums, and a 1D random walk. Plot or print distributions and compare sample mean to theory.
@@ -44,6 +55,12 @@ RVs, expectation, variance — implement descriptive stats from scratch.
 - [Descriptive Statistics](https://learn.significanthobbies.com/curriculum/concepts/descriptive-statistics) — Summarizing data: mean, median, variance, correlation, and when each summary lies.
 - [Covariance & Correlation](https://learn.significanthobbies.com/curriculum/concepts/covariance-correlation) — Covariance measures co-movement; correlation normalizes to [−1, 1]. Foundation for regression, PCA, and portfolio risk.
 
+### Practice drills
+
+- [Expectation and variance of a discrete RV](https://learn.significanthobbies.com/curriculum/drills/compute-expectation-variance)
+- [Summarize a small dataset](https://learn.significanthobbies.com/curriculum/drills/summarize-dataset-stats)
+- [Compute covariance and correlation matrix](https://learn.significanthobbies.com/curriculum/drills/compute-covariance-matrix)
+
 ### Build evidence
 
 - **Implement mean, variance, correlation from scratch** — On a real CSV (or synthetic data), compute mean, variance, std dev, covariance, and Pearson r without pandas/numpy — loops only.
@@ -57,6 +74,12 @@ CLT, standard error, confidence intervals.
 
 - [Sampling & the Central Limit Theorem](https://learn.significanthobbies.com/curriculum/concepts/sampling-and-clt) — Sampling distributions, standard error of the mean, and why averages become Normal as n grows.
 - [Estimation & Confidence Intervals](https://learn.significanthobbies.com/curriculum/concepts/estimation-confidence) — Point estimates, standard error, confidence intervals, and what '95% confident' actually means.
+
+### Practice drills
+
+- [CLT and required sample size](https://learn.significanthobbies.com/curriculum/drills/clt-sample-size)
+- [Standard error vs standard deviation](https://learn.significanthobbies.com/curriculum/drills/standard-error-mean)
+- [Construct a 95% confidence interval](https://learn.significanthobbies.com/curriculum/drills/construct-confidence-interval)
 
 ### Build evidence
 
@@ -72,6 +95,13 @@ Hypothesis tests, A/B testing, regression, bias-variance — debunk a fake signa
 - [A/B Testing for Engineers](https://learn.significanthobbies.com/curriculum/concepts/ab-testing-engineering) — Sample size, statistical power, practical significance, SRM checks, and multiple-comparison traps in product experiments.
 - [Linear Regression](https://learn.significanthobbies.com/curriculum/concepts/regression-basics) — Fitting a line (or hyperplane) by least squares; residuals, R², and the geometry of projection.
 - [Bias, Variance & Overfitting](https://learn.significanthobbies.com/curriculum/concepts/bias-variance-overfitting) — Underfitting vs memorizing noise; why in-sample greatness lies.
+
+### Practice drills
+
+- [Interpret a p-value correctly](https://learn.significanthobbies.com/curriculum/drills/interpret-p-value)
+- [Design an A/B test with power](https://learn.significanthobbies.com/curriculum/drills/design-ab-test-power)
+- [Fit a simple linear regression](https://learn.significanthobbies.com/curriculum/drills/fit-simple-regression)
+- [Diagnose overfit with a train/holdout split](https://learn.significanthobbies.com/curriculum/drills/diagnose-overfit-split)
 
 ### Build evidence
 
@@ -89,6 +119,12 @@ Dot products, matmul, transforms — implement multiplication.
 - [Matrices & Linear Transformations](https://learn.significanthobbies.com/curriculum/concepts/matrices-and-transformations) — Matrix multiplication as composing linear maps: rotation, scaling, projection, and change of basis.
 - [Rank, Basis & Subspaces](https://learn.significanthobbies.com/curriculum/concepts/matrix-rank-basis) — Column space, rank, independence — why matrices are often low-rank in practice.
 
+### Practice drills
+
+- [Compute a dot product and angle](https://learn.significanthobbies.com/curriculum/drills/compute-dot-product)
+- [Multiply 2×2 matrices by hand](https://learn.significanthobbies.com/curriculum/drills/multiply-2x2-matrix)
+- [Identify rank and column space](https://learn.significanthobbies.com/curriculum/drills/identify-rank-subspace)
+
 ### Build evidence
 
 - **Implement matrix multiplication from scratch** — General m×n by n×p matmul with nested loops; apply to a 2D rotation + scale transform on points.
@@ -102,6 +138,11 @@ Eigenvalues, least squares as projection — OLS from scratch.
 
 - [Eigenvalues & Matrix Decomposition](https://learn.significanthobbies.com/curriculum/concepts/eigenvalues-decomposition) — Eigenvectors as directions preserved by a transformation; eigenvalues as stretch factors; SVD as the universal factorization.
 - [Linear Regression](https://learn.significanthobbies.com/curriculum/concepts/regression-basics) — Fitting a line (or hyperplane) by least squares; residuals, R², and the geometry of projection.
+
+### Practice drills
+
+- [Interpret an eigenvalue](https://learn.significanthobbies.com/curriculum/drills/interpret-eigenvalue)
+- [Fit a simple linear regression](https://learn.significanthobbies.com/curriculum/drills/fit-simple-regression)
 
 ### Build evidence
 
@@ -118,6 +159,10 @@ Covariance eigenstructure — PCA without libraries.
 - [PCA & Projection](https://learn.significanthobbies.com/curriculum/concepts/pca-projection) — Principal components as variance-maximizing orthogonal directions; projection as subspace approximation.
 - [Covariance & Correlation](https://learn.significanthobbies.com/curriculum/concepts/covariance-correlation) — Covariance measures co-movement; correlation normalizes to [−1, 1]. Foundation for regression, PCA, and portfolio risk.
 
+### Practice drills
+
+- [PCA variance explained](https://learn.significanthobbies.com/curriculum/drills/pca-variance-explained)
+
 ### Build evidence
 
 - **PCA from scratch** — Center data, compute covariance matrix, eigen-decompose, project to 2D. Visualize.
@@ -133,6 +178,11 @@ Gradients, convexity, MLE — runway to ML training.
 - [Multivariable Optimization](https://learn.significanthobbies.com/curriculum/concepts/multivariable-optimization) — Convexity, critical points, constrained optimization, and why SGD works on non-convex losses anyway.
 - [Maximum Likelihood Estimation](https://learn.significanthobbies.com/curriculum/concepts/maximum-likelihood) — Choosing parameters that make the observed data most probable; log-likelihood; connection to cross-entropy loss.
 
+### Practice drills
+
+- [Compute a 2D gradient](https://learn.significanthobbies.com/curriculum/drills/compute-gradient-2d)
+- [MLE for Bernoulli trials](https://learn.significanthobbies.com/curriculum/drills/mle-bernoulli-derivation)
+
 ### Build evidence
 
 - **Weekly math writeup (public note)** — Explain one concept you drilled this week in your own words — derive or prove one step, include one mistake you caught yourself making.
@@ -144,6 +194,10 @@ Ingest prices, compute daily returns — no look-ahead.
 ### Concepts
 
 - [Returns & Volatility](https://learn.significanthobbies.com/curriculum/concepts/returns-volatility) — Simple/log returns, realized volatility, annualization — basic quant units.
+
+### Practice drills
+
+- [Log returns and annualized volatility](https://learn.significanthobbies.com/curriculum/drills/compute-log-returns-vol)
 
 ### Build evidence
 
@@ -159,6 +213,11 @@ Volatility, Sharpe, drawdown, correlation matrix.
 - [Sharpe, Drawdown & Portfolio Risk](https://learn.significanthobbies.com/curriculum/concepts/portfolio-risk-metrics) — Sharpe, max drawdown, correlation matrices — risk-adjusted comparison.
 - [Stationarity & Autocorrelation](https://learn.significanthobbies.com/curriculum/concepts/stationarity-autocorrelation) — When series statistics are stable; memory in lags; noise vs signal.
 
+### Practice drills
+
+- [Sharpe ratio and max drawdown](https://learn.significanthobbies.com/curriculum/drills/compute-sharpe-drawdown)
+- [Interpret an ACF plot](https://learn.significanthobbies.com/curriculum/drills/interpret-autocorrelation-plot)
+
 ### Build evidence
 
 - **Volatility, Sharpe, drawdown, correlation matrix** — On 2–5 tickers: annualized vol, Sharpe (assume rf=0 or document rate), max drawdown, pairwise correlation matrix.
@@ -173,6 +232,11 @@ Random walks, Markov, stationarity — noise vs signal.
 - [Random Walks & Markov Chains](https://learn.significanthobbies.com/curriculum/concepts/random-walks-markov) — Markov property, random walks, transition matrices — generative story behind market efficiency intuition.
 - [Bayesian Inference](https://learn.significanthobbies.com/curriculum/concepts/bayesian-inference) — Priors, posteriors, credible intervals, and when Bayesian updating beats frequentist tests.
 
+### Practice drills
+
+- [Simulate a two-state Markov chain](https://learn.significanthobbies.com/curriculum/drills/simulate-markov-chain)
+- [Beta-Binomial posterior update](https://learn.significanthobbies.com/curriculum/drills/beta-binomial-posterior)
+
 ### Build evidence
 
 - **Weekly math writeup (public note)** — Explain one concept you drilled this week in your own words — derive or prove one step, include one mistake you caught yourself making.
@@ -185,6 +249,10 @@ Simple momentum vs SPY/QQQ with honest limitations.
 
 - [Momentum Backtest Discipline](https://learn.significanthobbies.com/curriculum/concepts/momentum-backtest) — Momentum rules, SPY/QQQ benchmarks, holdout honesty — why most backtests lie.
 - [Information & Entropy](https://learn.significanthobbies.com/curriculum/concepts/information-entropy) — Entropy as surprise, cross-entropy as a loss, KL divergence as a distributional distance.
+
+### Practice drills
+
+- [Design an honest momentum backtest](https://learn.significanthobbies.com/curriculum/drills/design-honest-backtest)
 
 ### Build evidence
 

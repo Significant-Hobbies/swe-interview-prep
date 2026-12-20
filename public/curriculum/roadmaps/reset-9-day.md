@@ -29,6 +29,8 @@ Concepts the later milestones depend on. Without these the planner cannot serve 
 
 
 
+
+
 ## Milestone 2: Days 1-3 — Retrieval foundations
 
 Understand how lexical search ranks documents.
@@ -39,6 +41,11 @@ Understand how lexical search ranks documents.
 - [Inverted Index](https://learn.significanthobbies.com/curriculum/concepts/inverted-index) — Term → posting list mapping that powers fast keyword lookup.
 - [TF-IDF](https://learn.significanthobbies.com/curriculum/concepts/tf-idf) — Term frequency × inverse document frequency weighting for relevance.
 - [BM25](https://learn.significanthobbies.com/curriculum/concepts/bm25) — The standard lexical ranking function: TF saturation + IDF + length normalization.
+
+### Practice drills
+
+- [Build a search tokenizer](https://learn.significanthobbies.com/curriculum/drills/build-tokenizer)
+- [Calculate a BM25 score by hand](https://learn.significanthobbies.com/curriculum/drills/calculate-bm25-score)
 
 
 
@@ -51,6 +58,11 @@ Implement a working BM25 ranker on a real index.
 - [BM25](https://learn.significanthobbies.com/curriculum/concepts/bm25) — The standard lexical ranking function: TF saturation + IDF + length normalization.
 - [Inverted Index](https://learn.significanthobbies.com/curriculum/concepts/inverted-index) — Term → posting list mapping that powers fast keyword lookup.
 
+### Practice drills
+
+- [Build an inverted index](https://learn.significanthobbies.com/curriculum/drills/build-inverted-index)
+- [Implement a BM25 ranker](https://learn.significanthobbies.com/curriculum/drills/implement-bm25-ranker)
+
 ### Build evidence
 
 - **Implement BM25 search in HighSignal** — Index a corpus of articles and serve ranked keyword search using BM25.
@@ -62,6 +74,10 @@ Finish the artifact, write it up, and schedule reviews.
 ### Concepts
 
 - [Search Evals](https://learn.significanthobbies.com/curriculum/concepts/search-evals) — Building a labelled query set and harness to compare retrieval approaches.
+
+### Practice drills
+
+- [Build a search eval harness](https://learn.significanthobbies.com/curriculum/drills/build-search-eval-harness)
 
 ### Build evidence
 

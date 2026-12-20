@@ -27,6 +27,15 @@ Build the domain vocabulary and explain the core mechanisms from first principle
 - [Containers & Kubernetes](https://learn.significanthobbies.com/curriculum/concepts/containers-kubernetes) — Namespaces, cgroups, OCI images, container runtimes, Kubernetes scheduling, controllers, networking, and storage.
 - [CI/CD & Developer Environments](https://learn.significanthobbies.com/curriculum/concepts/cicd-developer-environments) — Hermetic builds, reproducible environments, test gates, artifacts, previews, progressive delivery, and rollback.
 
+### Practice drills
+
+- [Idempotent POST retry](https://learn.significanthobbies.com/curriculum/drills/http-idempotent-retry)
+- [Implement idempotency keys](https://learn.significanthobbies.com/curriculum/drills/implement-idempotency-key)
+- [Queue backpressure](https://learn.significanthobbies.com/curriculum/drills/queue-backpressure)
+- [Design exercise: Cloud Infrastructure](https://learn.significanthobbies.com/curriculum/drills/practice-cloud-infrastructure)
+- [Design exercise: Containers & Kubernetes](https://learn.significanthobbies.com/curriculum/drills/practice-containers-kubernetes)
+- [Design exercise: CI/CD & Developer Environments](https://learn.significanthobbies.com/curriculum/drills/practice-cicd-developer-environments)
+
 
 
 ## Milestone 2: Weeks 5-8 — Production systems and trade-offs
@@ -38,6 +47,12 @@ Design the production path, including resource, scale, safety, and operability t
 - [Scheduling & Orchestration](https://learn.significanthobbies.com/curriculum/concepts/platform-scheduling-orchestration) — Placement, queues, priorities, quotas, fairness, preemption, autoscaling, and reconciliation loops.
 - [Infrastructure Automation](https://learn.significanthobbies.com/curriculum/concepts/infrastructure-automation) — Declarative infrastructure, state, plans, drift detection, policy checks, secrets boundaries, and safe changes.
 - [Background Jobs](https://learn.significanthobbies.com/curriculum/concepts/background-jobs) — Offloading slow work to workers: scheduling, concurrency, visibility.
+
+### Practice drills
+
+- [Design exercise: Scheduling & Orchestration](https://learn.significanthobbies.com/curriculum/drills/practice-platform-scheduling-orchestration)
+- [Design exercise: Infrastructure Automation](https://learn.significanthobbies.com/curriculum/drills/practice-infrastructure-automation)
+- [At-least-once job delivery](https://learn.significanthobbies.com/curriculum/drills/job-at-least-once)
 
 
 
@@ -51,6 +66,13 @@ Test failure modes, measure outcomes, and ship the synthesis artifact.
 - [Retries & DLQ](https://learn.significanthobbies.com/curriculum/concepts/retries-dlq) — Backoff + jitter, poison messages, dead-letter queues.
 - [Observability](https://learn.significanthobbies.com/curriculum/concepts/monitoring-analytics) — Metrics, logs, traces, context propagation, semantic conventions, sampling, collectors, and telemetry pipelines.
 - [Sandboxes & Execution Environments](https://learn.significanthobbies.com/curriculum/concepts/sandbox-execution-environments) — Processes, containers, microVMs, V8 isolates, WebAssembly, capabilities, quotas, and untrusted-code execution.
+
+### Practice drills
+
+- [Design exercise: Reliability & Fault Tolerance](https://learn.significanthobbies.com/curriculum/drills/practice-reliability-fault-tolerance)
+- [Implement backoff with jitter](https://learn.significanthobbies.com/curriculum/drills/implement-backoff-jitter)
+- [SLO error budget](https://learn.significanthobbies.com/curriculum/drills/slo-error-budget)
+- [Design exercise: Sandboxes & Execution Environments](https://learn.significanthobbies.com/curriculum/drills/practice-sandbox-execution-environments)
 
 ### Build evidence
 

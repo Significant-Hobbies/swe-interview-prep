@@ -51,6 +51,39 @@ Concepts the later milestones depend on. Without these the planner cannot serve 
 - [Embeddings (Transformer)](https://learn.significanthobbies.com/curriculum/concepts/ml-embeddings) — Token & position embeddings, tied weights.
 - [AdamW Optimizer](https://learn.significanthobbies.com/curriculum/concepts/ml-adamw) — Moments, weight decay, gradient clipping.
 
+### Practice drills
+
+- [Cache stampede](https://learn.significanthobbies.com/curriculum/drills/cache-stampede)
+- [Decide the edge cache key](https://learn.significanthobbies.com/curriculum/drills/cache-key-and-ttl)
+- [Cursor pagination that survives inserts](https://learn.significanthobbies.com/curriculum/drills/keyset-pagination)
+- [Latency against utilisation](https://learn.significanthobbies.com/curriculum/drills/utilisation-latency-curve)
+- [Design exercise: Transaction Processing](https://learn.significanthobbies.com/curriculum/drills/practice-transaction-processing)
+- [Detect write skew under snapshot isolation](https://learn.significanthobbies.com/curriculum/drills/detect-write-skew)
+- [Exponential backoff with full jitter](https://learn.significanthobbies.com/curriculum/drills/backoff-with-jitter)
+- [Parameterise instead of escaping](https://learn.significanthobbies.com/curriculum/drills/parameterise-a-query)
+- [Size a write-heavy service](https://learn.significanthobbies.com/curriculum/drills/size-a-write-heavy-service)
+- [Split functional from non-functional](https://learn.significanthobbies.com/curriculum/drills/classify-requirements)
+- [LoRA parameter count](https://learn.significanthobbies.com/curriculum/drills/ml-lora-param-count)
+- [Design cursor pagination](https://learn.significanthobbies.com/curriculum/drills/design-paginated-api)
+- [Consistent-hash key router](https://learn.significanthobbies.com/curriculum/drills/design-consistent-hashing)
+- [Summarize a small dataset](https://learn.significanthobbies.com/curriculum/drills/summarize-dataset-stats)
+- [Embed a corpus and search it](https://learn.significanthobbies.com/curriculum/drills/embed-and-search)
+- [Implement idempotency keys](https://learn.significanthobbies.com/curriculum/drills/implement-idempotency-key)
+- [Split embedding across heads](https://learn.significanthobbies.com/curriculum/drills/ml-multi-head-split)
+- [One BPE merge step](https://learn.significanthobbies.com/curriculum/drills/ml-bpe-merge-step)
+- [Overfit a single batch sanity check](https://learn.significanthobbies.com/curriculum/drills/ml-overfit-sanity-check)
+- [Design a parking lot](https://learn.significanthobbies.com/curriculum/drills/design-parking-lot)
+- [Apply Bayes' rule](https://learn.significanthobbies.com/curriculum/drills/conditional-probability-bayes)
+- [Schema-constrained extraction](https://learn.significanthobbies.com/curriculum/drills/structured-extraction)
+- [Checkpoint must include optimizer state](https://learn.significanthobbies.com/curriculum/drills/ml-checkpoint-resume)
+- [Dot product and matmul shapes](https://learn.significanthobbies.com/curriculum/drills/ml-dot-matmul-shapes)
+- [Softmax and cross-entropy loss](https://learn.significanthobbies.com/curriculum/drills/ml-softmax-cross-entropy)
+- [One SGD step on a quadratic](https://learn.significanthobbies.com/curriculum/drills/ml-sgd-step-quadratic)
+- [Perplexity from average NLL](https://learn.significanthobbies.com/curriculum/drills/ml-perplexity-from-nll)
+- [Chain rule on a tiny graph](https://learn.significanthobbies.com/curriculum/drills/ml-chain-rule-gate)
+- [Sinusoidal position encoding](https://learn.significanthobbies.com/curriculum/drills/ml-sinusoidal-position)
+- [AdamW vs L2-on-gradient](https://learn.significanthobbies.com/curriculum/drills/ml-adamw-weight-decay)
+
 
 
 ## Milestone 2: LLMs and inference engines
@@ -68,6 +101,8 @@ Transformers end-to-end, KV cache, paged attention, quantization.
 
 
 
+
+
 ## Milestone 3: Databases and storage engines
 
 B-trees, LSM, WAL, MVCC, columnar — see the dedicated DB roadmap.
@@ -78,6 +113,8 @@ B-trees, LSM, WAL, MVCC, columnar — see the dedicated DB roadmap.
 - [LSM Tree](https://learn.significanthobbies.com/curriculum/concepts/lsm-tree) — Log-structured merge tree: write-optimized storage via sorted runs.
 - [Write-Ahead Log](https://learn.significanthobbies.com/curriculum/concepts/wal) — Append-only durability log written before the data pages.
 - [Columnar Storage](https://learn.significanthobbies.com/curriculum/concepts/columnar-storage) — Column-oriented layout for analytics: compression and vectorized scans.
+
+
 
 
 
@@ -93,6 +130,8 @@ Append-only logs, partitions, watermarks, stateful stream processing.
 
 
 
+
+
 ## Milestone 5: Game engines and real-time graphics
 
 Fixed-step loops, ECS, render pipelines, GPU command buffers.
@@ -101,6 +140,8 @@ Fixed-step loops, ECS, render pipelines, GPU command buffers.
 
 - [Game/Simulation Design](https://learn.significanthobbies.com/curriculum/concepts/game-design) — Turn engines, board state, rules.
 - [Concurrency Design](https://learn.significanthobbies.com/curriculum/concepts/concurrency-design) — Thread-safety, locks, producer-consumer.
+
+
 
 
 
@@ -115,6 +156,8 @@ Linux namespaces, cgroups, OCI runtimes, Kubernetes scheduling.
 
 
 
+
+
 ## Milestone 7: Browsers (Chromium, Firefox, Servo)
 
 Parser, layout, JS engine, compositor, sandboxing, WebAssembly.
@@ -123,6 +166,8 @@ Parser, layout, JS engine, compositor, sandboxing, WebAssembly.
 
 - [Browser ML Runtime](https://learn.significanthobbies.com/curriculum/concepts/ml-browser-runtime) — Web Workers, WASM, OPFS, TypedArrays.
 - [WebGPU Compute](https://learn.significanthobbies.com/curriculum/concepts/ml-webgpu) — WGSL, compute kernels, matmul, CPU parity.
+
+
 
 
 
@@ -137,6 +182,8 @@ Lexer → parser → AST → IR → optimization → codegen; GC, JIT.
 
 
 
+
+
 ## Milestone 9: Operating systems and kernels
 
 Processes, virtual memory, schedulers, file systems, syscalls.
@@ -144,6 +191,8 @@ Processes, virtual memory, schedulers, file systems, syscalls.
 ### Concepts
 
 - [Concurrency Design](https://learn.significanthobbies.com/curriculum/concepts/concurrency-design) — Thread-safety, locks, producer-consumer.
+
+
 
 
 
@@ -155,6 +204,8 @@ TCP/IP, TLS, HTTP/2 and HTTP/3, QUIC, BGP.
 
 - [HTTP Lifecycle](https://learn.significanthobbies.com/curriculum/concepts/http-lifecycle) — DNS → TCP/TLS → request → response: status codes, headers, keep-alive.
 - [Load Balancing](https://learn.significanthobbies.com/curriculum/concepts/load-balancing) — L4/L7, consistent hashing, health checks.
+
+
 
 
 
@@ -172,11 +223,15 @@ Consensus, replication, 2PC, gossip, vector clocks.
 
 
 
+
+
 ## Milestone 12: Build systems and developer tooling
 
 Incremental builds, content-addressed caches, LSP, tree-sitter.
 
 ### Concepts
+
+
 
 
 
