@@ -51,6 +51,7 @@
       <article>
     <p class="eyebrow">12mo roadmap · 9 milestones</p>
     <h1>Disk-First Databases &amp; RAM</h1>
+
     <p class="lede">Companion to docs/learning/db-roadmap.md. Phased link-hub roadmap from the disk-first DB PDF: RAM vs SSD, storage engines, LSM, columnar/vectorized execution, ClickHouse internals, cloud warehouses, search/vector, distributed correctness, and a synthesis project.</p>
     <p><strong>Outcome:</strong> Build a mechanism-first mental model of how disk-based DBs spend RAM, and why.</p>
     <div class="pills"><span>Databases &amp; Storage</span><span>System Design</span></div>
@@ -68,6 +69,7 @@
           <p>Concepts the later milestones depend on. Without these the planner cannot serve the rest of this roadmap.</p>
           <h4>Concepts</h4>
           <ul class="link-list"><li><a href="/curriculum/concepts/normalization">Normalization</a></li><li><a href="/curriculum/concepts/buffer-pool">Buffer Pool</a></li><li><a href="/curriculum/concepts/isolation-levels">Isolation Levels &amp; MVCC</a></li><li><a href="/curriculum/concepts/join-algorithms">Join Algorithms</a></li><li><a href="/curriculum/concepts/embeddings">Embeddings</a></li><li><a href="/curriculum/concepts/load-balancing">Load Balancing</a></li><li><a href="/curriculum/concepts/tf-idf">TF-IDF</a></li><li><a href="/curriculum/concepts/tokenization">Tokenization</a></li><li><a href="/curriculum/concepts/vector-similarity">Vector Similarity</a></li><li><a href="/curriculum/concepts/consistent-hashing">Consistent Hashing</a></li><li><a href="/curriculum/concepts/topk-vector-search">Top-k Vector Search</a></li><li><a href="/curriculum/concepts/brute-force-vector-db">Brute-Force Vector DB</a></li></ul>
+          <h4>Practice drills</h4><ul class="link-list"><li><a href="/curriculum/drills/find-the-anomaly">Spot the update anomaly</a></li><li><a href="/curriculum/drills/lru-k-eviction">Why LRU-K survives a scan</a></li><li><a href="/curriculum/drills/detect-write-skew">Detect write skew under snapshot isolation</a></li><li><a href="/curriculum/drills/pick-a-join-strategy">Pick the join the planner should pick</a></li><li><a href="/curriculum/drills/embed-and-search">Embed a corpus and search it</a></li><li><a href="/curriculum/drills/design-load-balancer">L7 load balancer</a></li><li><a href="/curriculum/drills/calculate-tfidf">Calculate a TF-IDF score by hand</a></li><li><a href="/curriculum/drills/build-tokenizer">Build a search tokenizer</a></li><li><a href="/curriculum/drills/implement-similarity-metrics">Implement similarity metrics</a></li><li><a href="/curriculum/drills/design-consistent-hashing">Consistent-hash key router</a></li><li><a href="/curriculum/drills/implement-topk-heap">Top-k with a bounded heap</a></li><li><a href="/curriculum/drills/build-brute-force-index">Build a brute-force vector index</a></li></ul>
 
         </article><article class="milestone">
           <p class="eyebrow">Milestone 2</p>
@@ -76,12 +78,14 @@
           <h4>Concepts</h4>
           <ul class="link-list"><li><a href="/curriculum/concepts/storage-retrieval">Storage Engines</a></li></ul>
 
+
         </article><article class="milestone">
           <p class="eyebrow">Milestone 3</p>
           <h3>Phase 2 — Disk-oriented storage engines</h3>
           <p>Pages, B+trees, WAL, buffer pools, recovery.</p>
           <h4>Concepts</h4>
           <ul class="link-list"><li><a href="/curriculum/concepts/b-tree">B-Tree</a></li><li><a href="/curriculum/concepts/wal">Write-Ahead Log</a></li><li><a href="/curriculum/concepts/storage-retrieval">Storage Engines</a></li><li><a href="/curriculum/concepts/transaction-processing">Transaction Processing</a></li></ul>
+          <h4>Practice drills</h4><ul class="link-list"><li><a href="/curriculum/drills/practice-transaction-processing">Design exercise: Transaction Processing</a></li></ul>
           <h4>Build evidence</h4><ul><li><strong>Toy write-ahead log</strong> — An append-only WAL with crash recovery.</li></ul>
         </article><article class="milestone">
           <p class="eyebrow">Milestone 4</p>
@@ -90,12 +94,14 @@
           <h4>Concepts</h4>
           <ul class="link-list"><li><a href="/curriculum/concepts/lsm-tree">LSM Tree</a></li><li><a href="/curriculum/concepts/compaction">Compaction</a></li></ul>
 
+
         </article><article class="milestone">
           <p class="eyebrow">Milestone 5</p>
           <h3>Phase 4-5 — Columnar execution + ClickHouse</h3>
           <p>Vectorized execution, projection/filter pushdown, external operators, MergeTree internals.</p>
           <h4>Concepts</h4>
           <ul class="link-list"><li><a href="/curriculum/concepts/columnar-storage">Columnar Storage</a></li><li><a href="/curriculum/concepts/secondary-index">Secondary Indexes</a></li><li><a href="/curriculum/concepts/query-execution-optimization">Query Execution &amp; Optimization</a></li></ul>
+          <h4>Practice drills</h4><ul class="link-list"><li><a href="/curriculum/drills/practice-query-execution-optimization">Design exercise: Query Execution &amp; Optimization</a></li></ul>
           <h4>Build evidence</h4><ul><li><strong>Object-storage-backed index</strong> — Store index segments in object storage with a hot in-memory cache.</li></ul>
         </article><article class="milestone">
           <p class="eyebrow">Milestone 6</p>
@@ -103,6 +109,7 @@
           <p>Storage/compute separation, shuffle, slots/warehouses, result caching.</p>
           <h4>Concepts</h4>
           <ul class="link-list"><li><a href="/curriculum/concepts/object-storage">Object Storage</a></li><li><a href="/curriculum/concepts/sharding">Sharding</a></li><li><a href="/curriculum/concepts/warehouses-lakehouses">Data Warehouses &amp; Lakehouses</a></li></ul>
+          <h4>Practice drills</h4><ul class="link-list"><li><a href="/curriculum/drills/practice-warehouses-lakehouses">Design exercise: Data Warehouses &amp; Lakehouses</a></li></ul>
           <h4>Build evidence</h4><ul><li><strong>Object-storage-backed index</strong> — Store index segments in object storage with a hot in-memory cache.</li></ul>
         </article><article class="milestone">
           <p class="eyebrow">Milestone 7</p>
@@ -111,6 +118,7 @@
           <h4>Concepts</h4>
           <ul class="link-list"><li><a href="/curriculum/concepts/inverted-index">Inverted Index</a></li><li><a href="/curriculum/concepts/bm25">BM25</a></li><li><a href="/curriculum/concepts/hnsw">HNSW</a></li><li><a href="/curriculum/concepts/ivf">IVF (Inverted File)</a></li><li><a href="/curriculum/concepts/recall-latency-tradeoffs">Recall / Latency Tradeoffs</a></li></ul>
 
+
         </article><article class="milestone">
           <p class="eyebrow">Milestone 8</p>
           <h3>Phase 8 — Distributed correctness</h3>
@@ -118,12 +126,14 @@
           <h4>Concepts</h4>
           <ul class="link-list"><li><a href="/curriculum/concepts/replication">Replication</a></li><li><a href="/curriculum/concepts/consensus">Consensus</a></li><li><a href="/curriculum/concepts/cap-theorem">CAP &amp; Consistency Models</a></li><li><a href="/curriculum/concepts/distributed-infra">Distributed Infra</a></li></ul>
 
+
         </article><article class="milestone">
           <p class="eyebrow">Milestone 9</p>
           <h3>Phase 9 — Synthesis project</h3>
           <p>Ship one of: low-RAM benchmark, ch-lowram CLI, spill-first OLAP engine, or disk-backed vector search.</p>
           <h4>Concepts</h4>
           <p class="muted">None assigned yet.</p>
+
 
         </article>
     </section>

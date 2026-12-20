@@ -37,6 +37,25 @@ Concepts the later milestones depend on. Without these the planner cannot serve 
 - [Hypothesis Testing](https://learn.significanthobbies.com/curriculum/concepts/hypothesis-testing) — Null and alternative hypotheses, p-values, significance, power, and Type I/II errors.
 - [Top-k Vector Search](https://learn.significanthobbies.com/curriculum/concepts/topk-vector-search) — Returning the k nearest vectors to a query, exact or approximate.
 
+### Practice drills
+
+- [NDCG@k](https://learn.significanthobbies.com/curriculum/drills/ndcg-at-k)
+- [Scalar quantise and rescore](https://learn.significanthobbies.com/curriculum/drills/scalar-quantize-roundtrip)
+- [Cost a disk-resident search by I/O](https://learn.significanthobbies.com/curriculum/drills/count-random-reads)
+- [Tombstones erode recall](https://learn.significanthobbies.com/curriculum/drills/tombstone-recall-drift)
+- [Skip documents that cannot reach the top k](https://learn.significanthobbies.com/curriculum/drills/wand-threshold-skip)
+- [Summarize a small dataset](https://learn.significanthobbies.com/curriculum/drills/summarize-dataset-stats)
+- [Apply Bayes' rule](https://learn.significanthobbies.com/curriculum/drills/conditional-probability-bayes)
+- [Expectation and variance of a discrete RV](https://learn.significanthobbies.com/curriculum/drills/compute-expectation-variance)
+- [Compute precision and recall by hand](https://learn.significanthobbies.com/curriculum/drills/compute-precision-recall)
+- [Schema-constrained extraction](https://learn.significanthobbies.com/curriculum/drills/structured-extraction)
+- [Calculate a TF-IDF score by hand](https://learn.significanthobbies.com/curriculum/drills/calculate-tfidf)
+- [Build a search tokenizer](https://learn.significanthobbies.com/curriculum/drills/build-tokenizer)
+- [Implement similarity metrics](https://learn.significanthobbies.com/curriculum/drills/implement-similarity-metrics)
+- [Construct a 95% confidence interval](https://learn.significanthobbies.com/curriculum/drills/construct-confidence-interval)
+- [Interpret a p-value correctly](https://learn.significanthobbies.com/curriculum/drills/interpret-p-value)
+- [Top-k with a bounded heap](https://learn.significanthobbies.com/curriculum/drills/implement-topk-heap)
+
 
 
 ## Milestone 2: Month 1 — Retrieval and evaluation
@@ -50,6 +69,12 @@ Lexical + vector retrieval, hybrid search, evals.
 - [Embeddings](https://learn.significanthobbies.com/curriculum/concepts/embeddings) — Mapping text/images into dense vectors where distance encodes meaning.
 - [Hybrid Search](https://learn.significanthobbies.com/curriculum/concepts/hybrid-search) — Fusing lexical (BM25) and vector retrieval, usually via reciprocal rank fusion.
 - [Search Evals](https://learn.significanthobbies.com/curriculum/concepts/search-evals) — Building a labelled query set and harness to compare retrieval approaches.
+
+### Practice drills
+
+- [Implement a BM25 ranker](https://learn.significanthobbies.com/curriculum/drills/implement-bm25-ranker)
+- [Implement reciprocal rank fusion](https://learn.significanthobbies.com/curriculum/drills/implement-rrf)
+- [Build a search eval harness](https://learn.significanthobbies.com/curriculum/drills/build-search-eval-harness)
 
 ### Build evidence
 
@@ -68,6 +93,12 @@ Brute force, HNSW, filtering, recall/latency tradeoffs.
 - [IVF (Inverted File)](https://learn.significanthobbies.com/curriculum/concepts/ivf) — Cluster vectors with k-means, then search only the nearest cells (nprobe).
 - [Metadata Filtering](https://learn.significanthobbies.com/curriculum/concepts/metadata-filtering) — Combining vector search with structured predicates (tenant, date, tags).
 - [Recall / Latency Tradeoffs](https://learn.significanthobbies.com/curriculum/concepts/recall-latency-tradeoffs) — Reading recall-vs-latency curves to choose ANN parameters.
+
+### Practice drills
+
+- [Build a brute-force vector index](https://learn.significanthobbies.com/curriculum/drills/build-brute-force-index)
+- [Add metadata filtering to vector search](https://learn.significanthobbies.com/curriculum/drills/implement-metadata-filter)
+- [Explain HNSW search on paper](https://learn.significanthobbies.com/curriculum/drills/explain-hnsw-layers)
 
 ### Build evidence
 
@@ -88,6 +119,13 @@ RAG with evals, plus the storage foundations underneath.
 - [Write-Ahead Log](https://learn.significanthobbies.com/curriculum/concepts/wal) — Append-only durability log written before the data pages.
 - [LSM Tree](https://learn.significanthobbies.com/curriculum/concepts/lsm-tree) — Log-structured merge tree: write-optimized storage via sorted runs.
 - [Object Storage](https://learn.significanthobbies.com/curriculum/concepts/object-storage) — S3-style blob storage: cheap, durable, high-latency, immutable objects.
+
+### Practice drills
+
+- [Build a minimal RAG pipeline](https://learn.significanthobbies.com/curriculum/drills/build-rag-pipeline)
+- [Build a structure-aware chunker](https://learn.significanthobbies.com/curriculum/drills/build-chunker)
+- [Build a write-ahead log](https://learn.significanthobbies.com/curriculum/drills/build-wal)
+- [Build a memtable + SSTable flush](https://learn.significanthobbies.com/curriculum/drills/build-memtable-sstable)
 
 ### Build evidence
 

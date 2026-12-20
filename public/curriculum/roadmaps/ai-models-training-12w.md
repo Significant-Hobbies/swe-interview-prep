@@ -30,6 +30,18 @@ Build the domain vocabulary and explain the core mechanisms from first principle
 - [Tokenization (LLM)](https://learn.significanthobbies.com/curriculum/concepts/ml-tokenization) — Byte-level, char-level, BPE, vocab design.
 - [Language Modeling](https://learn.significanthobbies.com/curriculum/concepts/ml-language-modeling) — Next-token prediction, context windows, perplexity.
 
+### Practice drills
+
+- [Temperature scaling logits](https://learn.significanthobbies.com/curriculum/drills/ml-temperature-sampling)
+- [Apply Bayes' rule](https://learn.significanthobbies.com/curriculum/drills/conditional-probability-bayes)
+- [Summarize a small dataset](https://learn.significanthobbies.com/curriculum/drills/summarize-dataset-stats)
+- [Dot product and matmul shapes](https://learn.significanthobbies.com/curriculum/drills/ml-dot-matmul-shapes)
+- [One SGD step on a quadratic](https://learn.significanthobbies.com/curriculum/drills/ml-sgd-step-quadratic)
+- [Chain rule on a tiny graph](https://learn.significanthobbies.com/curriculum/drills/ml-chain-rule-gate)
+- [Softmax and cross-entropy loss](https://learn.significanthobbies.com/curriculum/drills/ml-softmax-cross-entropy)
+- [One BPE merge step](https://learn.significanthobbies.com/curriculum/drills/ml-bpe-merge-step)
+- [Perplexity from average NLL](https://learn.significanthobbies.com/curriculum/drills/ml-perplexity-from-nll)
+
 
 
 ## Milestone 2: Weeks 5-8 — Production systems and trade-offs
@@ -46,6 +58,17 @@ Design the production path, including resource, scale, safety, and operability t
 - [Model Pre-training](https://learn.significanthobbies.com/curriculum/concepts/ml-pretraining) — Data mixtures, next-token objectives, scaling laws, distributed training, checkpoints, and training stability.
 - [Training & Debugging](https://learn.significanthobbies.com/curriculum/concepts/ml-training) — Init, NaNs, overfit tests, gradient checks.
 - [Checkpointing](https://learn.significanthobbies.com/curriculum/concepts/ml-checkpointing) — Weights + optimizer state, resume, dataset manifests.
+
+### Practice drills
+
+- [Sinusoidal position encoding](https://learn.significanthobbies.com/curriculum/drills/ml-sinusoidal-position)
+- [Scaled dot-product attention weights](https://learn.significanthobbies.com/curriculum/drills/ml-scaled-dot-attention)
+- [Split embedding across heads](https://learn.significanthobbies.com/curriculum/drills/ml-multi-head-split)
+- [Pre-LayerNorm residual block](https://learn.significanthobbies.com/curriculum/drills/ml-pre-norm-residual)
+- [AdamW vs L2-on-gradient](https://learn.significanthobbies.com/curriculum/drills/ml-adamw-weight-decay)
+- [Design exercise: Model Pre-training](https://learn.significanthobbies.com/curriculum/drills/practice-ml-pretraining)
+- [Overfit a single batch sanity check](https://learn.significanthobbies.com/curriculum/drills/ml-overfit-sanity-check)
+- [Checkpoint must include optimizer state](https://learn.significanthobbies.com/curriculum/drills/ml-checkpoint-resume)
 
 
 
@@ -64,6 +87,18 @@ Test failure modes, measure outcomes, and ship the synthesis artifact.
 - [Vision Models](https://learn.significanthobbies.com/curriculum/concepts/vision-models) — Classification, detection, segmentation, embeddings, vision transformers, data augmentation, and visual evaluation.
 - [Voice & Audio Systems](https://learn.significanthobbies.com/curriculum/concepts/voice-audio-systems) — Capture, codecs, streaming, speech recognition, synthesis, turn detection, noise handling, latency, and conversational UX.
 - [Model Evaluation](https://learn.significanthobbies.com/curriculum/concepts/ml-evaluation) — Held-out loss, baselines, hallucination, leakage.
+
+### Practice drills
+
+- [LoRA parameter count](https://learn.significanthobbies.com/curriculum/drills/ml-lora-param-count)
+- [GRPO group-relative advantage](https://learn.significanthobbies.com/curriculum/drills/ml-grpo-group-advantage)
+- [Estimate training token budget](https://learn.significanthobbies.com/curriculum/drills/ml-token-budget-estimate)
+- [Design exercise: Model Quantization](https://learn.significanthobbies.com/curriculum/drills/practice-model-quantization)
+- [Design exercise: Open-Weight Models](https://learn.significanthobbies.com/curriculum/drills/practice-open-weight-models)
+- [Design exercise: Multimodal Models](https://learn.significanthobbies.com/curriculum/drills/practice-multimodal-models)
+- [Design exercise: Vision Models](https://learn.significanthobbies.com/curriculum/drills/practice-vision-models)
+- [Design exercise: Voice & Audio Systems](https://learn.significanthobbies.com/curriculum/drills/practice-voice-audio-systems)
+- [Perplexity vs classification accuracy](https://learn.significanthobbies.com/curriculum/drills/ml-eval-perplexity-vs-acc)
 
 ### Build evidence
 

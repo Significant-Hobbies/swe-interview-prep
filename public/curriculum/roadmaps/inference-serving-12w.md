@@ -45,6 +45,33 @@ Build the domain vocabulary and explain the core mechanisms from first principle
 - [Continuous Batching](https://learn.significanthobbies.com/curriculum/concepts/continuous-batching) — Iteration-level scheduling, dynamic admission, prefill/decode interleaving, chunked prefill, and fairness.
 - [Model Routing](https://learn.significanthobbies.com/curriculum/concepts/model-routing) — Sending each request to the cheapest model that can handle it.
 
+### Practice drills
+
+- [Schema-constrained extraction](https://learn.significanthobbies.com/curriculum/drills/structured-extraction)
+- [Dot product and matmul shapes](https://learn.significanthobbies.com/curriculum/drills/ml-dot-matmul-shapes)
+- [One SGD step on a quadratic](https://learn.significanthobbies.com/curriculum/drills/ml-sgd-step-quadratic)
+- [Chain rule on a tiny graph](https://learn.significanthobbies.com/curriculum/drills/ml-chain-rule-gate)
+- [Softmax and cross-entropy loss](https://learn.significanthobbies.com/curriculum/drills/ml-softmax-cross-entropy)
+- [AdamW vs L2-on-gradient](https://learn.significanthobbies.com/curriculum/drills/ml-adamw-weight-decay)
+- [One BPE merge step](https://learn.significanthobbies.com/curriculum/drills/ml-bpe-merge-step)
+- [Perplexity from average NLL](https://learn.significanthobbies.com/curriculum/drills/ml-perplexity-from-nll)
+- [Sinusoidal position encoding](https://learn.significanthobbies.com/curriculum/drills/ml-sinusoidal-position)
+- [Scaled dot-product attention weights](https://learn.significanthobbies.com/curriculum/drills/ml-scaled-dot-attention)
+- [Split embedding across heads](https://learn.significanthobbies.com/curriculum/drills/ml-multi-head-split)
+- [Pre-LayerNorm residual block](https://learn.significanthobbies.com/curriculum/drills/ml-pre-norm-residual)
+- [Overfit a single batch sanity check](https://learn.significanthobbies.com/curriculum/drills/ml-overfit-sanity-check)
+- [Checkpoint must include optimizer state](https://learn.significanthobbies.com/curriculum/drills/ml-checkpoint-resume)
+- [Apply Bayes' rule](https://learn.significanthobbies.com/curriculum/drills/conditional-probability-bayes)
+- [Summarize a small dataset](https://learn.significanthobbies.com/curriculum/drills/summarize-dataset-stats)
+- [Temperature scaling logits](https://learn.significanthobbies.com/curriculum/drills/ml-temperature-sampling)
+- [Estimate training token budget](https://learn.significanthobbies.com/curriculum/drills/ml-token-budget-estimate)
+- [LoRA parameter count](https://learn.significanthobbies.com/curriculum/drills/ml-lora-param-count)
+- [Design exercise: Model Quantization](https://learn.significanthobbies.com/curriculum/drills/practice-model-quantization)
+- [Design exercise: vLLM & Inference Engines](https://learn.significanthobbies.com/curriculum/drills/practice-inference-engines)
+- [Design exercise: KV Caching & PagedAttention](https://learn.significanthobbies.com/curriculum/drills/practice-kv-cache-paged-attention)
+- [Design exercise: Continuous Batching](https://learn.significanthobbies.com/curriculum/drills/practice-continuous-batching)
+- [Route by cost and difficulty](https://learn.significanthobbies.com/curriculum/drills/route-by-query-cost)
+
 
 
 ## Milestone 2: Weeks 5-8 — Production systems and trade-offs
@@ -58,6 +85,13 @@ Design the production path, including resource, scale, safety, and operability t
 - [GPU Utilization](https://learn.significanthobbies.com/curriculum/concepts/gpu-utilization) — Compute occupancy, memory bandwidth, kernel launch overhead, tensor parallelism, profiling, and saturation.
 - [Inference Hardware](https://learn.significanthobbies.com/curriculum/concepts/inference-hardware) — GPUs, TPUs, NPUs, CPUs, memory bandwidth, interconnects, topology, precision support, and deployment fit.
 
+### Practice drills
+
+- [Design exercise: FlashAttention & Attention Kernels](https://learn.significanthobbies.com/curriculum/drills/practice-flashattention-kernels)
+- [Design exercise: Speculative Decoding](https://learn.significanthobbies.com/curriculum/drills/practice-speculative-decoding)
+- [Design exercise: GPU Utilization](https://learn.significanthobbies.com/curriculum/drills/practice-gpu-utilization)
+- [Design exercise: Inference Hardware](https://learn.significanthobbies.com/curriculum/drills/practice-inference-hardware)
+
 
 
 ## Milestone 3: Weeks 9-12 — Reliability, verification, and synthesis
@@ -70,6 +104,13 @@ Test failure modes, measure outcomes, and ship the synthesis artifact.
 - [Local & On-device Inference](https://learn.significanthobbies.com/curriculum/concepts/local-on-device-inference) — llama.cpp, WebGPU, mobile accelerators, model formats, privacy, offline operation, and constrained memory.
 - [Browser ML Runtime](https://learn.significanthobbies.com/curriculum/concepts/ml-browser-runtime) — Web Workers, WASM, OPFS, TypedArrays.
 - [WebGPU Compute](https://learn.significanthobbies.com/curriculum/concepts/ml-webgpu) — WGSL, compute kernels, matmul, CPU parity.
+
+### Practice drills
+
+- [Design exercise: Inference Cost & Latency Optimization](https://learn.significanthobbies.com/curriculum/drills/practice-inference-cost-latency)
+- [Design exercise: Local & On-device Inference](https://learn.significanthobbies.com/curriculum/drills/practice-local-on-device-inference)
+- [WASM linear memory growth](https://learn.significanthobbies.com/curriculum/drills/ml-wasm-linear-memory)
+- [WebGPU buffer upload size](https://learn.significanthobbies.com/curriculum/drills/ml-webgpu-buffer-alignment)
 
 ### Build evidence
 

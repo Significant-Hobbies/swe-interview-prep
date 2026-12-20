@@ -2,7 +2,7 @@
 
 > A personal learning OS that turns software-engineering interview study into retained, artifact-backed understanding.
 
-Generated: 2026-12-16
+Generated: 2026-12-20
 
 ---
 <!-- source: https://learn.significanthobbies.com/ -->

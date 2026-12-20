@@ -33,6 +33,21 @@ Concepts the later milestones depend on. Without these the planner cannot serve 
 - [Estimation & Confidence Intervals](https://learn.significanthobbies.com/curriculum/concepts/estimation-confidence) — Point estimates, standard error, confidence intervals, and what '95% confident' actually means.
 - [Hypothesis Testing](https://learn.significanthobbies.com/curriculum/concepts/hypothesis-testing) — Null and alternative hypotheses, p-values, significance, power, and Type I/II errors.
 
+### Practice drills
+
+- [NDCG@k](https://learn.significanthobbies.com/curriculum/drills/ndcg-at-k)
+- [Debias clicks by inverse propensity](https://learn.significanthobbies.com/curriculum/drills/ipw-debias-clicks)
+- [Scalar quantise and rescore](https://learn.significanthobbies.com/curriculum/drills/scalar-quantize-roundtrip)
+- [Compute a dot product and angle](https://learn.significanthobbies.com/curriculum/drills/compute-dot-product)
+- [Distances concentrate as dimensions grow](https://learn.significanthobbies.com/curriculum/drills/distance-concentration)
+- [Skip documents that cannot reach the top k](https://learn.significanthobbies.com/curriculum/drills/wand-threshold-skip)
+- [Summarize a small dataset](https://learn.significanthobbies.com/curriculum/drills/summarize-dataset-stats)
+- [Apply Bayes' rule](https://learn.significanthobbies.com/curriculum/drills/conditional-probability-bayes)
+- [Expectation and variance of a discrete RV](https://learn.significanthobbies.com/curriculum/drills/compute-expectation-variance)
+- [Top-k with a bounded heap](https://learn.significanthobbies.com/curriculum/drills/implement-topk-heap)
+- [Construct a 95% confidence interval](https://learn.significanthobbies.com/curriculum/drills/construct-confidence-interval)
+- [Interpret a p-value correctly](https://learn.significanthobbies.com/curriculum/drills/interpret-p-value)
+
 
 
 ## Milestone 2: Week 1 — Lexical retrieval
@@ -46,6 +61,12 @@ Tokenization, inverted index, BM25.
 - [TF-IDF](https://learn.significanthobbies.com/curriculum/concepts/tf-idf) — Term frequency × inverse document frequency weighting for relevance.
 - [BM25](https://learn.significanthobbies.com/curriculum/concepts/bm25) — The standard lexical ranking function: TF saturation + IDF + length normalization.
 
+### Practice drills
+
+- [Build a search tokenizer](https://learn.significanthobbies.com/curriculum/drills/build-tokenizer)
+- [Build an inverted index](https://learn.significanthobbies.com/curriculum/drills/build-inverted-index)
+- [Implement a BM25 ranker](https://learn.significanthobbies.com/curriculum/drills/implement-bm25-ranker)
+
 ### Build evidence
 
 - **Implement BM25 search in HighSignal** — Index a corpus of articles and serve ranked keyword search using BM25.
@@ -58,6 +79,10 @@ Make retrieval quality measurable.
 
 - [Ranking Metrics](https://learn.significanthobbies.com/curriculum/concepts/ranking-metrics) — Precision, recall, MRR, and nDCG for measuring retrieval quality.
 - [Search Evals](https://learn.significanthobbies.com/curriculum/concepts/search-evals) — Building a labelled query set and harness to compare retrieval approaches.
+
+### Practice drills
+
+- [Build a search eval harness](https://learn.significanthobbies.com/curriculum/drills/build-search-eval-harness)
 
 ### Build evidence
 
@@ -74,6 +99,11 @@ Embeddings, similarity, exact nearest-neighbour search.
 - [Brute-Force Vector DB](https://learn.significanthobbies.com/curriculum/concepts/brute-force-vector-db) — Exact nearest-neighbour search by scanning every vector — the correctness baseline.
 - [Metadata Filtering](https://learn.significanthobbies.com/curriculum/concepts/metadata-filtering) — Combining vector search with structured predicates (tenant, date, tags).
 
+### Practice drills
+
+- [Embed a corpus and search it](https://learn.significanthobbies.com/curriculum/drills/embed-and-search)
+- [Build a brute-force vector index](https://learn.significanthobbies.com/curriculum/drills/build-brute-force-index)
+
 ### Build evidence
 
 - **Brute-force vector index** — An exact nearest-neighbour index — the recall=1.0 baseline.
@@ -86,6 +116,10 @@ Fuse lexical and vector retrieval and prove it wins.
 
 - [Hybrid Search](https://learn.significanthobbies.com/curriculum/concepts/hybrid-search) — Fusing lexical (BM25) and vector retrieval, usually via reciprocal rank fusion.
 - [Reranking](https://learn.significanthobbies.com/curriculum/concepts/reranking) — A second-stage cross-encoder pass that reorders the top-k candidates.
+
+### Practice drills
+
+- [Implement reciprocal rank fusion](https://learn.significanthobbies.com/curriculum/drills/implement-rrf)
 
 ### Build evidence
 

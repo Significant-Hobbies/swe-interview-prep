@@ -31,6 +31,19 @@ Build the domain vocabulary and explain the core mechanisms from first principle
 - [Web & Mobile Engineering](https://learn.significanthobbies.com/curriculum/concepts/web-mobile-engineering) — Web and native lifecycles, rendering, navigation, state, networking, offline behavior, accessibility, and release constraints.
 - [UX & Interface Design](https://learn.significanthobbies.com/curriculum/concepts/ux-interface-design) — User goals, information architecture, interaction states, feedback, accessibility, usability testing, and design systems.
 
+### Practice drills
+
+- [Idempotent POST retry](https://learn.significanthobbies.com/curriculum/drills/http-idempotent-retry)
+- [Queue backpressure](https://learn.significanthobbies.com/curriculum/drills/queue-backpressure)
+- [JWT revocation tradeoff](https://learn.significanthobbies.com/curriculum/drills/jwt-vs-session-revoke)
+- [Design a parking lot](https://learn.significanthobbies.com/curriculum/drills/design-parking-lot)
+- [Design a vending machine](https://learn.significanthobbies.com/curriculum/drills/design-vending-machine)
+- [Parameterise instead of escaping](https://learn.significanthobbies.com/curriculum/drills/parameterise-a-query)
+- [Cursor pagination that survives inserts](https://learn.significanthobbies.com/curriculum/drills/keyset-pagination)
+- [Design cursor pagination](https://learn.significanthobbies.com/curriculum/drills/design-paginated-api)
+- [Design exercise: Web & Mobile Engineering](https://learn.significanthobbies.com/curriculum/drills/practice-web-mobile-engineering)
+- [Design exercise: UX & Interface Design](https://learn.significanthobbies.com/curriculum/drills/practice-ux-interface-design)
+
 
 
 ## Milestone 2: Weeks 5-8 — Production systems and trade-offs
@@ -42,6 +55,12 @@ Design the production path, including resource, scale, safety, and operability t
 - [Real-time Systems](https://learn.significanthobbies.com/curriculum/concepts/messaging-realtime) — WebSockets, server-sent events, presence, synchronization, ordering, reconnects, optimistic UI, and conflict handling.
 - [Game/Simulation Design](https://learn.significanthobbies.com/curriculum/concepts/game-design) — Turn engines, board state, rules.
 - [2D/3D Interactive Systems](https://learn.significanthobbies.com/curriculum/concepts/interactive-2d-3d-systems) — Scene graphs, render loops, input, animation, physics, GPU pipelines, asset loading, and performance budgets.
+
+### Practice drills
+
+- [Realtime chat system](https://learn.significanthobbies.com/curriculum/drills/design-chat-system)
+- [Realtime game server](https://learn.significanthobbies.com/curriculum/drills/design-online-game-server)
+- [Design exercise: 2D/3D Interactive Systems](https://learn.significanthobbies.com/curriculum/drills/practice-interactive-2d-3d-systems)
 
 
 
@@ -55,6 +74,13 @@ Test failure modes, measure outcomes, and ship the synthesis artifact.
 - [Positioning](https://learn.significanthobbies.com/curriculum/concepts/positioning) — Naming the problem, the audience, and the alternative you beat.
 - [Landing Pages](https://learn.significanthobbies.com/curriculum/concepts/landing-pages) — Turning a visitor into an activated user: hero, proof, single CTA.
 - [SEO](https://learn.significanthobbies.com/curriculum/concepts/seo) — Programmatic and content SEO: intent, structure, indexability.
+
+### Practice drills
+
+- [Define a north-star metric](https://learn.significanthobbies.com/curriculum/drills/define-north-star-metric)
+- [Draft a product positioning statement](https://learn.significanthobbies.com/curriculum/drills/draft-positioning-statement)
+- [Critique a real landing page](https://learn.significanthobbies.com/curriculum/drills/critique-landing-page)
+- [On-page SEO audit](https://learn.significanthobbies.com/curriculum/drills/audit-seo-onpage)
 
 ### Build evidence
 

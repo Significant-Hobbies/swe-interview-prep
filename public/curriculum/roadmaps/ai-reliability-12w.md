@@ -42,6 +42,30 @@ Build the domain vocabulary and explain the core mechanisms from first principle
 - [Coding-agent Benchmarks](https://learn.significanthobbies.com/curriculum/concepts/coding-agent-benchmarks) — Issue resolution tasks, repository setup, patch grading, test-based scoring, contamination, and benchmark validity.
 - [Tool-use Evaluations](https://learn.significanthobbies.com/curriculum/concepts/tool-use-evaluations) — Tool selection, argument correctness, sequencing, recovery, side-effect safety, and end-state verification.
 
+### Practice drills
+
+- [Schema-constrained extraction](https://learn.significanthobbies.com/curriculum/drills/structured-extraction)
+- [Dot product and matmul shapes](https://learn.significanthobbies.com/curriculum/drills/ml-dot-matmul-shapes)
+- [One SGD step on a quadratic](https://learn.significanthobbies.com/curriculum/drills/ml-sgd-step-quadratic)
+- [Chain rule on a tiny graph](https://learn.significanthobbies.com/curriculum/drills/ml-chain-rule-gate)
+- [Softmax and cross-entropy loss](https://learn.significanthobbies.com/curriculum/drills/ml-softmax-cross-entropy)
+- [AdamW vs L2-on-gradient](https://learn.significanthobbies.com/curriculum/drills/ml-adamw-weight-decay)
+- [One BPE merge step](https://learn.significanthobbies.com/curriculum/drills/ml-bpe-merge-step)
+- [Perplexity from average NLL](https://learn.significanthobbies.com/curriculum/drills/ml-perplexity-from-nll)
+- [Temperature scaling logits](https://learn.significanthobbies.com/curriculum/drills/ml-temperature-sampling)
+- [Sinusoidal position encoding](https://learn.significanthobbies.com/curriculum/drills/ml-sinusoidal-position)
+- [Scaled dot-product attention weights](https://learn.significanthobbies.com/curriculum/drills/ml-scaled-dot-attention)
+- [Split embedding across heads](https://learn.significanthobbies.com/curriculum/drills/ml-multi-head-split)
+- [Pre-LayerNorm residual block](https://learn.significanthobbies.com/curriculum/drills/ml-pre-norm-residual)
+- [Overfit a single batch sanity check](https://learn.significanthobbies.com/curriculum/drills/ml-overfit-sanity-check)
+- [LoRA parameter count](https://learn.significanthobbies.com/curriculum/drills/ml-lora-param-count)
+- [Apply Bayes' rule](https://learn.significanthobbies.com/curriculum/drills/conditional-probability-bayes)
+- [Summarize a small dataset](https://learn.significanthobbies.com/curriculum/drills/summarize-dataset-stats)
+- [Build an LLM eval](https://learn.significanthobbies.com/curriculum/drills/build-llm-eval)
+- [Perplexity vs classification accuracy](https://learn.significanthobbies.com/curriculum/drills/ml-eval-perplexity-vs-acc)
+- [Design exercise: Coding-agent Benchmarks](https://learn.significanthobbies.com/curriculum/drills/practice-coding-agent-benchmarks)
+- [Design exercise: Tool-use Evaluations](https://learn.significanthobbies.com/curriculum/drills/practice-tool-use-evaluations)
+
 
 
 ## Milestone 2: Weeks 5-8 — Production systems and trade-offs
@@ -55,6 +79,13 @@ Design the production path, including resource, scale, safety, and operability t
 - [Hallucination & Failure Detection](https://learn.significanthobbies.com/curriculum/concepts/hallucination-failure-detection) — Unsupported claims, citations, abstention, tool errors, constraint violations, uncertainty, and escalation.
 - [Quality, Cost & Latency Measurement](https://learn.significanthobbies.com/curriculum/concepts/quality-cost-latency-measurement) — Task success, calibrated quality, token and tool cost, latency distributions, reliability, and Pareto frontiers.
 
+### Practice drills
+
+- [Diff two prompt versions](https://learn.significanthobbies.com/curriculum/drills/prompt-version-diff)
+- [Design exercise: AI Regression Testing](https://learn.significanthobbies.com/curriculum/drills/practice-ai-regression-testing)
+- [Design exercise: Hallucination & Failure Detection](https://learn.significanthobbies.com/curriculum/drills/practice-hallucination-failure-detection)
+- [Design exercise: Quality, Cost & Latency Measurement](https://learn.significanthobbies.com/curriculum/drills/practice-quality-cost-latency-measurement)
+
 
 
 ## Milestone 3: Weeks 9-12 — Reliability, verification, and synthesis
@@ -67,6 +98,13 @@ Test failure modes, measure outcomes, and ship the synthesis artifact.
 - [Tracing & Replay](https://learn.significanthobbies.com/curriculum/concepts/tracing-replay) — Deterministic inputs, event logs, snapshots, prompt/model versions, tool fixtures, and counterfactual re-execution.
 - [Evidence-backed Verification](https://learn.significanthobbies.com/curriculum/concepts/evidence-backed-verification) — Claims, source provenance, executable checks, screenshots, diffs, test outputs, and acceptance criteria.
 - [Human Review Systems](https://learn.significanthobbies.com/curriculum/concepts/human-review-systems) — Review queues, risk routing, disagreement, calibration, escalation, auditability, and learning from corrections.
+
+### Practice drills
+
+- [Design exercise: Agent Observability](https://learn.significanthobbies.com/curriculum/drills/practice-agent-observability)
+- [Design exercise: Tracing & Replay](https://learn.significanthobbies.com/curriculum/drills/practice-tracing-replay)
+- [Design exercise: Evidence-backed Verification](https://learn.significanthobbies.com/curriculum/drills/practice-evidence-backed-verification)
+- [Design exercise: Human Review Systems](https://learn.significanthobbies.com/curriculum/drills/practice-human-review-systems)
 
 ### Build evidence
 

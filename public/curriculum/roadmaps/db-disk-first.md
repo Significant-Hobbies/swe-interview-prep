@@ -33,6 +33,21 @@ Concepts the later milestones depend on. Without these the planner cannot serve 
 - [Top-k Vector Search](https://learn.significanthobbies.com/curriculum/concepts/topk-vector-search) — Returning the k nearest vectors to a query, exact or approximate.
 - [Brute-Force Vector DB](https://learn.significanthobbies.com/curriculum/concepts/brute-force-vector-db) — Exact nearest-neighbour search by scanning every vector — the correctness baseline.
 
+### Practice drills
+
+- [Spot the update anomaly](https://learn.significanthobbies.com/curriculum/drills/find-the-anomaly)
+- [Why LRU-K survives a scan](https://learn.significanthobbies.com/curriculum/drills/lru-k-eviction)
+- [Detect write skew under snapshot isolation](https://learn.significanthobbies.com/curriculum/drills/detect-write-skew)
+- [Pick the join the planner should pick](https://learn.significanthobbies.com/curriculum/drills/pick-a-join-strategy)
+- [Embed a corpus and search it](https://learn.significanthobbies.com/curriculum/drills/embed-and-search)
+- [L7 load balancer](https://learn.significanthobbies.com/curriculum/drills/design-load-balancer)
+- [Calculate a TF-IDF score by hand](https://learn.significanthobbies.com/curriculum/drills/calculate-tfidf)
+- [Build a search tokenizer](https://learn.significanthobbies.com/curriculum/drills/build-tokenizer)
+- [Implement similarity metrics](https://learn.significanthobbies.com/curriculum/drills/implement-similarity-metrics)
+- [Consistent-hash key router](https://learn.significanthobbies.com/curriculum/drills/design-consistent-hashing)
+- [Top-k with a bounded heap](https://learn.significanthobbies.com/curriculum/drills/implement-topk-heap)
+- [Build a brute-force vector index](https://learn.significanthobbies.com/curriculum/drills/build-brute-force-index)
+
 
 
 ## Milestone 2: Phase 0-1 — Thesis + hardware
@@ -42,6 +57,8 @@ Frame active state vs stored data; understand CPU cache, DRAM, NVMe, page cache,
 ### Concepts
 
 - [Storage Engines](https://learn.significanthobbies.com/curriculum/concepts/storage-retrieval) — B-tree vs LSM, indexing, WAL.
+
+
 
 
 
@@ -55,6 +72,10 @@ Pages, B+trees, WAL, buffer pools, recovery.
 - [Write-Ahead Log](https://learn.significanthobbies.com/curriculum/concepts/wal) — Append-only durability log written before the data pages.
 - [Storage Engines](https://learn.significanthobbies.com/curriculum/concepts/storage-retrieval) — B-tree vs LSM, indexing, WAL.
 - [Transaction Processing](https://learn.significanthobbies.com/curriculum/concepts/transaction-processing) — ACID, MVCC, isolation anomalies, locking, optimistic control, serializability, commit, and recovery.
+
+### Practice drills
+
+- [Design exercise: Transaction Processing](https://learn.significanthobbies.com/curriculum/drills/practice-transaction-processing)
 
 ### Build evidence
 
@@ -71,6 +92,8 @@ Memtables, SSTables, Bloom filters, compaction, read/write/space amplification.
 
 
 
+
+
 ## Milestone 5: Phase 4-5 — Columnar execution + ClickHouse
 
 Vectorized execution, projection/filter pushdown, external operators, MergeTree internals.
@@ -80,6 +103,10 @@ Vectorized execution, projection/filter pushdown, external operators, MergeTree 
 - [Columnar Storage](https://learn.significanthobbies.com/curriculum/concepts/columnar-storage) — Column-oriented layout for analytics: compression and vectorized scans.
 - [Secondary Indexes](https://learn.significanthobbies.com/curriculum/concepts/secondary-index) — Extra indexes for non-primary-key lookups, and what they cost on writes.
 - [Query Execution & Optimization](https://learn.significanthobbies.com/curriculum/concepts/query-execution-optimization) — Logical and physical plans, cardinality estimation, join ordering, indexes, vectorized execution, and spilling.
+
+### Practice drills
+
+- [Design exercise: Query Execution & Optimization](https://learn.significanthobbies.com/curriculum/drills/practice-query-execution-optimization)
 
 ### Build evidence
 
@@ -94,6 +121,10 @@ Storage/compute separation, shuffle, slots/warehouses, result caching.
 - [Object Storage](https://learn.significanthobbies.com/curriculum/concepts/object-storage) — S3-style blob storage: cheap, durable, high-latency, immutable objects.
 - [Sharding](https://learn.significanthobbies.com/curriculum/concepts/sharding) — Range/hash/geo partitioning.
 - [Data Warehouses & Lakehouses](https://learn.significanthobbies.com/curriculum/concepts/warehouses-lakehouses) — Columnar files, table formats, storage-compute separation, batch execution, metadata, governance, and lakehouse architecture.
+
+### Practice drills
+
+- [Design exercise: Data Warehouses & Lakehouses](https://learn.significanthobbies.com/curriculum/drills/practice-warehouses-lakehouses)
 
 ### Build evidence
 
@@ -113,6 +144,8 @@ Inverted indexes, BM25, HNSW, IVF, PQ, DiskANN, recall/latency/memory tradeoff.
 
 
 
+
+
 ## Milestone 8: Phase 8 — Distributed correctness
 
 Replication, Raft/Paxos, MVCC across nodes, 2PC, serializability.
@@ -123,6 +156,8 @@ Replication, Raft/Paxos, MVCC across nodes, 2PC, serializability.
 - [Consensus](https://learn.significanthobbies.com/curriculum/concepts/consensus) — Raft, Paxos, leader election.
 - [CAP & Consistency Models](https://learn.significanthobbies.com/curriculum/concepts/cap-theorem) — Strong/eventual/causal, PACELC.
 - [Distributed Infra](https://learn.significanthobbies.com/curriculum/concepts/distributed-infra) — Service discovery, orchestration.
+
+
 
 
 

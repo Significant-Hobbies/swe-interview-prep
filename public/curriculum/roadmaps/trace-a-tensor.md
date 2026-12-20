@@ -23,6 +23,11 @@ Explain how values become tensors and how a forward computation creates the work
 - [Data Representation](https://learn.significanthobbies.com/curriculum/concepts/data-representation) — Binary and hexadecimal, two's complement, IEEE-754 floating point, Unicode, byte order, and serialized bytes.
 - [Backpropagation](https://learn.significanthobbies.com/curriculum/concepts/ml-backprop) — Chain rule, autograd, forward/backward passes.
 
+### Practice drills
+
+- [Encode a binary compatibility fixture](https://learn.significanthobbies.com/curriculum/drills/practice-data-representation)
+- [Chain rule on a tiny graph](https://learn.significanthobbies.com/curriculum/drills/ml-chain-rule-gate)
+
 
 
 ## Milestone 2: Week 2 — Move and execute
@@ -36,6 +41,13 @@ Locate tensor data across the memory hierarchy and profile the runtime before ch
 - [Inference Hardware](https://learn.significanthobbies.com/curriculum/concepts/inference-hardware) — GPUs, TPUs, NPUs, CPUs, memory bandwidth, interconnects, topology, precision support, and deployment fit.
 - [GPU Utilization](https://learn.significanthobbies.com/curriculum/concepts/gpu-utilization) — Compute occupancy, memory bandwidth, kernel launch overhead, tensor parallelism, profiling, and saturation.
 
+### Practice drills
+
+- [Design exercise: Compute, Memory & Storage Hierarchy](https://learn.significanthobbies.com/curriculum/drills/practice-compute-memory-storage-hierarchy)
+- [Design exercise: Runtime & Performance Engineering](https://learn.significanthobbies.com/curriculum/drills/practice-runtime-performance-engineering)
+- [Design exercise: Inference Hardware](https://learn.significanthobbies.com/curriculum/drills/practice-inference-hardware)
+- [Design exercise: GPU Utilization](https://learn.significanthobbies.com/curriculum/drills/practice-gpu-utilization)
+
 
 
 ## Milestone 3: Week 3 — Change the work
@@ -46,6 +58,11 @@ Reduce data movement or numerical work with hardware-aware kernels and model rep
 
 - [FlashAttention & Attention Kernels](https://learn.significanthobbies.com/curriculum/concepts/flashattention-kernels) — IO-aware tiling, fused kernels, SRAM/HBM movement, numerical stability, and hardware-aware attention.
 - [Model Quantization](https://learn.significanthobbies.com/curriculum/concepts/model-quantization) — Post-training and quantization-aware methods, integer and low-bit formats, calibration, kernels, and quality trade-offs.
+
+### Practice drills
+
+- [Design exercise: FlashAttention & Attention Kernels](https://learn.significanthobbies.com/curriculum/drills/practice-flashattention-kernels)
+- [Design exercise: Model Quantization](https://learn.significanthobbies.com/curriculum/drills/practice-model-quantization)
 
 
 
@@ -58,6 +75,12 @@ Connect engine scheduling to latency, throughput, utilization, quality, and cost
 - [vLLM & Inference Engines](https://learn.significanthobbies.com/curriculum/concepts/inference-engines) — Request scheduling, model execution, memory management, distributed serving, APIs, and engine architecture.
 - [Continuous Batching](https://learn.significanthobbies.com/curriculum/concepts/continuous-batching) — Iteration-level scheduling, dynamic admission, prefill/decode interleaving, chunked prefill, and fairness.
 - [Inference Cost & Latency Optimization](https://learn.significanthobbies.com/curriculum/concepts/inference-cost-latency) — Time to first token, inter-token latency, throughput, tail latency, utilization, quality, and cost per request.
+
+### Practice drills
+
+- [Design exercise: vLLM & Inference Engines](https://learn.significanthobbies.com/curriculum/drills/practice-inference-engines)
+- [Design exercise: Continuous Batching](https://learn.significanthobbies.com/curriculum/drills/practice-continuous-batching)
+- [Design exercise: Inference Cost & Latency Optimization](https://learn.significanthobbies.com/curriculum/drills/practice-inference-cost-latency)
 
 ### Build evidence
 

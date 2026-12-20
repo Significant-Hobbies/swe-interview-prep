@@ -43,6 +43,31 @@ Build the domain vocabulary and explain the core mechanisms from first principle
 - [Vision Models](https://learn.significanthobbies.com/curriculum/concepts/vision-models) — Classification, detection, segmentation, embeddings, vision transformers, data augmentation, and visual evaluation.
 - [Voice & Audio Systems](https://learn.significanthobbies.com/curriculum/concepts/voice-audio-systems) — Capture, codecs, streaming, speech recognition, synthesis, turn detection, noise handling, latency, and conversational UX.
 
+### Practice drills
+
+- [Dot product and matmul shapes](https://learn.significanthobbies.com/curriculum/drills/ml-dot-matmul-shapes)
+- [One SGD step on a quadratic](https://learn.significanthobbies.com/curriculum/drills/ml-sgd-step-quadratic)
+- [Chain rule on a tiny graph](https://learn.significanthobbies.com/curriculum/drills/ml-chain-rule-gate)
+- [Softmax and cross-entropy loss](https://learn.significanthobbies.com/curriculum/drills/ml-softmax-cross-entropy)
+- [AdamW vs L2-on-gradient](https://learn.significanthobbies.com/curriculum/drills/ml-adamw-weight-decay)
+- [One BPE merge step](https://learn.significanthobbies.com/curriculum/drills/ml-bpe-merge-step)
+- [Perplexity from average NLL](https://learn.significanthobbies.com/curriculum/drills/ml-perplexity-from-nll)
+- [Sinusoidal position encoding](https://learn.significanthobbies.com/curriculum/drills/ml-sinusoidal-position)
+- [Scaled dot-product attention weights](https://learn.significanthobbies.com/curriculum/drills/ml-scaled-dot-attention)
+- [Split embedding across heads](https://learn.significanthobbies.com/curriculum/drills/ml-multi-head-split)
+- [Pre-LayerNorm residual block](https://learn.significanthobbies.com/curriculum/drills/ml-pre-norm-residual)
+- [Overfit a single batch sanity check](https://learn.significanthobbies.com/curriculum/drills/ml-overfit-sanity-check)
+- [Checkpoint must include optimizer state](https://learn.significanthobbies.com/curriculum/drills/ml-checkpoint-resume)
+- [WASM linear memory growth](https://learn.significanthobbies.com/curriculum/drills/ml-wasm-linear-memory)
+- [Apply Bayes' rule](https://learn.significanthobbies.com/curriculum/drills/conditional-probability-bayes)
+- [Summarize a small dataset](https://learn.significanthobbies.com/curriculum/drills/summarize-dataset-stats)
+- [Estimate training token budget](https://learn.significanthobbies.com/curriculum/drills/ml-token-budget-estimate)
+- [LoRA parameter count](https://learn.significanthobbies.com/curriculum/drills/ml-lora-param-count)
+- [Design exercise: Model Quantization](https://learn.significanthobbies.com/curriculum/drills/practice-model-quantization)
+- [Design exercise: Multimodal Models](https://learn.significanthobbies.com/curriculum/drills/practice-multimodal-models)
+- [Design exercise: Vision Models](https://learn.significanthobbies.com/curriculum/drills/practice-vision-models)
+- [Design exercise: Voice & Audio Systems](https://learn.significanthobbies.com/curriculum/drills/practice-voice-audio-systems)
+
 
 
 ## Milestone 2: Weeks 5-8 — Production systems and trade-offs
@@ -54,6 +79,12 @@ Design the production path, including resource, scale, safety, and operability t
 - [Pose & Motion Tracking](https://learn.significanthobbies.com/curriculum/concepts/pose-motion-tracking) — Landmarks, skeletons, optical flow, temporal smoothing, identity tracking, calibration, occlusion, and latency.
 - [Image & Video Generation](https://learn.significanthobbies.com/curriculum/concepts/image-video-generation) — Diffusion and transformer generation, conditioning, latent spaces, control, consistency, safety, and media evaluation.
 - [Local & On-device Inference](https://learn.significanthobbies.com/curriculum/concepts/local-on-device-inference) — llama.cpp, WebGPU, mobile accelerators, model formats, privacy, offline operation, and constrained memory.
+
+### Practice drills
+
+- [Design exercise: Pose & Motion Tracking](https://learn.significanthobbies.com/curriculum/drills/practice-pose-motion-tracking)
+- [Design exercise: Image & Video Generation](https://learn.significanthobbies.com/curriculum/drills/practice-image-video-generation)
+- [Design exercise: Local & On-device Inference](https://learn.significanthobbies.com/curriculum/drills/practice-local-on-device-inference)
 
 
 
@@ -67,6 +98,13 @@ Test failure modes, measure outcomes, and ship the synthesis artifact.
 - [Spatial Interfaces](https://learn.significanthobbies.com/curriculum/concepts/spatial-interfaces) — Coordinate systems, anchors, tracking, depth, occlusion, hand/eye input, world understanding, and spatial UI.
 - [Human-Computer Interaction](https://learn.significanthobbies.com/curriculum/concepts/human-computer-interaction) — Human perception, cognition, motor control, interaction techniques, accessibility, evaluation, and responsible design.
 - [WebGPU Compute](https://learn.significanthobbies.com/curriculum/concepts/ml-webgpu) — WGSL, compute kernels, matmul, CPU parity.
+
+### Practice drills
+
+- [Design exercise: Robotics Systems](https://learn.significanthobbies.com/curriculum/drills/practice-robotics-systems)
+- [Design exercise: Spatial Interfaces](https://learn.significanthobbies.com/curriculum/drills/practice-spatial-interfaces)
+- [Design exercise: Human-Computer Interaction](https://learn.significanthobbies.com/curriculum/drills/practice-human-computer-interaction)
+- [WebGPU buffer upload size](https://learn.significanthobbies.com/curriculum/drills/ml-webgpu-buffer-alignment)
 
 ### Build evidence
 

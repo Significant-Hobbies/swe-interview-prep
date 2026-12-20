@@ -25,6 +25,13 @@ Leadership, ownership, customer obsession, innovation.
 - [Customer Obsession](https://learn.significanthobbies.com/curriculum/concepts/customer-obsession) — User-centered tradeoffs.
 - [Innovation](https://learn.significanthobbies.com/curriculum/concepts/innovation-and-creativity) — Novel solutions, experimentation.
 
+### Practice drills
+
+- [STAR: leadership story](https://learn.significanthobbies.com/curriculum/drills/star-leadership)
+- [STAR: end-to-end ownership](https://learn.significanthobbies.com/curriculum/drills/star-ownership)
+- [STAR: acting on customer feedback](https://learn.significanthobbies.com/curriculum/drills/star-customer-feedback)
+- [STAR: an unconventional idea](https://learn.significanthobbies.com/curriculum/drills/star-innovation)
+
 
 
 ## Milestone 2: Days 11-20 — Working with people
@@ -37,6 +44,12 @@ Teamwork, conflict, communication.
 - [Conflict Resolution](https://learn.significanthobbies.com/curriculum/concepts/conflict-resolution) — Disagreement handling.
 - [Communication](https://learn.significanthobbies.com/curriculum/concepts/communication) — Written/verbal, audience adaptation.
 
+### Practice drills
+
+- [STAR: cross-team collab](https://learn.significanthobbies.com/curriculum/drills/star-cross-team)
+- [STAR: peer conflict](https://learn.significanthobbies.com/curriculum/drills/star-conflict)
+- [STAR: explaining to a non-expert](https://learn.significanthobbies.com/curriculum/drills/star-communication)
+
 
 
 ## Milestone 3: Days 21-30 — Judgment under pressure
@@ -48,3 +61,9 @@ Decision-making, failure, prioritisation.
 - [Decision Making](https://learn.significanthobbies.com/curriculum/concepts/problem-solving-and-decision-making) — Tradeoffs under uncertainty.
 - [Failure & Learning](https://learn.significanthobbies.com/curriculum/concepts/failure-and-learning) — Owning mistakes, post-mortem.
 - [Prioritization](https://learn.significanthobbies.com/curriculum/concepts/time-management-and-prioritization) — Eisenhower, OKR alignment.
+
+### Practice drills
+
+- [STAR: tough decision](https://learn.significanthobbies.com/curriculum/drills/star-tough-decision)
+- [STAR: a real failure](https://learn.significanthobbies.com/curriculum/drills/star-failure)
+- [STAR: ruthless prioritization](https://learn.significanthobbies.com/curriculum/drills/star-prioritization)

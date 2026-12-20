@@ -60,6 +60,36 @@ describe('public curriculum publication', () => {
     }
   });
 
+  it('links assigned drills in milestone order on the public roadmap and its Markdown companion', () => {
+    for (const roadmap of roadmapsData.roadmaps) {
+      const stem = resolve(root, 'public/curriculum/roadmaps', roadmap.id);
+      const html = readFileSync(stem + '.html', 'utf8');
+      const md = readFileSync(stem + '.md', 'utf8');
+      const articles = html.split('<article class="milestone">').slice(1);
+      const sections = md.split('## Milestone ').slice(1);
+      expect(articles).toHaveLength(roadmap.milestones.length);
+      expect(sections).toHaveLength(roadmap.milestones.length);
+      roadmap.milestones.forEach(({ drills }, index) => {
+        const links = (text: string, prefix: string) =>
+          [...text.matchAll(new RegExp(prefix + '/curriculum/drills/([a-z0-9-]+)', 'g'))].map(
+            (match) => match[1]
+          );
+        expect(links(articles[index], 'href="')).toEqual(drills);
+        expect(links(sections[index], 'https://learn[.]significanthobbies[.]com')).toEqual(drills);
+        expect(articles[index].includes('<h4>Practice drills</h4>')).toBe(drills.length > 0);
+        expect(sections[index].includes('### Practice drills')).toBe(drills.length > 0);
+      });
+      if (roadmap.id === 'hld-practice') {
+        expect(html).toContain(
+          '<title>HLD Practice — 30-Day System Design Roadmap | SWE Prep</title>'
+        );
+        expect(html.split('<h2>How to work this roadmap')[0]).toContain(
+          'href="/curriculum/drills/design-load-balancer"'
+        );
+      }
+    }
+  });
+
   it('keeps catalog and homepage summary counts aligned', () => {
     expect(catalog.counts).toEqual(manifest.counts);
     expect(curriculumSummary.counts).toEqual(manifest.counts);

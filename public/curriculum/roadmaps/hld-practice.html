@@ -3,19 +3,19 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>HLD Practice | SWE Prep</title>
+    <title>HLD Practice — 30-Day System Design Roadmap | SWE Prep</title>
     <meta name="description" content="A 30-day sprint through high-level system design. Primitives first (load balancing, consistent hashing, consensus), then full-stack &quot;design X&quot; cases. End…">
     <meta name="ai-summary" content="A 30-day sprint through high-level system design. Primitives first (load balancing, consistent hashing, consensus), then full-stack &quot;design X&quot; cases. End…">
     <link rel="alternate" type="text/markdown" href="https://learn.significanthobbies.com/curriculum/roadmaps/hld-practice.md">
     <link rel="canonical" href="https://learn.significanthobbies.com/curriculum/roadmaps/hld-practice">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="SWE Interview Prep">
-    <meta property="og:title" content="HLD Practice | SWE Prep">
+    <meta property="og:title" content="HLD Practice — 30-Day System Design Roadmap | SWE Prep">
     <meta property="og:description" content="A 30-day sprint through high-level system design. Primitives first (load balancing, consistent hashing, consensus), then full-stack &quot;design X&quot; cases. End…">
     <meta property="og:url" content="https://learn.significanthobbies.com/curriculum/roadmaps/hld-practice">
     <meta property="og:image" content="https://learn.significanthobbies.com/og-image.svg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="HLD Practice | SWE Prep">
+    <meta name="twitter:title" content="HLD Practice — 30-Day System Design Roadmap | SWE Prep">
     <meta name="twitter:description" content="A 30-day sprint through high-level system design. Primitives first (load balancing, consistent hashing, consensus), then full-stack &quot;design X&quot; cases. End…">
     <meta name="twitter:image" content="https://learn.significanthobbies.com/og-image.svg">
     <link rel="stylesheet" href="/curriculum/styles.css">
@@ -51,6 +51,7 @@
       <article>
     <p class="eyebrow">30d roadmap · 4 milestones</p>
     <h1>HLD Practice</h1>
+    <p><a href="/curriculum/drills/design-load-balancer">Design a load balancer →</a> Choose how to route requests and explain what happens when a server fails.</p>
     <p class="lede">A 30-day sprint through high-level system design. Primitives first (load balancing, consistent hashing, consensus), then full-stack &quot;design X&quot; cases. End comfortable scoping requirements, capacity, storage choice, queue boundaries, and failure modes.</p>
     <p><strong>Outcome:</strong> Be able to design X — feed, chat, ride-hailing, search — under a 45-minute clock with credible numbers.</p>
     <div class="pills"><span>System Design</span></div>
@@ -68,6 +69,7 @@
           <p>Concepts the later milestones depend on. Without these the planner cannot serve the rest of this roadmap.</p>
           <h4>Concepts</h4>
           <ul class="link-list"><li><a href="/curriculum/concepts/cdn-edge-delivery">CDN &amp; Edge Delivery</a></li><li><a href="/curriculum/concepts/rate-limiting">Rate Limiting</a></li><li><a href="/curriculum/concepts/rate-limiter-design">Rate Limiter Design</a></li><li><a href="/curriculum/concepts/unique-id-generation">Unique ID Generation</a></li><li><a href="/curriculum/concepts/capacity-estimation">Capacity Estimation</a></li><li><a href="/curriculum/concepts/requirements-scoping">Requirements Scoping</a></li><li><a href="/curriculum/concepts/embeddings">Embeddings</a></li><li><a href="/curriculum/concepts/http-lifecycle">HTTP Lifecycle</a></li><li><a href="/curriculum/concepts/message-queues">Message Queues</a></li><li><a href="/curriculum/concepts/object-storage">Object Storage</a></li><li><a href="/curriculum/concepts/rag">RAG</a></li><li><a href="/curriculum/concepts/replication">Replication</a></li><li><a href="/curriculum/concepts/sharding">Sharding</a></li><li><a href="/curriculum/concepts/tokenization">Tokenization</a></li><li><a href="/curriculum/concepts/vector-similarity">Vector Similarity</a></li><li><a href="/curriculum/concepts/caching">Caching</a></li><li><a href="/curriculum/concepts/inverted-index">Inverted Index</a></li><li><a href="/curriculum/concepts/tf-idf">TF-IDF</a></li><li><a href="/curriculum/concepts/bm25">BM25</a></li><li><a href="/curriculum/concepts/hybrid-search">Hybrid Search</a></li></ul>
+          <h4>Practice drills</h4><ul class="link-list"><li><a href="/curriculum/drills/cache-key-and-ttl">Decide the edge cache key</a></li><li><a href="/curriculum/drills/implement-token-bucket">Implement a token-bucket rate limiter</a></li><li><a href="/curriculum/drills/token-bucket-limiter">Token bucket rate limiter</a></li><li><a href="/curriculum/drills/snowflake-id-layout">Pack and unpack a Snowflake id</a></li><li><a href="/curriculum/drills/size-a-write-heavy-service">Size a write-heavy service</a></li><li><a href="/curriculum/drills/classify-requirements">Split functional from non-functional</a></li><li><a href="/curriculum/drills/embed-and-search">Embed a corpus and search it</a></li><li><a href="/curriculum/drills/http-idempotent-retry">Idempotent POST retry</a></li><li><a href="/curriculum/drills/queue-backpressure">Queue backpressure</a></li><li><a href="/curriculum/drills/object-key-layout">Object key layout</a></li><li><a href="/curriculum/drills/build-rag-pipeline">Build a minimal RAG pipeline</a></li><li><a href="/curriculum/drills/replication-lag-read">Read-your-writes under lag</a></li><li><a href="/curriculum/drills/shard-key-choice">Pick a shard key</a></li><li><a href="/curriculum/drills/build-tokenizer">Build a search tokenizer</a></li><li><a href="/curriculum/drills/implement-similarity-metrics">Implement similarity metrics</a></li><li><a href="/curriculum/drills/cache-stampede">Cache stampede</a></li><li><a href="/curriculum/drills/build-inverted-index">Build an inverted index</a></li><li><a href="/curriculum/drills/calculate-tfidf">Calculate a TF-IDF score by hand</a></li><li><a href="/curriculum/drills/calculate-bm25-score">Calculate a BM25 score by hand</a></li><li><a href="/curriculum/drills/implement-rrf">Implement reciprocal rank fusion</a></li></ul>
 
         </article><article class="milestone">
           <p class="eyebrow">Milestone 2</p>
@@ -75,6 +77,7 @@
           <p>The building blocks every HLD answer relies on.</p>
           <h4>Concepts</h4>
           <ul class="link-list"><li><a href="/curriculum/concepts/load-balancing">Load Balancing</a></li><li><a href="/curriculum/concepts/consistent-hashing">Consistent Hashing</a></li><li><a href="/curriculum/concepts/consensus">Consensus</a></li></ul>
+          <h4>Practice drills</h4><ul class="link-list"><li><a href="/curriculum/drills/design-load-balancer">L7 load balancer</a></li><li><a href="/curriculum/drills/design-consistent-hashing">Consistent-hash key router</a></li><li><a href="/curriculum/drills/design-leader-election">Leader election walkthrough</a></li></ul>
 
         </article><article class="milestone">
           <p class="eyebrow">Milestone 3</p>
@@ -82,6 +85,7 @@
           <p>Storage, infra, messaging — what sits behind the LB.</p>
           <h4>Concepts</h4>
           <ul class="link-list"><li><a href="/curriculum/concepts/distributed-infra">Distributed Infra</a></li><li><a href="/curriculum/concepts/messaging-realtime">Real-time Systems</a></li></ul>
+          <h4>Practice drills</h4><ul class="link-list"><li><a href="/curriculum/drills/design-rate-limiter">Distributed rate limiter</a></li><li><a href="/curriculum/drills/design-chat-system">Realtime chat system</a></li></ul>
 
         </article><article class="milestone">
           <p class="eyebrow">Milestone 4</p>
@@ -89,6 +93,7 @@
           <p>Walk a complete &quot;design X&quot; with capacity, storage choice, and failure modes.</p>
           <h4>Concepts</h4>
           <ul class="link-list"><li><a href="/curriculum/concepts/social-media">Feed Systems</a></li><li><a href="/curriculum/concepts/streaming-media">Streaming Media</a></li><li><a href="/curriculum/concepts/location-transport">Geo Systems</a></li><li><a href="/curriculum/concepts/collaboration-productivity">Collaboration Systems</a></li><li><a href="/curriculum/concepts/search-platform-design">Search Platform Design</a></li><li><a href="/curriculum/concepts/rag-system-design">RAG System Design</a></li></ul>
+          <h4>Practice drills</h4><ul class="link-list"><li><a href="/curriculum/drills/design-news-feed">News feed (Twitter-style)</a></li><li><a href="/curriculum/drills/design-video-streaming">Video streaming (Netflix-style)</a></li><li><a href="/curriculum/drills/design-ride-sharing">Ride-sharing dispatch</a></li><li><a href="/curriculum/drills/design-collaborative-editor">Collaborative doc editor</a></li><li><a href="/curriculum/drills/design-search-platform">Search platform end-to-end</a></li><li><a href="/curriculum/drills/design-rag-system">Production RAG pipeline</a></li></ul>
 
         </article>
     </section>
