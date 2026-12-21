@@ -553,7 +553,7 @@
       "repoName": "Tech Interview Handbook",
       "sectionId": "apps-website-contents-algorithms-linked-list-md",
       "title": "Linked List",
-      "snippet": "--- id: linked-list title: Linked list cheatsheet for coding interviews description: Linked list study guide for coding interviews, including practice questions, techniques, time complexity, and recommended resources keywords:…"
+      "snippet": "…image: /social/algorithms/algorithms-linked-list.png title: Linked list cheatsheet for coding interviews description: Linked list study guide for coding interviews, including practice questions, techniques, time complexity, and recommended resources keywords:…"
     }
   ],
   "trees": [
@@ -728,7 +728,7 @@
       "repoName": "Tech Interview Handbook",
       "sectionId": "apps-website-contents-behavioral-interview-questions-md",
       "title": "Behavioral Interview Questions",
-      "snippet": "--- id: behavioral-interview-questions title: The 30 most common Software Engineer behavioral interview questions description: How to prepare for Software Engineer behavioral interviews keywords: […"
+      "snippet": "--- id: behavioral-interview-questions image: /social/behavioral-interview-questions.png title: The 30 most common Software Engineer behavioral interview questions description: How to prepare for Soft…"
     }
   ],
   "conflict-resolution": [
@@ -751,7 +751,7 @@
       "repoName": "Tech Interview Handbook",
       "sectionId": "apps-website-contents-behavioral-interview-questions-md",
       "title": "Behavioral Interview Questions",
-      "snippet": "--- id: behavioral-interview-questions title: The 30 most common Software Engineer behavioral interview questions description: How to prepare for Software Engineer behavioral interviews keywords: […"
+      "snippet": "--- id: behavioral-interview-questions image: /social/behavioral-interview-questions.png title: The 30 most common Software Engineer behavioral interview questions description: How to prepare for Soft…"
     }
   ],
   "problem-solving-and-decision-making": [
@@ -760,21 +760,21 @@
       "repoName": "Tech Interview Handbook",
       "sectionId": "apps-website-contents-behavioral-interview-questions-md",
       "title": "Behavioral Interview Questions",
-      "snippet": "--- id: behavioral-interview-questions title: The 30 most common Software Engineer behavioral interview questions description: How to prepare for Software Engineer behavioral interviews keywords: […"
+      "snippet": "--- id: behavioral-interview-questions image: /social/behavioral-interview-questions.png title: The 30 most common Software Engineer behavioral interview questions description: How to prepare for Soft…"
     },
     {
       "repoId": "tech-interview-handbook",
       "repoName": "Tech Interview Handbook",
       "sectionId": "apps-website-contents-behavioral-interview-rubrics-md",
       "title": "Behavioral Interview Rubrics",
-      "snippet": "--- id: behavioral-interview-rubrics title: How candidates are evaluated in behavioral interviews at top tech companies description: Detailed behavioral interview rubrics collated from big tech compan…"
+      "snippet": "--- id: behavioral-interview-rubrics image: /social/behavioral-interview-rubrics.png title: How candidates are evaluated in behavioral interviews at top tech companies description: Detailed behavioral…"
     },
     {
       "repoId": "tech-interview-handbook",
       "repoName": "Tech Interview Handbook",
       "sectionId": "apps-website-contents-behavioral-interview-senior-candidates-md",
       "title": "Behavioral Interview Senior Candidates",
-      "snippet": "--- id: behavioral-interview-senior-candidates title: 'Behavioral interviews for senior candidates' description: How to prepare for Software Engineer behavioral interviews as a senior candidate keywor…"
+      "snippet": "--- id: behavioral-interview-senior-candidates image: /social/behavioral-interview-senior-candidates.png title: 'Behavioral interviews for senior candidates' description: How to prepare for Software E…"
     }
   ],
   "teamwork-and-collaboration": [
@@ -797,7 +797,7 @@
       "repoName": "Tech Interview Handbook",
       "sectionId": "apps-website-contents-behavioral-interview-questions-md",
       "title": "Behavioral Interview Questions",
-      "snippet": "--- id: behavioral-interview-questions title: The 30 most common Software Engineer behavioral interview questions description: How to prepare for Software Engineer behavioral interviews keywords: […"
+      "snippet": "--- id: behavioral-interview-questions image: /social/behavioral-interview-questions.png title: The 30 most common Software Engineer behavioral interview questions description: How to prepare for Soft…"
     }
   ],
   "failure-and-learning": [
@@ -806,21 +806,21 @@
       "repoName": "Tech Interview Handbook",
       "sectionId": "apps-website-contents-behavioral-interview-questions-md",
       "title": "Behavioral Interview Questions",
-      "snippet": "--- id: behavioral-interview-questions title: The 30 most common Software Engineer behavioral interview questions description: How to prepare for Software Engineer behavioral interviews keywords: […"
+      "snippet": "--- id: behavioral-interview-questions image: /social/behavioral-interview-questions.png title: The 30 most common Software Engineer behavioral interview questions description: How to prepare for Soft…"
     },
     {
       "repoId": "tech-interview-handbook",
       "repoName": "Tech Interview Handbook",
       "sectionId": "apps-website-contents-behavioral-interview-rubrics-md",
       "title": "Behavioral Interview Rubrics",
-      "snippet": "--- id: behavioral-interview-rubrics title: How candidates are evaluated in behavioral interviews at top tech companies description: Detailed behavioral interview rubrics collated from big tech compan…"
+      "snippet": "--- id: behavioral-interview-rubrics image: /social/behavioral-interview-rubrics.png title: How candidates are evaluated in behavioral interviews at top tech companies description: Detailed behavioral…"
     },
     {
       "repoId": "tech-interview-handbook",
       "repoName": "Tech Interview Handbook",
       "sectionId": "apps-website-contents-behavioral-interview-senior-candidates-md",
       "title": "Behavioral Interview Senior Candidates",
-      "snippet": "--- id: behavioral-interview-senior-candidates title: 'Behavioral interviews for senior candidates' description: How to prepare for Software Engineer behavioral interviews as a senior candidate keywor…"
+      "snippet": "--- id: behavioral-interview-senior-candidates image: /social/behavioral-interview-senior-candidates.png title: 'Behavioral interviews for senior candidates' description: How to prepare for Software E…"
     }
   ],
   "communication": [
@@ -852,21 +852,21 @@
       "repoName": "Tech Interview Handbook",
       "sectionId": "apps-website-contents-behavioral-interview-questions-md",
       "title": "Behavioral Interview Questions",
-      "snippet": "--- id: behavioral-interview-questions title: The 30 most common Software Engineer behavioral interview questions description: How to prepare for Software Engineer behavioral interviews keywords: […"
+      "snippet": "--- id: behavioral-interview-questions image: /social/behavioral-interview-questions.png title: The 30 most common Software Engineer behavioral interview questions description: How to prepare for Soft…"
     },
     {
       "repoId": "tech-interview-handbook",
       "repoName": "Tech Interview Handbook",
       "sectionId": "apps-website-contents-behavioral-interview-rubrics-md",
       "title": "Behavioral Interview Rubrics",
-      "snippet": "--- id: behavioral-interview-rubrics title: How candidates are evaluated in behavioral interviews at top tech companies description: Detailed behavioral interview rubrics collated from big tech compan…"
+      "snippet": "--- id: behavioral-interview-rubrics image: /social/behavioral-interview-rubrics.png title: How candidates are evaluated in behavioral interviews at top tech companies description: Detailed behavioral…"
     },
     {
       "repoId": "tech-interview-handbook",
       "repoName": "Tech Interview Handbook",
       "sectionId": "apps-website-contents-behavioral-interview-senior-candidates-md",
       "title": "Behavioral Interview Senior Candidates",
-      "snippet": "--- id: behavioral-interview-senior-candidates title: 'Behavioral interviews for senior candidates' description: How to prepare for Software Engineer behavioral interviews as a senior candidate keywor…"
+      "snippet": "--- id: behavioral-interview-senior-candidates image: /social/behavioral-interview-senior-candidates.png title: 'Behavioral interviews for senior candidates' description: How to prepare for Software E…"
     }
   ],
   "innovation-and-creativity": [
@@ -875,21 +875,21 @@
       "repoName": "Tech Interview Handbook",
       "sectionId": "apps-website-contents-behavioral-interview-questions-md",
       "title": "Behavioral Interview Questions",
-      "snippet": "--- id: behavioral-interview-questions title: The 30 most common Software Engineer behavioral interview questions description: How to prepare for Software Engineer behavioral interviews keywords: […"
+      "snippet": "--- id: behavioral-interview-questions image: /social/behavioral-interview-questions.png title: The 30 most common Software Engineer behavioral interview questions description: How to prepare for Soft…"
     },
     {
       "repoId": "tech-interview-handbook",
       "repoName": "Tech Interview Handbook",
       "sectionId": "apps-website-contents-behavioral-interview-rubrics-md",
       "title": "Behavioral Interview Rubrics",
-      "snippet": "--- id: behavioral-interview-rubrics title: How candidates are evaluated in behavioral interviews at top tech companies description: Detailed behavioral interview rubrics collated from big tech compan…"
+      "snippet": "--- id: behavioral-interview-rubrics image: /social/behavioral-interview-rubrics.png title: How candidates are evaluated in behavioral interviews at top tech companies description: Detailed behavioral…"
     },
     {
       "repoId": "tech-interview-handbook",
       "repoName": "Tech Interview Handbook",
       "sectionId": "apps-website-contents-behavioral-interview-senior-candidates-md",
       "title": "Behavioral Interview Senior Candidates",
-      "snippet": "--- id: behavioral-interview-senior-candidates title: 'Behavioral interviews for senior candidates' description: How to prepare for Software Engineer behavioral interviews as a senior candidate keywor…"
+      "snippet": "--- id: behavioral-interview-senior-candidates image: /social/behavioral-interview-senior-candidates.png title: 'Behavioral interviews for senior candidates' description: How to prepare for Software E…"
     }
   ],
   "customer-obsession": [
@@ -898,21 +898,21 @@
       "repoName": "Tech Interview Handbook",
       "sectionId": "apps-website-contents-behavioral-interview-questions-md",
       "title": "Behavioral Interview Questions",
-      "snippet": "--- id: behavioral-interview-questions title: The 30 most common Software Engineer behavioral interview questions description: How to prepare for Software Engineer behavioral interviews keywords: […"
+      "snippet": "--- id: behavioral-interview-questions image: /social/behavioral-interview-questions.png title: The 30 most common Software Engineer behavioral interview questions description: How to prepare for Soft…"
     },
     {
       "repoId": "tech-interview-handbook",
       "repoName": "Tech Interview Handbook",
       "sectionId": "apps-website-contents-behavioral-interview-rubrics-md",
       "title": "Behavioral Interview Rubrics",
-      "snippet": "--- id: behavioral-interview-rubrics title: How candidates are evaluated in behavioral interviews at top tech companies description: Detailed behavioral interview rubrics collated from big tech compan…"
+      "snippet": "--- id: behavioral-interview-rubrics image: /social/behavioral-interview-rubrics.png title: How candidates are evaluated in behavioral interviews at top tech companies description: Detailed behavioral…"
     },
     {
       "repoId": "tech-interview-handbook",
       "repoName": "Tech Interview Handbook",
       "sectionId": "apps-website-contents-behavioral-interview-senior-candidates-md",
       "title": "Behavioral Interview Senior Candidates",
-      "snippet": "--- id: behavioral-interview-senior-candidates title: 'Behavioral interviews for senior candidates' description: How to prepare for Software Engineer behavioral interviews as a senior candidate keywor…"
+      "snippet": "--- id: behavioral-interview-senior-candidates image: /social/behavioral-interview-senior-candidates.png title: 'Behavioral interviews for senior candidates' description: How to prepare for Software E…"
     }
   ],
   "ownership-and-accountability": [
@@ -935,7 +935,7 @@
       "repoName": "Tech Interview Handbook",
       "sectionId": "apps-website-contents-behavioral-interview-questions-md",
       "title": "Behavioral Interview Questions",
-      "snippet": "--- id: behavioral-interview-questions title: The 30 most common Software Engineer behavioral interview questions description: How to prepare for Software Engineer behavioral interviews keywords: […"
+      "snippet": "--- id: behavioral-interview-questions image: /social/behavioral-interview-questions.png title: The 30 most common Software Engineer behavioral interview questions description: How to prepare for Soft…"
     }
   ],
   "event-streaming-kafka": [
@@ -1027,9 +1027,9 @@
     {
       "repoId": "vllm",
       "repoName": "vLLM",
-      "sectionId": "docs-features-multimodal-inputs-md-example-explicitly-use-the-recommended-2-hardware-decoders",
-      "title": "Example: Explicitly Use the Recommended 2 Hardware Decoders",
-      "snippet": "# Example: explicitly use the recommended 2 hardware decoders vllm serve Qwen/Qwen3-VL-30B-A3B-Instruct \\ --media-io-kwargs '{\"video\": {\"backend\": \"pynvvideocodec\", \"hw_decoders\": 2}}' ``` To sampl…"
+      "sectionId": "docs-features-multimodal-inputs-md-example-use-4-hardware-decoders-in-each-api-server",
+      "title": "Example: Use 4 Hardware Decoders in Each API Server",
+      "snippet": "# Example: use 4 hardware decoders in each API server vllm serve Qwen/Qwen3-VL-30B-A3B-Instruct \\ --media-io-kwargs '{\"video\": {\"backend\": \"pynvvideocodec\", \"hw_decoders\": 4}}' ``` Each API server…"
     },
     {
       "repoId": "vllm",
