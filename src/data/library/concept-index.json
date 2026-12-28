@@ -728,7 +728,7 @@
       "repoName": "Tech Interview Handbook",
       "sectionId": "apps-website-contents-behavioral-interview-questions-md",
       "title": "Behavioral Interview Questions",
-      "snippet": "--- id: behavioral-interview-questions image: /social/behavioral-interview-questions.png title: The 30 most common Software Engineer behavioral interview questions description: How to prepare for Soft…"
+      "snippet": "…pically asks two or three behavioral questions based on its Leadership Principles. The company also advises against telling the same story twice, so prepare a different one for each question. The questions below are a start. Here's a [longer list of Amazon int…"
     }
   ],
   "conflict-resolution": [
@@ -1011,9 +1011,9 @@
     {
       "repoId": "vllm",
       "repoName": "vLLM",
-      "sectionId": "docs-features-nixl-connector-usage-md-1st-gpu-as-prefiller",
-      "title": "1 St Gpu as Prefiller",
-      "snippet": "# 1st GPU as prefiller CUDA_VISIBLE_DEVICES=0 \\ UCX_NET_DEVICES=all \\ VLLM_NIXL_SIDE_CHANNEL_PORT=5600 \\ vllm serve Qwen/Qwen3-0.6B \\ --port 8100 \\ --enforce-eager \\ --kv-transfer-config '{\"kv_c…"
+      "sectionId": "docs-features-moriio-connector-usage-md-prefill-instance-gpu-0-3",
+      "title": "Prefill Instance (gpu 0 3)",
+      "snippet": "# Prefill instance (GPU 0-3) export VLLM_ROCM_USE_AITER=1 export CUDA_VISIBLE_DEVICES=0,1,2,3 export HIP_VISIBLE_DEVICES=0,1,2,3 vllm serve Qwen/Qwen3-235B-A22B-FP8 \\ -tp 4 \\ --port 20005 \\ -…"
     }
   ],
   "inference-hardware": [
