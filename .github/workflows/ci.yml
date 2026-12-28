@@ -17,6 +17,9 @@ jobs:
         with:
           fetch-depth: 2
 
+      - name: Check daily aggregate against isolated SQLite fixtures
+        run: node --test scripts/daily-actions.test.mjs
+
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
