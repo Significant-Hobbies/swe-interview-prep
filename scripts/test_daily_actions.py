@@ -17,7 +17,7 @@ class DailyActionsTest(unittest.TestCase):
         self.db = sqlite3.connect(":memory:")
         self.addCleanup(self.db.close)
         self.db.executescript("""
-          CREATE TABLE users (id TEXT PRIMARY KEY, email TEXT);
+          CREATE TABLE users (id TEXT PRIMARY KEY, email TEXT NOT NULL);
           CREATE TABLE learning_sessions (user_id TEXT, status TEXT, ended_at TEXT);
           INSERT INTO users VALUES ('learner','a@study.example.edu'),
             ('QA-account','qa@study.example.edu'), ('fixture','agent@EXAMPLE.ORG'),
